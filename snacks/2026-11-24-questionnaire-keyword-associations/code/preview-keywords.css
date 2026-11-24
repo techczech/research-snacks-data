@@ -1,0 +1,25 @@
+:root { color-scheme: light dark; font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground, #20303d); }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+main { max-width: 960px; margin: 24px auto; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15; margin: 14px 0 22px; }
+h2 { margin: 2.3em 0 .8em; line-height: 1.25; scroll-margin-top: 16px; }
+p { margin: .8em 0; }
+.eyebrow, .tag { color: var(--muted-foreground, #546978); font-size: .78rem; letter-spacing: .04em; font-weight: 650; }
+.lead { font-size: 1.25rem; line-height: 1.5; font-weight: 550; }
+.ask { border-left: 4px solid var(--info, #087e8b); padding: 10px 16px; font-weight: 650; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 24px 0; }
+a { color: var(--primary, #006d87); text-underline-offset: .2em; overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 24px 0; }
+th, td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid var(--border, #ced8dc); }
+th { font-weight: 700; }
+article.example { border: 1px solid var(--border, #ced8dc); border-left: 4px solid var(--info, #087e8b); border-radius: var(--radius, 8px); padding: 12px 20px; margin: 18px 0; break-inside: avoid; }
+article.counter { border-left-color: var(--success, #2d8259); }
+article.uncertain { border-left-color: var(--warning, #a77213); }
+blockquote { font-size: 1.12rem; margin: 14px 0; font-family: Georgia, serif; }
+details { border-top: 1px solid var(--border, #ced8dc); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 650; }
+footer { border-top: 1px solid var(--border, #ced8dc); margin-top: 28px; color: var(--muted-foreground, #546978); font-size: .9rem; }
+code { overflow-wrap: anywhere; font-size: .85em; }
+@media (max-width: 640px) { main { margin: 12px auto; } table { display: block; overflow-x: auto; } th,td { min-width: 105px; padding: 10px 8px; } article.example { padding: 10px 14px; } }
+@media print { details { display: block; } nav { display: none; } a { color: inherit; } }
