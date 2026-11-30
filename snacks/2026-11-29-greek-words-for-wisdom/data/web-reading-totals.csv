@@ -1,0 +1,41 @@
+term,agent_reading,sample_matches
+phronesis,classical quotation or discussion,8
+phronesis,historical narrative,1
+phronesis,literary,2
+phronesis,personal character,2
+phronesis,philosophical register,4
+phronesis,practical judgement,3
+phronesis,religious context,2
+phronesis,religious quotation,2
+phronesis,spiritual or psychological,1
+sophia,classical quotation or discussion,3
+sophia,general wisdom,10
+sophia,mythological context,1
+sophia,proper name,7
+sophia,religious wisdom,4
+episteme,academic field,13
+episteme,academic fields collectively,3
+episteme,extended science of a practice,1
+episteme,science collectively,8
+techne,art and arts,22
+techne,art or craft unclear,1
+techne,craft or applied art,2
+nous,abbreviation fragment,3
+nous,bear in mind,8
+nous,come or bring to mind,6
+nous,mind,4
+nous,mind in older literature,1
+nous,religious mind or intellect,2
+nous,tokenisation error,1
+gnome,agreement or consent,2
+gnome,formal opinion,2
+gnome,maxim,1
+gnome,opinion or advice,2
+gnome,personal opinion,15
+gnome,public opinion or awareness,3
+metis,classical discussion,6
+metis,moon name,1
+metis,mythological name,15
+metis,negative homograph,1
+metis,organisation name,1
+metis,philosophical register,1

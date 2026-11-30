@@ -1,0 +1,51 @@
+{
+  "selection": "T3 resolved the commissioning minute of the Research Snacks coordinator’s Claude Code thread and the dedicated Codex research thread through the local preview checkpoint. The coordinator’s other turns are outside this estimate.",
+  "through_utc": "2026-11-30T00:02:00+00:00",
+  "minutes_from_question": 25,
+  "notes": [
+    "Input (uncached) excludes cached reads and cache writes.",
+    "Total adds uncached input, cached reads, cache writes and output. Reasoning is included in output.",
+    "Only recorded calls in the task windows are counted."
+  ],
+  "rows": [
+    {
+      "agent": "Coordinator",
+      "harness": "Claude Code",
+      "model": "claude-opus-5-5",
+      "start": "2026-11-29T23:37:17.977Z",
+      "end": "2026-11-29T23:37:58.447Z",
+      "calls": 6,
+      "input_uncached": 16,
+      "cached_read": 792240,
+      "cache_write": 129345,
+      "reasoning": 1068,
+      "output": 4069,
+      "total": 925670,
+      "not_recorded": []
+    },
+    {
+      "agent": "Research agent",
+      "harness": "Codex",
+      "model": "gpt-6.2-sol",
+      "start": "2026-11-29T23:37:49.464Z",
+      "end": "2026-11-30T00:01:35.181Z",
+      "calls": 73,
+      "input_uncached": 344418,
+      "cached_read": 15076224,
+      "cache_write": 0,
+      "reasoning": 21208,
+      "output": 62500,
+      "total": 15483142,
+      "not_recorded": []
+    }
+  ],
+  "total": {
+    "calls": 79,
+    "input_uncached": 344434,
+    "cached_read": 15868464,
+    "cache_write": 129345,
+    "reasoning": 22276,
+    "output": 66569,
+    "total": 16408812
+  }
+}

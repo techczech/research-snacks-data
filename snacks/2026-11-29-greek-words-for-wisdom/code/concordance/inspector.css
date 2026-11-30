@@ -1,0 +1,213 @@
+.kwic-report {
+  --kwic-border: var(--line, #c9d2d2);
+  margin-block: 1.2rem 2rem;
+  min-width: 0;
+}
+/* Give the concordance the contents rail as well as the prose column. */
+@media (min-width: 760px) {
+  .withtoc .kwic-report {
+    margin-inline-start: -214px;
+    position: relative;
+    z-index: 2;
+    background: var(--bg, #fff);
+  }
+}
+@media (min-width: 1200px) {
+  .withtoc .kwic-report { margin-inline-start: -244px; }
+}
+.kwic-report details {
+  padding: .45rem .65rem;
+  margin: .45rem 0;
+  border: 1px solid var(--kwic-border);
+  border-radius: .4rem;
+  min-width: 0;
+}
+.kwic-report summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.kwic-word > summary strong { font-size: 1.12em; }
+.kwic-word > summary span {
+  margin-inline-start: .25rem;
+  font-weight: 400;
+}
+.kwic-report .kwic-pick { margin-block: .8rem; }
+.kwic-report .kwic-pick label { font-weight: 650; }
+.kwic-report select, .kwic-report th button {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  max-width: 100%;
+}
+.kwic-report select {
+  border: 1px solid var(--kwic-border);
+  border-radius: .25rem;
+  padding: .2rem .25rem;
+}
+.kwic-report th button {
+  border: 0;
+  padding: 0;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+.kwic-report th[aria-sort="ascending"] button::after { content: ' ↑'; }
+.kwic-report th[aria-sort="descending"] button::after { content: ' ↓'; }
+.kwic-report :is(a, summary, select, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.kwic-report .kwic-pick,
+.kwic-report .kwic-select-only,
+.kwic-report th button { display: none; }
+.kwic-report.kwic-js .kwic-pick { display: block; }
+.kwic-report.kwic-js .kwic-select-only,
+.kwic-report.kwic-js th button { display: inline-block; }
+.kwic-report.kwic-js .kwic-static { display: none; }
+.kwic-report .kwic-word[hidden] { display: none; }
+.kwic-report .kwic-toolsbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
+  align-items: baseline;
+  margin: .35rem 0;
+}
+.kwic-report .kwic-meta,
+.kwic-report .kwic-evidence,
+.kwic-report .kwic-toolsbar,
+.kwic-report .kwic-download { font-size: .84rem; }
+.kwic-report .kwic-coll-source {
+  border-top: 1px solid var(--kwic-border);
+  margin-top: .9rem;
+}
+.kwic-report .kwic-coll-source h4 {
+  font: 700 1rem/1.25 system-ui, sans-serif;
+  margin: .75rem 0 .2rem;
+}
+.kwic-report .kwic-meta { margin: .25rem 0 .5rem; }
+.kwic-report table {
+  display: table;
+  border-collapse: collapse;
+  margin: .45rem 0 .7rem;
+  width: 100%;
+  table-layout: fixed;
+  font-size: .92rem;
+  line-height: 1.35;
+}
+.kwic-report :is(td, th) {
+  padding: .38rem .4rem;
+  border: 0;
+  border-bottom: 1px solid var(--kwic-border);
+  vertical-align: top;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.kwic-report .kwic-group { container: kwic / inline-size; }
+.kwic-report .kwic-pairs { font: 400 1.0625rem/1.55 'Times New Roman', Georgia, serif; }
+.kwic-report .kwic-pairs th { text-align: center; font-size: .9rem; }
+.kwic-report .kwic-pairs td { padding: 0; }
+.kwic-report details.kwic-row { margin: 0; padding: 0; border: 0; border-radius: 0; }
+.kwic-report .kwic-row-summary {
+  display: block;
+  padding: .36em .55em;
+  list-style: none;
+  font-weight: 400;
+}
+.kwic-row-summary::-webkit-details-marker { display: none; }
+.kwic-context {
+  display: grid;
+  gap: .06em;
+  text-align: left;
+}
+.kwic-context > :empty { display: none; }
+.kwic-plain { display: block; }
+.kwic-centre { min-width: 0; }
+.kwic-report :is(.kwic-row,.kwic-web) mark {
+  background: #ffe59d;
+  color: #24200f;
+  padding-inline: .16em;
+  font-weight: 700;
+  box-decoration-break: clone;
+}
+.kwic-row-detail {
+  margin: 0 .55em .55em;
+  padding: .4em .65em .55em;
+  border-inline-start: 1px solid var(--kwic-border);
+}
+.kwic-row:not([open]) > .kwic-row-detail { display: none; }
+.kwic-report .kwic-sentence { margin: 0 0 .4em; }
+.kwic-original {
+  display: inline;
+  font-size: inherit;
+}
+.kwic-original span { white-space: nowrap; }
+.kwic-line-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .6rem;
+  row-gap: .12rem;
+  align-items: baseline;
+  margin-top: .35rem;
+  font-size: .78em;
+}
+.kwic-report details.kwic-greek {
+  padding: 0;
+  margin: .35rem 0 0;
+  border: 0;
+  font-size: .86em;
+}
+.kwic-greek > summary { width: fit-content; }
+.kwic-gloss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .4rem .65rem;
+  margin-block: .4rem;
+}
+.kwic-gloss-token { display: grid; text-align: center; }
+.kwic-gloss-meaning { font-size: .8em; }
+.kwic-report .kwic-web ol { padding-inline-start: 1.3rem; }
+.kwic-report .kwic-web li { margin: .45rem 0; }
+.kwic-report .kwic-web small { display: block; }
+.kwic-report td small {
+  display: block;
+  margin-top: .18rem;
+  line-height: 1.25;
+  font-size: .82em;
+}
+.kwic-report .kwic-num { font-variant-numeric: tabular-nums; }
+.kwic-report .kwic-group .kwic-num {
+  font-size: .82em;
+  font-weight: 400;
+  margin-inline-start: .3rem;
+}
+.kwic-sense {
+  font-weight: 550;
+}
+.kwic-sense.kwic-shift { text-decoration: underline dotted; }
+.kwic-report :is(details, section):target {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+@container kwic (min-width: 700px) {
+  .kwic-js .kwic-context {
+    grid-template-columns: minmax(0, 60ch) max(8em, var(--kwic-keyword-width, 12em)) minmax(0, 60ch);
+    justify-content: center;
+    align-items: baseline;
+    gap: .55em;
+    white-space: nowrap;
+  }
+  .kwic-js .kwic-context > :empty { display: block; }
+  .kwic-js .kwic-left { text-align: right; }
+  .kwic-js .kwic-centre { display: flex; justify-content: center; }
+  .kwic-js .kwic-centre, .kwic-js .kwic-plain { text-align: center; }
+  .kwic-js .kwic-plain { white-space: nowrap; }
+}
+@media (max-width: 475px) {
+  .kwic-report details { padding: .35rem .32rem; }
+  .kwic-report :is(td, th) { padding: .3rem .18rem; }
+  .kwic-report table { font-size: .82rem; }
+  .kwic-report .kwic-pairs { font-size: 1rem; }
+}
