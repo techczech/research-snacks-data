@@ -1,0 +1,419 @@
+[
+ {
+  "id": "2746855",
+  "title": "Endometriosis and environment patient interview transcripts",
+  "repo": "Figshare",
+  "year": "2024",
+  "url": "https://figshare.com/articles/dataset/Endometriosis_and_environment_patient_interview_transcripts/25867030",
+  "lic": null,
+  "files": [
+   [
+    "62825_P8173.docx",
+    0.0
+   ],
+   [
+    "59192_P6151.docx",
+    0.0
+   ],
+   [
+    "62827_P10243_2.docx",
+    0.1
+   ],
+   [
+    "59191_P41612.docx",
+    0.1
+   ],
+   [
+    "62828_P11243_2.docx",
+    0.0
+   ],
+   [
+    "62830_P13284_2.docx",
+    0.1
+   ],
+   [
+    "59196_P1128.docx",
+    0.1
+   ],
+   [
+    "59194_P3179.docx",
+    0.1
+   ]
+  ],
+  "n": 14,
+  "desc": "A small qualitative study of how people with endometriosis or suspected endometriosis think about what the disease is and how it works, with interest in environmental framing / explanations. "
+ },
+ {
+  "id": "2042527",
+  "title": "Patients' experiences of coping with Idiopathic Pulmonary Fibrosis (IPF) and their recommendations for its clinical management",
+  "repo": "Zenodo",
+  "year": "2018",
+  "url": "https://doi.org/10.5281/zenodo.1218276",
+  "lic": "cc-by-4.0",
+  "access": "open",
+  "files": [
+   [
+    "Senanayake et al Transcripts.pdf",
+    1.2
+   ]
+  ],
+  "n": 1,
+  "desc": "Transcripts of patient interviews."
+ },
+ {
+  "id": "1000330",
+  "title": "Orphan Drugs - Dataset 3: US interviews with rare disease patients and patient organisation leaders on access and coverage for treatment",
+  "repo": "Figshare",
+  "year": "2025",
+  "url": "https://orda.shef.ac.uk/articles/dataset/Orphan_Drugs_-_Dataset_3_US_interviews_with_rare_disease_patients_and_patient_organisation_leaders_on_access_and_coverage_for_treatment/29503808",
+  "note": "other repo"
+ },
+ {
+  "id": "2388774",
+  "title": "Reproductive Bodylore Project Interview Transcripts",
+  "repo": "Figshare",
+  "year": "2024",
+  "url": "https://ordo.open.ac.uk/articles/dataset/Reproductive_Bodylore_Project_Interview_Transcripts/26197199",
+  "note": "other repo"
+ },
+ {
+  "id": "2478819",
+  "title": "PANACEA Phase 1 - Caregivers Interview Transcripts",
+  "repo": "Figshare",
+  "year": "2019",
+  "url": "https://figshare.com/articles/dataset/PANACEA_Phase_1_-_Caregivers_Interview_Transcripts/10317692",
+  "lic": null,
+  "files": [
+   [
+    "CG_02.docx",
+    0.0
+   ],
+   [
+    "CG_03.docx",
+    0.0
+   ],
+   [
+    "CG_04.docx",
+    0.0
+   ],
+   [
+    "CG_05.docx",
+    0.0
+   ],
+   [
+    "CG_06.docx",
+    0.0
+   ],
+   [
+    "CG_07.docx",
+    0.0
+   ],
+   [
+    "CG_08.docx",
+    0.0
+   ],
+   [
+    "CG_09.docx",
+    0.0
+   ]
+  ],
+  "n": 8,
+  "desc": "This is a qualitative study among chronic heart failure patients and their caregivers to explore self care barriers and facilitators, to develop explanatory framework and to inform the development of contextualized complex intervention package."
+ },
+ {
+  "id": "2525113",
+  "title": "Let’s talk transition in haemophilia interview transcripts",
+  "repo": "Figshare",
+  "year": "2021",
+  "url": "https://data.ncl.ac.uk/articles/dataset/Let_s_talk_transition_in_haemophilia_interview_transcripts/16918357",
+  "note": "other repo"
+ },
+ {
+  "id": "0794698",
+  "title": "Transcripts of raw interviews from the Critical Discourse Study on older male carers in Portugal (Pablo Martínez-Angulo)",
+  "repo": "Figshare",
+  "year": "2025",
+  "url": "https://figshare.com/articles/dataset/Transcripts_of_raw_interviews_from_the_Critical_Discourse_Study_on_older_male_carers_in_Portugal_Pablo_Mart_nez-Angulo_/29487878",
+  "lic": null,
+  "files": [
+   [
+    "23052024-HMC1_EN.docx",
+    0.0
+   ],
+   [
+    "23052024-HMC2_EN.docx",
+    0.0
+   ],
+   [
+    "24052024-HMC3_EN.docx",
+    0.0
+   ]
+  ],
+  "n": 3,
+  "desc": "Transcripts of raw interviews from the Critical Discourse Study on older male carers in Portugal."
+ },
+ {
+  "id": "3338905",
+  "title": "PCC: Patient Consultation Corpus",
+  "repo": "Zenodo",
+  "year": "2026",
+  "url": "https://doi.org/10.5281/zenodo.22801583",
+  "lic": "cc-by-4.0",
+  "access": "restricted",
+  "files": [],
+  "n": 0,
+  "desc": "The Patient Consultation Corpus (PCC) is a multimodal dataset of simulated consultations between a patient and multiple healthcare professionals. Developed within the EU-funded Council of Coaches (COUCH) project, it supports research into multiparty dialogue, healthcare communication, verbal and non-verbal interaction, and conversational systems.\nThe corpus contains seven main consultations and two pilot consultations, recorded across three days. Actors portray patients with different interpersonal and engagement styles, interacting with healthcare professionals. The consultations are simulated encounters, rather than recordings of patients receiving clinical care.\nContents\nEach consultation"
+ },
+ {
+  "id": "2297361",
+  "title": "A Targeted Dataset for AI-Enhanced Diabetes Care Communication",
+  "repo": "Zenodo",
+  "year": "2025",
+  "url": "https://doi.org/10.5281/zenodo.15201853",
+  "lic": "cc-by-4.0",
+  "access": "open",
+  "files": [
+   [
+    "diabetes_dataset_demo.html",
+    1.0
+   ],
+   [
+    "original_txt.zip",
+    6.9
+   ],
+   [
+    "translated_txt.zip",
+    7.8
+   ]
+  ],
+  "n": 3,
+  "desc": "This dataset contains anonymized doctor-patient consultation records collected from a widely used online telemedicine platform in China. It is specifically curated for natural language processing (NLP) applications in the healthcare domain, particularly focusing on diabetes-related medical dialogues.\nThe dataset has been carefully segmented, translated, and organized into two main components:\n1. original_txt.zip\n\n\nContains 19 individual .txt files named part_1.txt through part_19.txt.\n\n\nEach file includes 1,000 real-world consultation threads in Chinese, with structured multi-turn dialogues between patients and doctors.\n\n\nAll entries follow a consistent format, segmented by markers such as i"
+ },
+ {
+  "id": "3244195",
+  "title": "AntEngage Empathy Conversation Dataset",
+  "repo": "Figshare",
+  "year": "2026",
+  "url": "https://figshare.com/articles/dataset/AntEngage_Empathy_Conversation_Dataset/33240147",
+  "lic": null,
+  "files": [
+   [
+    "empathy_conversations.csv",
+    9.6
+   ],
+   [
+    "empathy_conversations.jsonl",
+    10.5
+   ]
+  ],
+  "n": 2,
+  "desc": "AntEngage Empathy Conversation Dataset (Version 1.0.0) is an open-access dataset containing 4,008 AI-synthesized multi-turn empathy-focused conversations designed for research and development in natural language processing, conversational AI (Fonix.AI by AntEngage), and affective computing. The dataset was created by AntEngage Technology Private Limited as part of the AntEngage Language Model (AELM) initiative. Each conversation represents realistic emotional support interactions involving situations such as caregiver burnout, grief, loneliness, workplace stress, parenting challenges, and emotional exhaustion. Dialogues were generated using a structured synthetic data generation pipeline fol"
+ },
+ {
+  "id": "2341226",
+  "title": "Todd Group Library ELN Snapshot May 13th 2025",
+  "repo": "Figshare",
+  "year": "2025",
+  "url": "https://rdr.ucl.ac.uk/articles/dataset/Todd_Group_Library_ELN_Snapshot_May_13th_2025/29046848",
+  "note": "other repo"
+ },
+ {
+  "id": "0561329",
+  "title": "Melechov PhD ELN Open Source Mycetoma",
+  "repo": "Figshare",
+  "year": "2025",
+  "url": "https://rdr.ucl.ac.uk/articles/dataset/Melechov_PhD_ELN_Open_Source_Mycetoma/28360370",
+  "note": "other repo"
+ },
+ {
+  "id": "0332788",
+  "title": "LabTrove: A Lightweight, Web Based, Laboratory “Blog” as a Route towards a Marked Up Record of Work in a Bioscience Research Laboratory",
+  "repo": "Figshare",
+  "year": "2013",
+  "url": "https://plos.figshare.com/articles/dataset/_LabTrove_A_Lightweight_Web_Based_Laboratory_8220_Blog_8221_as_a_Route_towards_a_Marked_Up_Record_of_Work_in_a_Bioscience_Research_Laboratory_/752450",
+  "lic": "CC BY 4.0",
+  "files": [
+   [
+    "Figure_S1.tif",
+    0.0
+   ],
+   [
+    "Figure_S2.tif",
+    0.0
+   ],
+   [
+    "Figure_S3.tif",
+    0.1
+   ],
+   [
+    "Figure_S4.tif",
+    0.0
+   ],
+   [
+    "File_S1.doc",
+    0.1
+   ],
+   [
+    "File_S2.docx",
+    0.0
+   ],
+   [
+    "File_S3.zip",
+    0.0
+   ]
+  ],
+  "n": 7,
+  "desc": "BackgroundThe electronic laboratory notebook (ELN) has the potential to replace the paper notebook with a marked-up digital record that can be searched and shared. However, it is a challenge to achieve these benefits without losing the usability and flexibility of traditional paper notebooks. We investigate a blog-based platform that addresses the issues associated with the development of a flexible system for recording scientific research.Methodology/Principal FindingsWe chose a blog-based approach with the journal characteristics of traditional notebooks in mind, recognizing the potential for linking together procedures, materials, samples, observations, data, and analysis reports. We impl"
+ },
+ {
+  "id": "2203284",
+  "title": "Interview Transcripts on Ocean Modeling and Biogeochemical Modeling",
+  "repo": "Zenodo",
+  "year": "2023",
+  "url": "https://doi.org/10.5281/zenodo.8184267",
+  "lic": "cc-by-4.0",
+  "access": "open",
+  "files": [
+   [
+    "oceandsl-transcripts.zip",
+    0.1
+   ]
+  ],
+  "n": 1,
+  "desc": "This data package contains interview transcripts of interviews that we conducted to understand the domain of ocean modeling with a focus on human interaction, processes and tooling to support our effort to create domain-specific languages to support the work of scientists in this domain.\n\nThis data package contains the anonymized transcripts of interviews from two phases. The first phase was dedicated to collect any theme regarding the domain including processes to develop, maintain and use scientific models (in\nparticular in ocean sciences), as well as, human interaction, technical aspects, and other work environment related themes.\n\nThe second phase focus on the development of biogeochemic"
+ },
+ {
+  "id": "2239344",
+  "title": "Metadata for Research Data: A Needs Assessment in The Sciences Interview Transcript Dataset",
+  "repo": "Zenodo",
+  "year": "2020",
+  "url": "https://doi.org/10.5281/zenodo.3897321",
+  "lic": "cc-by-4.0",
+  "access": "open",
+  "files": [
+   [
+    "20190509_Transkript_Interview_Wissenschaftler_F.pdf",
+    0.2
+   ],
+   [
+    "20190511_Transkript_Interview_Wissenschaftler_H.pdf",
+    0.2
+   ],
+   [
+    "20190424_Transkript_Interview_Wissenschaftler_A.pdf",
+    0.2
+   ],
+   [
+    "20190430_Transkript_Interview_Wissenschaftler_E.pdf",
+    0.2
+   ],
+   [
+    "20190429_Transkript_Interview_Wissenschaftler_D.pdf",
+    0.2
+   ],
+   [
+    "20190429_Transkript_Interview_Wissenschaftler_C.pdf",
+    0.2
+   ],
+   [
+    "20190429_Transkript_Interview_Wissenschaftler_B.pdf",
+    0.2
+   ],
+   [
+    "Kalova_Interviewleitfaden.pdf",
+    0.1
+   ]
+  ],
+  "n": 9,
+  "desc": "\n\tTranscripts of eight semi-structured interviews&nbsp;with researchers from life and natural sciences&nbsp;about their wishes and requirements for metadata for research data\n\tInterview guide (Interviewleitfaden) that was used to conduct all 8 Interviews\n\tNeeds assessment in order to develop new needs-based Research Data Management services\n\tThis dataset forms the basis of a Master&#39;s Thesis &quot;Metadaten f&uuml;r Forschungsdaten: Bed&uuml;rfnisse und Anforderungen in den Naturwissenschaften&quot; (=&nbsp;Metadata for Research Data: A Needs Assessment in The Sciences)&nbsp;in Library and Information Science at the&nbsp;Humboldt University of Berlin (2019)\n\tThe study was conducted as par"
+ },
+ {
+  "id": "1314187",
+  "title": "The work performed through interprofessional meeting discourse: an observational study",
+  "repo": "Figshare",
+  "year": "2024",
+  "url": "https://tandf.figshare.com/articles/dataset/The_work_performed_through_interprofessional_meeting_discourse_an_observational_study/25712792",
+  "lic": "CC BY 4.0",
+  "files": [
+   [
+    "Appendix Four_transcription conventions.docx",
+    0.0
+   ],
+   [
+    "Appendix Three__Discursive moves.docx",
+    0.0
+   ],
+   [
+    "Appendix Two_genre analysis.docx",
+    0.0
+   ],
+   [
+    "Appendix_One_Research_site_and_participant_information_REVISED_MARKED_COPY___.docx",
+    0.0
+   ]
+  ],
+  "n": 4,
+  "desc": "The effectiveness of work performed through interprofessional practice is contingent on the nature and extent of communication between professionals. To date, there is little research exploring how the patterns of communication may impact interprofessional work. This study focused on communication during interprofessional meetings to better understand the interprofessional work performed through these encounters. Specifically, it examined how interactional discourse, that is, the patterns of language, influenced work performed during interprofessional meetings. A series of four interprofessional meetings in a rehabilitation unit were observed. Twenty-one participants were observed, including"
+ },
+ {
+  "id": "3235518",
+  "title": "Blood Fusion Research Archive: Laboratory Documentation and Experimental Records (2016)",
+  "repo": "Zenodo",
+  "year": "2026",
+  "url": "https://doi.org/10.5281/zenodo.21844773",
+  "lic": "cc-by-nc-nd-4.0",
+  "access": "open",
+  "files": [
+   [
+    "20_BF_ResearchNotebook_MolecularBiology_Notes_02.tif",
+    9.2
+   ],
+   [
+    "24_BF_NCKU_ResearchNotebook_Cover_Redacted.tif",
+    48.8
+   ],
+   [
+    "23_BF_NCKU_ResearchNotebook.tif",
+    49.5
+   ],
+   [
+    "25_BF_SelectedLaboratoryImages.pdf",
+    74.1
+   ],
+   [
+    "19_BF_ResearchNotebook_MolecularBiology_Notes_01.tif",
+    5.2
+   ],
+   [
+    "21_BF_ResearchNotebook_MolecularBiology_Notes_03.tif",
+    9.4
+   ],
+   [
+    "16_BF_PlantGenomicDNAKit_Notes_01.tif",
+    8.7
+   ],
+   [
+    "03_BF_ProjectBrief_ResearchNotebook_Overview_p01.tif",
+    26.1
+   ]
+  ],
+  "n": 32,
+  "desc": "The Blood Fusion Research Archive: Laboratory Documentation and Experimental Records (2016) comprises the archival publication Blood Fusion: Experimental Research Record and Artistic Research Documentation &ndash; Archival Edition together with the primary research documentation generated during an interdisciplinary artistic research project undertaken in 2016 at the Orchid Research and Development Center, Department of Life Sciences, College of Bioscience and Biotechnology, National Cheng Kung University, Tainan, Taiwan.\nDeveloped within a working orchid biotechnology laboratory, the project investigated the relationship between biological laboratory procedures, scientific observation, expe"
+ },
+ {
+  "id": "3016265",
+  "title": "Focus Group Discussion Data",
+  "repo": "Texas Data Repository",
+  "year": "2026",
+  "url": "https://dataverse.tdl.org/dataset.xhtml?persistentId=doi:10.18738/T8/VLBSSL",
+  "note": "other repo"
+ },
+ {
+  "id": "2391114",
+  "title": "Ethnographic notes and transcribed interviews with nurses and doctors on biomedical ethics, improvisation and duty to care",
+  "repo": "Figshare",
+  "year": "2024",
+  "url": "https://researchdata.up.ac.za/articles/dataset/Ethnographic_notes_and_transcribed_interviews_with_nurses_and_doctors_on_biomedical_ethics_improvisation_and_duty_to_care/24613593",
+  "note": "other repo"
+ }
+]
