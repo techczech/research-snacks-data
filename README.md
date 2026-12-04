@@ -40,6 +40,8 @@ Code is MIT. Our text, annotations and derived tables are CC BY 4.0, subject to 
 
 To cite this checking material: Dominik Lukeš (2026), *Research Snacks: data, code and methods*, this repository, the snack folder and the commit hash you checked. Cite the linked snack page and the original data providers as well. Each census folder includes the required IPUMS citation. There is no DOI yet.
 
+`tools/hygiene.py` flags common data-handling traps in CSV files before analysis (blanks next to zeros, duplicate rows, numbers stored as text, labels that differ only in case): `uv run tools/hygiene.py <file.csv>`. It lists suspicions and changes nothing.
+
 [VALIDATION.md](VALIDATION.md) records the verification and its limits. [provenance.json](provenance.json) identifies the public source version and hashes of the shipped inputs and expected tables.
 
 ## Cite
