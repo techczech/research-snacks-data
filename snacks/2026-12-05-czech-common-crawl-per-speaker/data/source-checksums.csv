@@ -1,0 +1,10 @@
+url,sha256,bytes,retrieved
+https://commoncrawl.github.io/cc-crawl-statistics/plots/languages.csv,1e90401aed8a18e0a2539d38cfa8ff4e9f8dd6393943a6fb702aa7cef20c4571,522561,2026-12-05
+https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/supplemental/supplementalData.xml,745150ec1408d50e1a272b65654a5dd645f3e60f5cc2898b576f725b28538d1a,394860,2026-12-05
+https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=20000&date=2015%3A2024,97094a1446a2d88d573633a0308d19227da9b3f61c2632629f172531fb0bcc1f,630362,2026-12-05
+https://api.worldbank.org/v2/country/all/indicator/SE.TER.ENRR?format=json&per_page=20000&date=2015%3A2024,13e06eef8ce77534969e75cb9edded93d368a77143a9bded424abbffed7a6c3c,599354,2026-12-05
+https://query.wikidata.org/sparql?query=SELECT+%3Fc3+%3Fc1+%3Fwm+%3Flab+WHERE+%7B+%3Fl+wdt%3AP220+%3Fc3+.+OPTIONAL%7B%3Fl+wdt%3AP218+%3Fc1%7D+OPTIONAL%7B%3Fl+wdt%3AP424+%3Fwm%7D+OPTIONAL%7B%3Fl+rdfs%3Alabel+%3Flab+FILTER%28lang%28%3Flab%29%3D%27en%27%29%7D+%7D,0c481e58223b3a1ad89563a0ee2199ce47660fc76f7c2501b60c2d64f103aeab,1662447,2026-12-05
+https://en.wikipedia.org/w/api.php?action=parse&page=List_of_Wikipedias&prop=text&format=json&formatversion=2,dcbaffd58584f7dc1e6ac02ed6b0989cbc1ba41d0106aad7d5765c205f7f65ed,993804,2026-12-05
+https://raw.githubusercontent.com/huggingface/fineweb-2/main/fineweb2-language-distribution.csv,0c6e6fbcef62cb034aff493187dee8d327c6bb2c08bb14a81a9c7221b091e0a5,490661,2026-12-05
+https://en.wikipedia.org/w/api.php?action=parse&page=List_of_languages_by_total_number_of_speakers&prop=wikitext&format=json&formatversion=2,1a3047e401573e8ec3c94dc09e54e23d61754a974fce8b146b20fc021d8fa4b8,13365,2026-12-05
+https://commoncrawl.github.io/cc-crawl-statistics/plots/tld/latestcrawl.html,49ab8084c31f483b79317623800ff1b0c1acf61a9e21ba24c06edccd41d67ba3,25514,2026-12-05

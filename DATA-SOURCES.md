@@ -46,3 +46,16 @@ The [snack-specific source register](snacks/2026-11-19-decipherment-methods-and-
 ## Roman numerals across periods (21 November 2026)
 
 The [snack-specific source register](snacks/2026-11-21-roman-numerals-across-periods/DATA-SOURCES.md) records limits on copying archive, inscription and publication material. The package shares selected numeral tokens, documented values, citations, original notes and rerun code.
+
+## Language footprints and Czech (5 December 2026)
+
+Provider pages read 5 December 2026. Only aggregate statistics and tidy extracts are here.
+
+| Provider or source | Provider terms or licence | What is here | What to obtain yourself |
+|---|---|---|---|
+| Common Crawl, crawl statistics | [Common Crawl terms of use](https://commoncrawl.org/terms-of-use); [statistics project](https://github.com/commoncrawl/cc-crawl-statistics) (Apache 2.0 code) | Page counts per language and per top-level domain for the monthly crawls, as published. No crawled page content. | The statistics pages for later crawls; the crawl data itself from Common Crawl. |
+| Unicode CLDR release 49 | [Unicode licence](https://www.unicode.org/license.txt) | Territory population, GDP, literacy and language-use percentages extracted from `supplementalData.xml`. | The CLDR release. |
+| World Bank Open Data | [Terms: CC BY 4.0](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets) | Latest value per country of internet users and tertiary enrolment. | The indicator pages (IT.NET.USER.ZS, SE.TER.ENRR). |
+| Wikidata | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) | ISO 639-3, ISO 639-1 and Wikimedia code map. | The SPARQL endpoint. |
+| English Wikipedia, List of Wikipedias and List of languages by total number of speakers | [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License) | Article counts per edition; Ethnologue 2026 totals as tabulated there (38 languages). The table cites Ethnologue; no Ethnologue file was accessed. | Ethnologue itself (subscription) for any language beyond the table. |
+| FineWeb-2 language distribution | [Dataset card: ODC-By](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2); [distribution file](https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv) | Word and document counts per language-script subset (filtered training split), Bible and Wikipedia ratios. No text. | The dataset, if text is needed. |
