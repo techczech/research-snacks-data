@@ -1,8 +1,8 @@
 choice,czech_rank,languages_ranked,top_three
-"Baseline: pages per speaker, latest crawl, 1M+ speakers",1,119,Czech > Latvian > Slovene
-Threshold 0.5M+ speakers,2,124,Estonian > Czech > Latvian
-Threshold 2M+ speakers,1,109,Czech > Lithuanian > Danish
-Threshold 5M+ speakers,1,94,Czech > Danish > Finnish
-Per internet-using speaker (World Bank),1,119,Czech > Latvian > Slovene
-Mean of the last four crawls,1,119,Czech > Latvian > Slovene
-"Country view: pages per resident of the main territory (60%+ of speakers there, 1M+ residents)",2,119,Estonian > Czech > Danish
+"Baseline: pages per speaker, latest crawl, 1M+ speakers",1,120,Czech > Latvian > Slovene
+Threshold 0.5M+ speakers,2,125,Estonian > Czech > Latvian
+Threshold 2M+ speakers,1,110,Czech > Lithuanian > Danish
+Threshold 5M+ speakers,1,94,Czech > Danish > Norwegian
+Per internet-using speaker (World Bank),1,120,Czech > Latvian > Slovene
+Mean of the last four crawls,1,120,Czech > Latvian > Slovene
+"Country view: pages per resident of the main territory (60%+ of speakers there, 1M+ residents)",2,120,Estonian > Czech > Danish

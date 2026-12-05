@@ -27,10 +27,10 @@ def out(name, fields, data, spec):
     json.dump({**BASE, **spec, "data": {"url": f"charts/{name}.csv"}}, (OUT / f"{name}.vl.json").open("w"), indent=1, ensure_ascii=False)
 
 
-def fig_frame(w=11, h=7, title="", sub=""):
+def fig_frame(w=11, h=7, title="", sub="", src=None):
     fig = plt.figure(figsize=(w, h)); fig.patch.set_facecolor(SURF)
     fig.text(0.03, 0.965, title, fontsize=19, fontweight="bold", va="top"); fig.text(0.03, 0.915, sub, fontsize=12, color=INK2, va="top")
-    fig.text(0.03, 0.012, SRC, fontsize=8.5, color=INK2)
+    fig.text(0.03, 0.012, src or SRC, fontsize=8.5, color=INK2)
     return fig
 
 
@@ -103,13 +103,13 @@ vals = [float(d["times_expected"]) for d in d3][::-1]
 ax.barh([d["language"] for d in d3][::-1], [v - 1 for v in vals], left=1, color=[CZ if v > 1 else BLUE for v in vals])
 ax.set_xscale("log"); ax.axvline(1, color=INK, lw=1)
 for i, v in enumerate(vals): ax.text(v * (1.12 if v > 1 else 0.88), i, f"×{v:.3g}", va="center", ha="left" if v > 1 else "right", fontsize=10, color=INK2)
-ax.set_xlim(0.003, 60); ax.set_xlabel("Observed pages ÷ expected pages")
+ax.set_xlim(0.0004, 60); ax.set_xlabel("Observed pages ÷ expected pages")
 fig.savefig(OUT / "3-winners-losers.png", dpi=150, facecolor=SURF); plt.close(fig)
 out("3-winners-losers", list(d3[0]), d3, {
     "title": {"text": "Biggest winners and losers against a simple expectation", "subtitle": "Observed pages ÷ pages expected from online speakers and GDP per head; log scale; 1 million or more speakers"},
     "height": {"step": 22}, "mark": {"type": "bar"},
     "encoding": {"y": {"field": "language", "type": "nominal", "sort": [d["language"] for d in d3], "title": None},
-                 "x": {"field": "times_expected", "type": "quantitative", "scale": {"type": "log", "domain": [0.003, 60]}, "title": "Observed ÷ expected pages (1 = as expected)"},
+                 "x": {"field": "times_expected", "type": "quantitative", "scale": {"type": "log", "domain": [0.0004, 60]}, "title": "Observed ÷ expected pages (1 = as expected)"},
                  "x2": {"field": "baseline"},
                  "color": {"field": "direction", "type": "nominal", "scale": {"domain": ["Above expectation", "Below expectation"], "range": [CZ, BLUE]}},
                  "tooltip": [{"field": "language"}, {"field": "times_expected", "title": "Observed ÷ expected"}, {"field": "pages", "title": "Pages", "format": ","},
@@ -120,7 +120,7 @@ P = rd("czech-and-peers-by-crawl.csv")
 SHOW = ["ces", "est", "dan", "nld", "pol", "deu", "eng"]
 d4 = [dict(crawl=r["crawl"].replace("CC-MAIN-", ""), language=r["name"], pages_per_speaker=r["pages_per_speaker"], rank_per_speaker=r["rank_per_speaker"]) for r in P if r["iso3"] in SHOW]
 colors = {"Czech": CZ, "Estonian": TEAL, "Danish": BLUE, "Dutch": "#c99a1d", "Polish": "#7a5c3e", "German": GREY, "English": INK}
-fig = fig_frame(11, 6.8, "Czech is first to fourth by pages per speaker in every crawl", "Pages per speaker in each crawl, 2018-34 to 2026-47, with one fixed speaker count per language. Estonian (under 1M speakers) is above Czech throughout.")
+fig = fig_frame(11, 6.8, "Czech is first to fourth by pages per speaker in every crawl", "Pages per speaker, 2018-34 to 2026-47. Estonian (under 1M speakers) is above Czech in every crawl.", src="Sources: Common Crawl crawl statistics (CLD2 primary language), 79 crawls CC-MAIN-2018-34 to CC-MAIN-2026-47; Unicode CLDR 49.")
 ax = fig.add_axes([0.07, 0.12, 0.86, 0.73]); ax.set_facecolor(SURF); ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 crawls = sorted({d["crawl"] for d in d4})
@@ -130,7 +130,7 @@ for lg, c in colors.items():
 ax.set_xticks(range(0, len(crawls), 6)); ax.set_xticklabels([crawls[i] for i in range(0, len(crawls), 6)], fontsize=9); ax.set_xlim(-0.5, len(crawls) + 3); ax.set_ylabel("Pages per speaker")
 fig.savefig(OUT / "4-czech-over-crawls.png", dpi=150, facecolor=SURF); plt.close(fig)
 out("4-czech-over-crawls", list(d4[0]), d4, {
-    "title": {"text": "Czech is first to fourth by pages per speaker in every crawl", "subtitle": "Pages per speaker in each crawl; Estonian (under 1M speakers) is above Czech throughout"},
+    "title": {"text": "Czech is first to fourth by pages per speaker in every crawl", "subtitle": "Pages per speaker in each crawl; Estonian (under 1M speakers) is above Czech in every crawl"},
     "height": 420, "params": [{"name": "pick", "select": {"type": "point", "fields": ["language"]}, "bind": "legend"}],
     "mark": {"type": "line", "strokeWidth": 2.5},
     "encoding": {"x": {"field": "crawl", "type": "ordinal", "title": "Crawl", "axis": {"labelAngle": -60, "labelOverlap": True}},
@@ -145,14 +145,14 @@ d5 = [dict(language=r["name"], pages_per_speaker=r["pages_per_speaker"], pages=r
 fig = fig_frame(11, 7.2, "Languages the crawl barely holds, per speaker", "Lowest pages per speaker among detector-recognised languages with 1 million or more speakers. Log scale.")
 ax = fig.add_axes([0.2, 0.11, 0.74, 0.75]); style(ax)
 ax.barh([d["language"] for d in d5][::-1], [float(d["pages_per_speaker"]) for d in d5][::-1], color=BLUE); ax.set_xscale("log")
-for i, d in enumerate(d5[::-1]): ax.text(float(d["pages_per_speaker"]) * 1.15, i, f'{float(d["pages_per_speaker"]):.4f}  ({int(d["pages"]):,} pages)', va="center", fontsize=9.5, color=INK2)
-ax.set_xlim(1e-5, 1e-1); ax.set_xlabel("Pages per speaker (log scale)")
+for i, d in enumerate(d5[::-1]): ax.text(float(d["pages_per_speaker"]) * 1.15, i, f'{float(d["pages_per_speaker"]):.3g}  ({int(d["pages"]):,} pages)', va="center", fontsize=9.5, color=INK2)
+ax.set_xlim(1e-5, 1e-2); ax.set_xlabel("Pages per speaker (log scale)")
 fig.savefig(OUT / "5-lowest-per-speaker.png", dpi=150, facecolor=SURF); plt.close(fig)
 out("5-lowest-per-speaker", list(d5[0]), d5, {
     "title": {"text": "Languages the crawl barely holds, per speaker", "subtitle": "Lowest pages per speaker among recognised languages with 1 million or more speakers; log scale"},
     "height": {"step": 22}, "mark": {"type": "bar", "color": BLUE, "cornerRadiusEnd": 3},
     "encoding": {"y": {"field": "language", "type": "nominal", "sort": [d["language"] for d in d5], "title": None},
-                 "x": {"field": "pages_per_speaker", "type": "quantitative", "scale": {"type": "log", "domain": [1e-5, 1e-1]}, "title": "Pages per speaker (log)"},
+                 "x": {"field": "pages_per_speaker", "type": "quantitative", "scale": {"type": "log", "domain": [1e-5, 1e-2]}, "title": "Pages per speaker (log)"},
                  "tooltip": [{"field": "language"}, {"field": "pages_per_speaker", "title": "Pages per speaker"}, {"field": "pages", "title": "Pages", "format": ","},
                              {"field": "speakers_millions", "title": "Speakers (m)"}, {"field": "fineweb2_words_per_speaker", "title": "FineWeb-2 words per speaker"}]}})
 print("charts ok")

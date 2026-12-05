@@ -1,8 +1,7 @@
 iso3,name,speakers_m,fw2_documents,fw2_words,fw2_words_per_speaker,wikipedia_articles
-yue,Yue Chinese,155.293,314951,157119499,1.0,
 lah,Lahnda,100.981,,,,
 wuu,Wu Chinese,84.962,11739,3441825,0.0,48630
-fil,Filipino,73.355,2349050,1636238017,22.3,
+yue,Yue Chinese,81.659,314951,157119499,1.9,154513
 arz,Egyptian Arabic,71.198,853290,345040810,4.8,1634304
 pcm,Nigerian Pidgin,49.717,1209,628561,0.0,1742
 apc,North Levantine Arabic,43.683,69740,19512279,0.4,
@@ -32,7 +31,7 @@ ilo,Ilocano,11.355,21304,9434558,0.8,15528
 lua,Luba-Kasai,11.079,2332,2702483,0.2,
 aeb,Tunisian Arabic,10.844,19979,9889783,0.9,
 umb,Umbundu,10.789,1315,1090820,0.1,
-bam,Bambara,10.555,2573,901084,0.1,931
+bam,Bambara,10.116,2573,901084,0.1,931
 hil,Hiligaynon,9.935,43810,24304680,2.4,
 kik,Gikuyu,9.902,7292,722464,0.1,3070
 kmb,Kimbundu,9.301,1306,1234062,0.1,
@@ -43,10 +42,9 @@ bal,Balochi,8.751,,,,
 kri,Krio,8.665,130,31356,0.0,
 iii,Nuosu,8.496,,,,
 min,Minangkabau,8.447,557,457476,0.1,230224
-gsw,Alemannic,8.439,58314,31979438,3.8,
+gsw,Alemannic,8.439,58314,31979438,3.8,31887
 syl,Sylheti,8.435,69,50411,0.0,1264
 zgh,Standard Moroccan Tamazight,8.225,237,83245,0.0,12315
-man,Manding,7.897,,,,
 bjj,Kannauji,7.891,,,,
 sat,Santali,7.75,2252,960556,0.1,16737
 dyu,Dioula,7.374,2752,1364581,0.2,
@@ -54,7 +52,6 @@ tpi,Tok Pisin,7.133,4711,3020310,0.4,1418
 bem,Bemba,7.072,1787,1484866,0.2,
 nod,Lanna,6.712,433,207523,0.0,
 cop,Coptic,6.675,1569,1125404,0.2,
-shi,Tashelhit,6.505,817,410140,0.1,10898
 wtm,Mewati,6.482,,,,
 luy,Luhya,6.407,,,,
 bew,Betawi,5.913,442907,327075482,55.3,3350
@@ -80,9 +77,9 @@ sid,Sidamo,4.149,1487,579906,0.1,
 glk,Gilaki,4.066,12300,5693363,1.4,48316
 lir,Liberian Kreyol,4.024,,,,
 sdh,Southern Kurdish,3.977,113689,43133077,10.8,
+man,Manding,3.949,,,,
 swv,Shekhawati,3.946,,,,
 ace,Acehnese,3.942,2982,2454325,0.6,13086
-rif,Tarifit,3.877,,,,
 lmo,Lombard,3.838,15040,11839181,3.1,80515
 gbm,Garhwali,3.805,,,,
 lmn,Lambadi,3.805,,,,
@@ -98,6 +95,7 @@ gon,Gondi,3.382,,,,
 efi,Efik,3.314,4579,3516470,1.1,
 ibb,Ibibio,3.314,,,,
 bci,Baoulé,3.298,1503,1618821,0.5,
+shi,Tashelhit,3.253,817,410140,0.1,10898
 nyn,Runyankole,3.105,1744,649144,0.2,
 kfy,Kumaoni,3.1,,,,
 brh,Brahui,3.028,6795,3525701,1.2,
@@ -135,6 +133,7 @@ lrc,Northern Luri,2.113,112,20359,0.0,
 srr,Serer,2.073,50,29660,0.0,
 nde,Northern Ndebele,2.058,22657,6503145,3.2,
 mak,Makassar,2.055,142,293489,0.1,
+rif,Tarifit,2.045,,,,
 tmh,Tuareg,2.042,,,,
 brx,Bodo,1.973,3262,806060,0.4,
 mas,Maasai,1.944,711,111927,0.1,
