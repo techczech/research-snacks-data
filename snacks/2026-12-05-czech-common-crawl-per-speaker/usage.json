@@ -1,0 +1,28 @@
+{
+  "note": "Computed inline from the research agent's own Claude Code transcript (deduplicated by message id) because scripts/agent-usage.py refuses the transcript folder on this machine. Coordinating thread and other turns outside the estimate.",
+  "rows": [
+    {
+      "agent": "Research agent",
+      "harness": "Claude Code",
+      "model": "claude-sonnet-5-5",
+      "calls": 103,
+      "input_uncached": 206,
+      "cached_read": 17766446,
+      "cache_write": 236090,
+      "reasoning": 32305,
+      "output": 104984,
+      "total": 18107726,
+      "first_call": "2026-12-05T21:09:24.493Z",
+      "last_call": "2026-12-05T21:32:55.851Z"
+    }
+  ],
+  "total": {
+    "calls": 103,
+    "input_uncached": 206,
+    "cached_read": 17766446,
+    "cache_write": 236090,
+    "reasoning": 32305,
+    "output": 104984,
+    "total": 18107726
+  }
+}

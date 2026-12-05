@@ -56,7 +56,7 @@ fig.savefig(OUT / "1-pages-per-speaker.png", dpi=150, facecolor=SURF); plt.close
 out("1-pages-per-speaker", list(d1[0]), d1, {
     "title": {"text": "Czech tops pages per speaker, among languages with 1M+ speakers", "subtitle": "Pages in the November 2026 crawl per speaker; languages with 1 million or more speakers"},
     "height": {"step": 24}, "mark": {"type": "bar", "cornerRadiusEnd": 3},
-    "encoding": {"y": {"field": "language", "type": "nominal", "sort": {"field": "pages_per_speaker", "order": "descending"}, "title": None},
+    "encoding": {"y": {"field": "language", "type": "nominal", "sort": [d["language"] for d in d1], "title": None},
                  "x": {"field": "pages_per_speaker", "type": "quantitative", "title": "Pages per speaker"},
                  "color": {"field": "group", "type": "nominal", "scale": {"domain": ["Czech", "Other"], "range": [CZ, BLUE]}},
                  "tooltip": [{"field": "language"}, {"field": "pages_per_speaker", "title": "Pages per speaker"}, {"field": "pages", "title": "Pages", "format": ","},
@@ -108,7 +108,7 @@ fig.savefig(OUT / "3-winners-losers.png", dpi=150, facecolor=SURF); plt.close(fi
 out("3-winners-losers", list(d3[0]), d3, {
     "title": {"text": "Biggest winners and losers against a simple expectation", "subtitle": "Observed pages ÷ pages expected from online speakers and GDP per head; log scale; 1 million or more speakers"},
     "height": {"step": 22}, "mark": {"type": "bar"},
-    "encoding": {"y": {"field": "language", "type": "nominal", "sort": {"field": "times_expected", "order": "descending"}, "title": None},
+    "encoding": {"y": {"field": "language", "type": "nominal", "sort": [d["language"] for d in d3], "title": None},
                  "x": {"field": "times_expected", "type": "quantitative", "scale": {"type": "log", "domain": [0.003, 60]}, "title": "Observed ÷ expected pages (1 = as expected)"},
                  "x2": {"field": "baseline"},
                  "color": {"field": "direction", "type": "nominal", "scale": {"domain": ["Above expectation", "Below expectation"], "range": [CZ, BLUE]}},
@@ -151,7 +151,7 @@ fig.savefig(OUT / "5-lowest-per-speaker.png", dpi=150, facecolor=SURF); plt.clos
 out("5-lowest-per-speaker", list(d5[0]), d5, {
     "title": {"text": "Languages the crawl barely holds, per speaker", "subtitle": "Lowest pages per speaker among recognised languages with 1 million or more speakers; log scale"},
     "height": {"step": 22}, "mark": {"type": "bar", "color": BLUE, "cornerRadiusEnd": 3},
-    "encoding": {"y": {"field": "language", "type": "nominal", "sort": {"field": "pages_per_speaker", "order": "ascending"}, "title": None},
+    "encoding": {"y": {"field": "language", "type": "nominal", "sort": [d["language"] for d in d5], "title": None},
                  "x": {"field": "pages_per_speaker", "type": "quantitative", "scale": {"type": "log", "domain": [1e-5, 1e-1]}, "title": "Pages per speaker (log)"},
                  "tooltip": [{"field": "language"}, {"field": "pages_per_speaker", "title": "Pages per speaker"}, {"field": "pages", "title": "Pages", "format": ","},
                              {"field": "speakers_millions", "title": "Speakers (m)"}, {"field": "fineweb2_words_per_speaker", "title": "FineWeb-2 words per speaker"}]}})
