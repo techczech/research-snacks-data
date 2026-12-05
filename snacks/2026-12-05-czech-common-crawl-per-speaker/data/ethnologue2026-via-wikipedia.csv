@@ -1,0 +1,39 @@
+code,name,l1_millions,l2_millions,total_millions
+eng,English,372,1121,1493
+cmn,Mandarin Chinese,988,194,1183
+hin,Hindi,347,264,611
+spa,Spanish,487,75,561
+arb,Modern Standard Arabic,0,335,335
+fra,French,75,258,334
+ben,Bengali,234,43,274
+por,Portuguese,252,18,269
+ind,Indonesian,78,177,255
+urd,Urdu,78,168,246
+rus,Russian,133,77,210
+deu,Standard German,76,57,133
+jpn,Japanese,124,2,126
+pcm,Nigerian Pidgin,5,116,121
+arz,Egyptian Arabic,83,35,118
+mar,Marathi,83,16,99
+vie,Vietnamese,86,11,97
+tel,Telugu,83,13,96
+swh,Swahili,4,91,95
+hau,Hausa,58,36,94
+tur,Turkish,86,7,94
+pnb,Western Punjabi,,,90
+tgl,Tagalog,33,54,87
+tam,Tamil,79,8,86
+yue,Yue Chinese,85,1,86
+wuu,Wu Chinese,83,1,83
+pes,Iranian Persian,65,17,82
+kor,Korean,82,1,82
+amh,Amharic,39,39,78
+tha,Thai,27,44,71
+jav,Javanese,,,69
+ita,Italian,60,6,66
+guj,Gujarati,58,5,62
+kan,Kannada,44,15,59
+apc,Levantine Arabic,55,3,58
+apd,Sudanese Arabic,43,11,54
+yor,Yoruba,48,5,53
+bho,Bhojpuri,53,1,53

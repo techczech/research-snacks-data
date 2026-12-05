@@ -1,0 +1,31 @@
+measure,value
+latest crawl,CC-MAIN-2026-47
+pages in latest crawl,2209567805
+"languages with a CLD2 category (latest crawl, excl. unknown)",161
+Czech pages,26205406
+Czech share of pages (%),1.186
+"Czech speakers, CLDR (m)",13.236
+Czech pages per speaker,1.9798
+English pages per speaker,0.5445
+languages with 1M+ speakers and pages,119
+Czech rank among them,1
+top five by pages per speaker,Czech 1.9798 > Latvian 1.9173 > Slovene 1.7561 > Lithuanian 1.6385 > Danish 1.5858
+CLDR vs Ethnologue: languages compared,36
+CLDR vs Ethnologue: correlation of log10 totals,0.944
+"unmatched CLDR language codes (speakers, m)",0.0
+Spearman: CC vs FineWeb-2 rank per speaker,0.96
+Spearman: CC vs Wikipedia rank per speaker,0.78
+languages in three-footprint table,113
+languages with 1M+ speakers and no CLD2 category,205
+ccTLDs with 1M+ residents in the TLD table,64
+rank of .cz by pages per resident,2
+top five ccTLDs by pages per resident,ee 3.307 > cz 2.32 > nl 1.871 > dk 1.862 > ch 1.635
+crawls from 2018-34 on,79
+crawls where Czech ranks first (1M+ speakers),36
+worst Czech rank in any of those crawls,4
+crawls where Estonian pages per speaker exceed Czech,79
+Estonian pages per speaker (latest),3.8781
+"Estonian speakers, CLDR (m)",0.854
+residual (model B) vs FineWeb-2 Bible ratio: languages,66
+residual (model B) vs FineWeb-2 Bible ratio: Pearson r,-0.22
+model D official-status coefficient (log10 units),1.008

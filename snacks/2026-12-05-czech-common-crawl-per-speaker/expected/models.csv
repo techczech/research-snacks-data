@@ -1,0 +1,5 @@
+model,languages,r_squared,coefficients (intercept; then in order)
+A: online speakers,120,0.392,-2.574; 1.166
+B: A + GDP per head,120,0.656,-9.584; 1.169; 1.662
+C: B + tertiary enrolment,120,0.675,-7.711; 1.185; 1.057; 1.102
+D: C + official status somewhere,120,0.782,-7.647; 1.001; 1.250; 0.616; 1.008

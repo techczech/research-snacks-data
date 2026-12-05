@@ -1,0 +1,206 @@
+iso3,name,speakers_m,fw2_documents,fw2_words,fw2_words_per_speaker,wikipedia_articles
+yue,Yue Chinese,155.293,314951,157119499,1.0,
+lah,Lahnda,100.981,,,,
+wuu,Wu Chinese,84.962,11739,3441825,0.0,48630
+fil,Filipino,73.355,2349050,1636238017,22.3,
+arz,Egyptian Arabic,71.198,853290,345040810,4.8,1634304
+pcm,Nigerian Pidgin,49.717,1209,628561,0.0,1742
+apc,North Levantine Arabic,43.683,69740,19512279,0.4,
+hsn,Xiang Chinese,41.065,,,,
+nan,Southern Min,40.728,2891,1600527,0.0,434755
+arq,Algerian Arabic,39.029,96,30130,0.0,
+hak,Hakka Chinese,35.424,3219,1290233,0.0,10531
+bho,Bhojpuri,34.639,18467,8036065,0.2,9458
+ary,Moroccan Arabic,32.527,2365405,843523994,25.9,21274
+apd,Sudanese Arabic,30.785,,,,
+skr,Saraiki,30.284,500,271498,0.0,25171
+awa,Awadhi,27.458,1902,1044440,0.0,3023
+gan,Gan Chinese,24.073,,,,6822
+bar,Bavarian,22.82,37025,20917214,0.9,27255
+mai,Maithili,20.333,22787,14026766,0.7,14365
+mad,Madurese,17.763,582,448657,0.0,5753
+rkt,Rangpuri,17.025,,,,
+bgc,Haryanvi,16.91,,,,
+mag,Magahi,16.91,254,401171,0.0,3833
+mwr,Marwari,16.91,,,,
+tts,Isan,16.781,,,,
+fuv,Nigerian Fulfulde,15.862,969,516366,0.0,
+hne,Chhattisgarhi,15.5,12826,7630943,0.5,
+dcc,Deccan Marathi,13.95,,,,
+nds,Low German,12.049,64394,34122691,2.8,94113
+ilo,Ilocano,11.355,21304,9434558,0.8,15528
+lua,Luba-Kasai,11.079,2332,2702483,0.2,
+aeb,Tunisian Arabic,10.844,19979,9889783,0.9,
+umb,Umbundu,10.789,1315,1090820,0.1,
+bam,Bambara,10.555,2573,901084,0.1,931
+hil,Hiligaynon,9.935,43810,24304680,2.4,
+kik,Gikuyu,9.902,7292,722464,0.1,3070
+kmb,Kimbundu,9.301,1306,1234062,0.1,
+mey,Hassaniya Arabic,9.252,,,,
+mos,Mooré,9.217,2240,2708790,0.3,1329
+ful,Fula,8.956,,,,22897
+bal,Balochi,8.751,,,,
+kri,Krio,8.665,130,31356,0.0,
+iii,Nuosu,8.496,,,,
+min,Minangkabau,8.447,557,457476,0.1,230224
+gsw,Alemannic,8.439,58314,31979438,3.8,
+syl,Sylheti,8.435,69,50411,0.0,1264
+zgh,Standard Moroccan Tamazight,8.225,237,83245,0.0,12315
+man,Manding,7.897,,,,
+bjj,Kannauji,7.891,,,,
+sat,Santali,7.75,2252,960556,0.1,16737
+dyu,Dioula,7.374,2752,1364581,0.2,
+tpi,Tok Pisin,7.133,4711,3020310,0.4,1418
+bem,Bemba,7.072,1787,1484866,0.2,
+nod,Lanna,6.712,433,207523,0.0,
+cop,Coptic,6.675,1569,1125404,0.2,
+shi,Tashelhit,6.505,817,410140,0.1,10898
+wtm,Mewati,6.482,,,,
+luy,Luhya,6.407,,,,
+bew,Betawi,5.913,442907,327075482,55.3,3350
+suk,Sukuma,5.869,402,282751,0.0,
+luo,Dholuo,5.708,2698,1969599,0.3,
+ckb,Sorani,5.607,,,,
+sou,Southern Thai,5.594,,,,
+ewe,Ewe,5.321,6973,8152713,1.5,1482
+knn,Maharashtrian Konkani,5.214,,,,
+ban,Balinese,5.068,9233,9946735,2.0,39647
+vmf,Main-Franconian,5.047,,,,
+bug,Bugis,4.532,32,33054,0.0,15974
+kok,Konkani,4.509,,,,
+dje,Zarma,4.478,46,48460,0.0,
+kam,Kamba,4.427,1438,695653,0.2,
+kln,Kalenjin,4.427,,,,
+mzn,Mazanderani,4.419,1649,603479,0.1,76273
+ndc,Ndau,4.348,764,601566,0.1,
+vmw,Makhuwa,4.336,956,631490,0.1,
+hno,Northern Hindko,4.29,,,,
+bjn,Banjar,4.228,3975,2260307,0.5,12564
+sid,Sidamo,4.149,1487,579906,0.1,
+glk,Gilaki,4.066,12300,5693363,1.4,48316
+lir,Liberian Kreyol,4.024,,,,
+sdh,Southern Kurdish,3.977,113689,43133077,10.8,
+swv,Shekhawati,3.946,,,,
+ace,Acehnese,3.942,2982,2454325,0.6,13086
+rif,Tarifit,3.877,,,,
+lmo,Lombard,3.838,15040,11839181,3.1,80515
+gbm,Garhwali,3.805,,,,
+lmn,Lambadi,3.805,,,,
+tiv,Tiv,3.788,2139,2431827,0.6,
+shn,Shan,3.749,19218,3981060,1.1,57100
+fon,Fon,3.674,1639,1434180,0.4,5653
+kab,Kabyle,3.668,11541,5946346,1.6,7214
+tzm,Central Atlas Tamazight,3.664,2736,965408,0.3,
+sus,Susu,3.63,1220,960807,0.3,
+bik,Bikol,3.548,,,,
+mfa,Kelantan-Pattani Malay,3.496,,,,
+gon,Gondi,3.382,,,,
+efi,Efik,3.314,4579,3516470,1.1,
+ibb,Ibibio,3.314,,,,
+bci,Baoulé,3.298,1503,1618821,0.5,
+nyn,Runyankole,3.105,1744,649144,0.2,
+kfy,Kumaoni,3.1,,,,
+brh,Brahui,3.028,6795,3525701,1.2,
+guz,Gusii,2.854,389,138390,0.0,
+doi,Dogri-Kangri-Bhateali,2.818,1174,617515,0.2,
+sas,Sasak,2.731,398,356486,0.1,
+bej,Beja,2.725,,,,
+fbl,West Albay Bikol,2.72,,,,
+pam,Kapampangan,2.72,2005,1320276,0.5,10222
+jam,Jamaican Patois,2.683,1410,712029,0.3,1721
+kru,Kurukh,2.677,28,27552,0.0,
+cgg,Kiga,2.661,10,1505,0.0,
+lub,Luba-Katanga,2.654,2891,2282490,0.9,
+xog,Soga,2.612,36,10662,0.0,
+bbc,Toba Batak,2.59,4981,7082279,2.7,1506
+men,Mende,2.555,608,440474,0.2,
+sck,Nagpuri,2.536,15,10453,0.0,
+wbq,Waddar,2.536,,,,
+tem,Temne,2.371,21,12583,0.0,
+tum,Tumbuka,2.369,516,134049,0.1,20285
+haz,Hazaragi,2.367,,,,
+teo,Teso,2.353,787,458355,0.2,
+mer,Meru,2.33,613,71421,0.0,
+toi,Tonga,2.288,1649,1125316,0.5,
+ngl,Lomwe,2.268,365,234330,0.1,
+xnr,Kangri,2.255,,,,
+nym,Nyamwezi,2.226,,,,
+bgn,Western Balochi,2.186,,,,
+mww,Hmong Daw,2.18,158808,130993837,60.1,
+wal,Wolayttattuwa,2.134,2590,1686197,0.8,
+khn,Khandeshi,2.114,,,,
+tcy,Tulu,2.114,1410,620166,0.3,4133
+wbr,Wagdi,2.114,,,,
+lrc,Northern Luri,2.113,112,20359,0.0,
+srr,Serer,2.073,50,29660,0.0,
+nde,Northern Ndebele,2.058,22657,6503145,3.2,
+mak,Makassar,2.055,142,293489,0.1,
+tmh,Tuareg,2.042,,,,
+brx,Bodo,1.973,3262,806060,0.4,
+mas,Maasai,1.944,711,111927,0.1,
+ljp,Lampung-Abung,1.943,529,339649,0.2,
+laj,Lango,1.873,39,53381,0.0,
+rhg,Rohingya,1.872,16,6179,0.0,
+fuq,Central-Eastern Niger Fulfulde,1.844,5,4311,0.0,
+noe,Nimadi,1.832,,,,
+chv,Chuvash,1.831,81380,39205795,21.4,59385
+ach,Acholi,1.823,2522,1416393,0.8,
+kon,Kongo,1.731,,,,2161
+abr,Bono,1.729,,,,
+ffm,Maasina Fulfulde,1.693,614,594016,0.4,
+bhb,Bhili,1.691,,,,
+kde,Makonde,1.687,285,132317,0.1,
+bin,Edo,1.681,802,712191,0.4,
+rmt,Domari,1.679,,,,
+pag,Pangasinan,1.656,2712,1670804,1.0,2654
+kek,Q’eqchi’,1.633,1391,1072668,0.7,
+dnj,Dan,1.629,430,498003,0.3,
+kpe,Kpelle,1.619,230,114308,0.1,
+cak,Kaqchikel,1.606,5769,3215997,2.0,
+quc,K’iche’,1.57,4772,2577804,1.6,
+mni,Meitei,1.569,4969,4450953,2.8,10534
+che,Chechen,1.549,22345,12803288,8.3,875354
+seh,Chibarwe,1.534,955,755388,0.5,
+mgh,Makhuwa-Meetto,1.501,186,69990,0.0,
+aln,Gheg,1.463,569,388695,0.3,
+kaa,Karakalpak,1.458,14062,5764284,4.0,91710
+myx,Masaba,1.429,77,28315,0.0,
+bum,Bulu,1.424,937,745813,0.5,
+mdh,Maguindanao,1.419,,,,
+raj,Rajasthani,1.409,,,,
+hoc,Ho,1.395,,,,
+vec,Venetian,1.382,5774,2376573,1.7,69641
+mtr,Mewari,1.367,,,,
+fvr,Fur,1.363,,,,
+unr,Mundari,1.33,,,,
+tsg,Tausug,1.301,349,169190,0.1,
+hrx,Hunsrik,1.298,165,126642,0.1,
+snk,Soninke,1.297,,,,
+bhi,Bhilali,1.296,,,,
+rej,Rejang,1.295,27,83448,0.1,
+sef,Cebaara,1.289,,,,
+bqi,Bakhtiari,1.237,,,,
+gur,Farefare,1.211,1690,762457,0.6,1385
+vls,West Flemish,1.198,7041,3242819,2.7,8430
+kxm,Northern Khmer,1.189,30,6599,0.0,
+zza,Zazaki,1.178,,,,46218
+hoj,Hadauti,1.155,,,,
+gor,Gorontalo,1.154,567,284532,0.2,15177
+bez,Bena,1.147,,,,
+ksb,Shambala,1.147,3,1296,0.0,
+loz,Lozi,1.144,3699,3247891,2.8,
+tig,Tigre,1.142,1,94,0.0,514
+rng,Ronga,1.134,188,144117,0.1,
+kbd,Kabardian,1.127,6937,4435271,3.9,1675
+mxc,Manyika,1.115,,,,
+mwk,Kita Maninka,1.1,,,,
+ars,Najdi Arabic,1.096,298167,269942711,246.2,
+luz,Southern Luri,1.061,,,,
+kfr,Kutchi language,1.057,,,,
+qug,Chimborazo Highland Quichua,1.044,2231,2584903,2.5,
+tly,Talysh,1.044,2821,1027458,1.0,10269
+nij,Ngaju,1.042,664,379939,0.4,
+ada,Dangme,1.038,1037,1346038,1.3,
+srd,Sardinian,1.036,26072,12753682,12.3,7861
+hnd,Southern Hindko,1.035,,,,
+new,Newar,1.027,17464,9095000,8.9,75063

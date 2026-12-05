@@ -1,0 +1,352 @@
+wikimedia_code,language,articles
+en,English,7273805
+ca,Catalan,809542
+de,German,3169637
+fr,French,2792765
+it,Italian,1999036
+pt,Portuguese,1192047
+ja,Japanese,1531366
+ru,Russian,2133192
+es,Spanish,2154163
+sv,Swedish,2631610
+nl,Dutch,2233621
+pl,Polish,1716835
+simple,Simple English,286944
+eo,Esperanto,391532
+af,Afrikaans,147996
+no,Norwegian (Bokmål),696872
+eu,Basque,506692
+sh,Serbo-Croatian,462069
+da,Danish,317071
+fi,Finnish,629590
+sl,Slovene,200140
+ia,Interlingua,30516
+la,Latin,142792
+cs,Czech,603840
+or,Odia,21330
+as,Assamese,26976
+kk,Kazakh,246616
+ky,Kyrgyz,77998
+ne,Nepali,30144
+pa,Punjabi,59763
+et,Estonian,263362
+fy,West Frisian,61545
+ko,Korean,776012
+zh,Chinese (writtenvernacular Chinese),1569177
+ms,Malay,445838
+vi,Vietnamese,1306657
+am,Amharic,15752
+el,Greek,275773
+tr,Turkish,712411
+bs,Bosnian,99225
+ml,Malayalam,89557
+mi,Māori,8070
+ps,Pashto,77285
+zu,Zulu,13118
+qu,Quechua (Southern Quechua),24750
+hr,Croatian,237118
+sr,Serbian,711919
+lt,Lithuanian,227415
+bh,Bhojpuri,9458
+lv,Latvian,147449
+gl,Galician,251231
+sw,Swahili,139892
+id,Indonesian,806853
+mr,Marathi,104649
+kn,Kannada,35443
+cy,Welsh,284939
+ar,Arabic,1341613
+he,Hebrew,410289
+hu,Hungarian,577285
+hi,Hindi,172540
+ro,Romanian,551086
+wa,Walloon,13061
+nah,Nahuatl,1426
+sk,Slovak,262735
+mk,Macedonian,167355
+gv,Manx,7146
+gd,Scottish Gaelic,15957
+ta,Tamil,192703
+tt,Tatar,710327
+ga,Irish,64695
+sq,Albanian,106406
+oc,Occitan,91093
+ka,Georgian,202599
+als,Alemannic German,31887
+sa,Sanskrit,12594
+th,Thai,190483
+tl,Tagalog,50896
+is,Icelandic,60668
+bg,Bulgarian,313478
+co,Corsican,9680
+te,Telugu,132047
+fa,Persian,1120984
+uz,Uzbek,377338
+roa-rup,Aromanian,1390
+io,Ido,67072
+az,Azerbaijani,219875
+to,Tongan,2049
+ku,Kurdish (Kurmanji),92465
+ur,Urdu,737279
+bn,Bengali,193711
+tg,Tajik,119821
+vo,Volapük,58886
+uk,Ukrainian,1445672
+tk,Turkmen,7364
+mn,Mongolian,28998
+st,Sotho,2304
+yi,Yiddish,15860
+jv,Javanese,75692
+su,Sundanese,63071
+ks,Kashmiri,12004
+csb,Kashubian,5931
+mg,Malagasy,104557
+sc,Sardinian,7861
+tok,Toki Pona,4930
+chr,Cherokee,1004
+rm,Romansh,3909
+zh-min-nan,Southern Min,434755
+fo,Faroese,14223
+br,Breton,92128
+bi,Bislama,1518
+tpi,Tok Pisin,1418
+om,Oromo,1973
+arc,Aramaic (Syriac),1920
+hy,Armenian,333767
+my,Burmese,113670
+gu,Gujarati,30950
+ast,Asturian,141798
+se,Northern Sámi,7932
+an,Aragonese,89264
+lb,Luxembourgish,68342
+nn,Norwegian (Nynorsk),181618
+kv,Komi,5835
+li,Limburgish,15225
+xh,Xhosa,2603
+ug,Uyghur,9767
+sn,Shona,11956
+ch,Chamorro,580
+ie,Interlingue,13886
+jbo,Lojban,1393
+ts,Tsonga,1329
+be-tarask,Belarusian(Taraškievica orthography),91666
+dv,Maldivian,3237
+lo,Lao,5680
+tw,Twi,4749
+ay,Aymara,5306
+tn,Tswana,6136
+nv,Navajo,22668
+so,Somali,14198
+ik,Iñupiaq,599
+fj,Fijian,1729
+mt,Maltese,8119
+iu,Inuktitut,426
+ss,Swazi,1197
+got,Gothic,1037
+ang,Old English,5397
+ln,Lingala,5367
+av,Avar,4100
+scn,Sicilian,26376
+sm,Samoan,1208
+ve,Venda,930
+ab,Abkhaz,6757
+rw,Kinyarwanda,11410
+cv,Chuvash,59385
+tum,Tumbuka,20285
+bm,Bambara,931
+map-bms,Banyumasan,13980
+gn,Guarani,6039
+ilo,Ilocano,15528
+pam,Kapampangan,10222
+vec,Venetian,69641
+fiu-vro,Võro,6970
+wo,Wolof,1766
+pi,Pali,301
+haw,Hawaiian,2901
+ty,Tahitian,1252
+km,Khmer,13162
+fur,Friulian,6086
+ce,Chechen,875354
+os,Ossetian,21762
+ee,Ewe,1482
+ba,Bashkir,64321
+chy,Cheyenne,718
+za,Zhuang (Standard Zhuang),3030
+ff,Fula,22897
+ceb,Cebuano,6116380
+sco,Scots,34029
+si,Sinhala,26041
+ksh,Ripuarian,3041
+ht,Haitian Creole,72154
+ti,Tigrinya,376
+ki,Kikuyu,3070
+war,Waray,1267104
+lmo,Lombard,80515
+ny,Chewa,1168
+lad,Judaeo-Spanish,4102
+udm,Udmurt,5919
+rn,Kirundi,730
+bug,Buginese,15974
+rmy,Romani (Vlax Romani),767
+glk,Gilaki,48316
+nrm,Norman,5059
+sd,Sindhi,23964
+pdc,Pennsylvania Dutch,2145
+lg,Luganda,6224
+vls,West Flemish,8430
+kg,Kongo,2161
+nds-nl,Dutch Low Saxon,8110
+frp,Franco-Provençal,5843
+xal,Kalmyk Oirat,1578
+zh-yue,Cantonese,154513
+bat-smg,Samogitian,17276
+pap,Papiamento,5862
+pms,Piedmontese,71568
+nds,Low German,86003
+tet,Tetun,2997
+lij,Ligurian,11692
+bar,Bavarian,27255
+new,Newar,75063
+zh-classical,Classical Chinese,14917
+bpy,Bishnupriya Manipuri,25098
+bxr,Buryat (Russia Buriat),2932
+cdo,Eastern Min,16780
+eml,Emilian–Romagnol,14374
+mzn,Mazanderani,76273
+nov,Novial,2067
+cu,Old Church Slavonic,1521
+pag,Pangasinan,2654
+roa-tara,Tarantino,9508
+diq,Zaza,46218
+zea,Zeelandic,7456
+cbk-zam,Zamboanga Chavacano,2876
+wuu,Wu Chinese,48630
+hsb,Upper Sorbian,14303
+lbe,Lak,1054
+nap,Neapolitan,15056
+ext,Extremaduran,4304
+be,Belarusian (officialNarkamaŭka orthography),277889
+hak,Hakka Chinese,10531
+kab,Kabyle,7214
+bcl,Central Bikol,22860
+yo,Yoruba,41392
+crh,Crimean Tatar,29960
+myv,Erzya,7878
+mdf,Moksha,7631
+szl,Silesian,61817
+sah,Yakut,18314
+gan,Gan Chinese,6822
+pnb,Western Punjabi,75859
+hif,Fiji Hindi,12537
+kaa,Karakalpak,91710
+dsb,Lower Sorbian,3471
+stq,Saterland Frisian,4205
+srn,Sranan Tongo,1135
+arz,Egyptian Arabic,1634304
+pnt,Pontic Greek,687
+pcd,Picard,6165
+mhr,Meadow Mari,11326
+ace,Acehnese,13086
+mwl,Mirandese,4351
+ckb,Kurdish (Sorani),85521
+krc,Karachay-Balkar,3144
+frr,North Frisian,21755
+bjn,Banjarese,12564
+mrj,Hill Mari,10437
+koi,Komi-Permyak,3473
+gag,Gagauz,3009
+pfl,Palatine German,2874
+rue,Rusyn,7450
+kbd,Kabardian,1675
+ltg,Latgalian,1164
+xmf,Mingrelian,22536
+sg,Sango,378
+nso,Northern Sotho,9139
+vep,Veps,7126
+lez,Lezgian,4704
+kw,Cornish,7287
+min,Minangkabau,230224
+tyv,Tuvan,4127
+mai,Maithili,14365
+gom,Konkani (Goan Konkani),3647
+azb,South Azerbaijani,244985
+jam,Jamaican Patois,1721
+tcy,Tulu,4133
+olo,Livvi-Karelian,5306
+ady,Adyghe,650
+dty,Doteli,3824
+atj,Atikamekw,2083
+kbp,Kabiye,1716
+din,Dinka,340
+gor,Gorontalo,15177
+inh,Ingush,2561
+lfn,Lingua Franca Nova,4691
+ig,Igbo,49343
+sat,Santali,16737
+shn,Shan,57100
+bo,Central Tibetan (Lhasa Tibetan),8114
+hyw,Western Armenian,15133
+nqo,N'Ko,1623
+ban,Balinese,39647
+mnw,Mon,5412
+gcr,French Guianese Creole,1098
+szy,Sakizaya,2760
+ha,Hausa,122352
+awa,Awadhi,3023
+ary,Moroccan Arabic,21274
+lld,Ladin,183275
+smn,Inari Sámi,6818
+skr,Saraiki,25171
+mad,Madurese,5753
+avk,Kotava,29915
+nia,Nias,1831
+mni,Meitei,10534
+alt,Southern Altai,1119
+tay,Atayal,2587
+trv,Seediq,1201
+dag,Dagbani,14600
+shi,Shilha,10898
+ami,Amis,1143
+pwn,Paiwan,378
+guw,Gun,1701
+kcg,Tyap,2195
+blk,Pa'O,3150
+pcm,Nigerian Pidgin,1742
+gur,Farefare (Gurene),1385
+guc,Wayuu,726
+anp,Angika,1697
+fat,Fante,1801
+gpe,Ghanaian Pidgin English,6005
+tly,Talysh,10269
+fon,Fon,5653
+dga,Dagaare,3481
+bbc,Toba Batak,1506
+zgh,Standard Moroccan Amazigh,12315
+bew,Betawi,3350
+igl,Igala,1913
+kus,Kusaal,1382
+dtp,Dusun,2069
+btm,Mandailing Batak,1238
+dz,Dzongkha,386
+bdr,West Coast Bajau,324
+kge,Komering,2911
+mos,Mooré,1329
+iba,Iban,2768
+ann,Obolo,441
+rsk,Pannonian Rusyn,1702
+nr,Southern Ndebele,340
+tdd,Tai Nuea,464
+tig,Tigre,514
+knc,Central Kanuri,2171
+syl,Sylheti,1264
+nup,Nupe,1280
+rki,Rakhine,2300
+kaj,Jju,304
+ppl,Nawat,266
+kai,Karekare,2070
+mag,Magahi,3833
+isv,Interslavic,1811
+bol,Bole,500
+nostalgia,English,0
+test,English,0
+abstract,English,0
