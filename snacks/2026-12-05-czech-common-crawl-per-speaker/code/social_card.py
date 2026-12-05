@@ -30,7 +30,7 @@ ax.set_xlim(0, 4.4); ax.grid(axis="x", color="#ddd"); ax.set_axisbelow(True)
 ax.set_xlabel("Common Crawl pages per speaker (first- and second-language speakers)", fontsize=14, color="#444")
 fig.text(0.02, 0.94, "Czech leads web pages per speaker among languages with 1M+ speakers",
          fontsize=24, fontweight="bold", color="#111")
-fig.text(0.02, 0.895, "Only Estonian and Icelandic (both under 1M speakers) have more. Estonian: 3.88 per speaker, nearly twice Czech's 1.98",
+fig.text(0.02, 0.895, "Of smaller national languages, Estonian has nearly twice as many (3.88) and Icelandic more (2.20)",
          fontsize=17, color="#444")
 fig.text(0.02, 0.025, "Data: Common Crawl CC-MAIN-2026-47 language statistics (CLD2); Unicode CLDR 49 speaker estimates.   "
          "researchsnacks.semanticmachines.fyi", fontsize=12, color="#666")
