@@ -1,7 +1,7 @@
 iso3,name,ethnologue_total_m,cldr_speakers_m,ratio
 eng,English,1493.0,1733.041,1.16
-zho,Chinese,1183.0,1324.619,1.12
-hin,Hindi,611.0,581.728,0.95
+zho,Chinese,1183.0,1324.222,1.12
+hin,Hindi,611.0,580.318,0.95
 spa,Spanish,561.0,512.399,0.91
 ara,Arabic,335.0,378.793,1.13
 fra,French,334.0,332.956,1.0
@@ -18,10 +18,11 @@ mar,Marathi,99.0,98.639,1.0
 vie,Vietnamese,97.0,92.371,0.95
 tel,Telugu,96.0,101.457,1.06
 swa,Swahili,95.0,194.102,2.04
-hau,Hausa,94.0,45.194,0.48
+hau,Hausa,94.0,42.827,0.46
 tur,Turkish,94.0,82.42,0.88
+tgl,Tagalog,87.0,73.355,0.84
 tam,Tamil,86.0,90.777,1.06
-yue,Yue Chinese,86.0,155.293,1.81
+yue,Yue Chinese,86.0,81.659,0.95
 wuu,Wu Chinese,83.0,84.962,1.02
 fas,Persian,82.0,89.208,1.09
 kor,Korean,82.0,79.279,0.97

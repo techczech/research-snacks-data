@@ -49,6 +49,9 @@ for r in rd("cc-languages.csv"):
     if r["primary_language"] == "<unknown>": total[r["crawl"]] = float(r["pages"]) / float(r["%pages/crawl"]) * 100 if float(r["%pages/crawl"]) else 0
     cc[r["crawl"]][r["primary_language"]] = float(r["pages"])
 for c in cc: total[c] = sum(cc[c].values())
+# JUDGEMENT: Common Crawl reports Norwegian Nynorsk (nno) apart from Norwegian (nor); CLDR counts Norwegian users once, so merge the pages
+for c in cc:
+    if "nno" in cc[c]: cc[c]["nor"] = cc[c].get("nor", 0) + cc[c].pop("nno")
 modern = sorted(c for c in cc if c >= "CC-MAIN-2018-34")
 cur = cc[LATEST]
 
@@ -58,9 +61,9 @@ iso1_to_3 = {r["iso1"]: r["iso3"] for r in wd.values() if r["iso1"]}
 wm_to_3 = {r["wikimedia_code"]: r["iso3"] for r in wd.values() if r["wikimedia_code"]}
 NAME = {k: v["name"] for k, v in wd.items()}
 # JUDGEMENT: CLDR codes that need a manual match to the Common Crawl (ISO 639-3) code
-CLDR_FIX = {"nb": "nor", "nn": "nor", "no": "nor", "mo": "ron", "sh": "hrv", "zh": "zho", "ar": "ara", "ms": "msa", "fa": "fas", "sq": "sqi", "et": "est", "lv": "lav", "uz": "uzb", "az": "aze", "mn": "mon", "sw": "swa", "ku": "kur", "ps": "pus", "or": "ori", "he": "heb", "yi": "yid"}
+CLDR_FIX = {"nb": "nor", "nn": "nor", "no": "nor", "fil": "tgl", "mo": "ron", "sh": "hrv", "zh": "zho", "ar": "ara", "ms": "msa", "fa": "fas", "sq": "sqi", "et": "est", "lv": "lav", "uz": "uzb", "az": "aze", "mn": "mon", "sw": "swa", "ku": "kur", "ps": "pus", "or": "ori", "he": "heb", "yi": "yid"}
 # JUDGEMENT: FineWeb-2 / Wikipedia codes that name a language CC reports under another code
-ALIAS = {"cmn": "zho", "arb": "ara", "pes": "fas", "prs": "fas", "zsm": "msa", "nob": "nor", "nno": "nor", "ekk": "est", "lvs": "lav", "swh": "swa", "uzn": "uzb", "azj": "aze", "khk": "mon", "als": "sqi", "ory": "ori", "pbt": "pus", "kmr": "kur", "ckb": "kur", "gug": "grn", "plt": "mlg", "npi": "nep", "gaz": "orm", "gax": "orm", "hae": "orm", "quy": "que", "quz": "que", "azb": "aze", "uzs": "uzb", "ayr": "aym", "ayc": "aym", "swc": "swa", "ydd": "yid", "knc": "kau", "lvs": "lav", "yue": "yue"}
+ALIAS = {"cmn": "zho", "arb": "ara", "pes": "fas", "prs": "fas", "zsm": "msa", "nob": "nor", "nno": "nor", "fil": "tgl", "ekk": "est", "lvs": "lav", "swh": "swa", "uzn": "uzb", "azj": "aze", "khk": "mon", "als": "sqi", "ory": "ori", "pbt": "pus", "kmr": "kur", "ckb": "kur", "gug": "grn", "plt": "mlg", "npi": "nep", "gaz": "orm", "gax": "orm", "hae": "orm", "quy": "que", "quz": "que", "azb": "aze", "uzs": "uzb", "ayr": "aym", "ayc": "aym", "swc": "swa", "ydd": "yid", "knc": "kau", "lvs": "lav", "yue": "yue"}
 
 
 def to3(code):
@@ -70,16 +73,25 @@ def to3(code):
     return base if len(base) == 3 else None
 
 
+# JUDGEMENT: Wikimedia codes that differ from ISO 639 (als is Alemannic German there, not Tosk Albanian)
+WM_FIX = {"als": "gsw", "zh-yue": "yue", "zh-min-nan": "nan", "zh-classical": "lzh", "bat-smg": "sgs", "roa-tara": "nap", "be-tarask": "bel"}
+ALIAS_WM = {k: v for k, v in ALIAS.items() if k != "als"}
+
 # ---- speakers and covariates (CLDR release 49 + World Bank) ----
 terr = {r["territory"]: r for r in rd("cldr49-territories.csv")}
 wb_int = {r["iso2"]: float(r["value"]) for r in rd("worldbank-internet-users-pct.csv")}
 wb_ter = {r["iso2"]: float(r["value"]) for r in rd("worldbank-tertiary-enrolment-pct.csv")}
 spk = defaultdict(float); by_terr = defaultdict(lambda: defaultdict(float)); unmatched = defaultdict(float)
+# CLDR lists script and standard variants (nb, no, nn; bs, bs_Cyrl; yue, yue_Hans) as separate rows for the same people.
+# JUDGEMENT: within one territory, variants that map to the same language code count once, at the largest percentage.
+pct = defaultdict(float)
 for r in rd("cldr49-language-population.csv"):
-    t = terr[r["territory"]]; n = float(t["population"]) * float(r["population_pct"]) / 100
     l = to3(r["language"])
-    if not l: unmatched[r["language"]] += n; continue
-    spk[l] += n; by_terr[l][r["territory"]] += n
+    if not l: unmatched[r["language"]] += float(terr[r["territory"]]["population"]) * float(r["population_pct"]) / 100; continue
+    pct[l, r["territory"]] = max(pct[l, r["territory"]], float(r["population_pct"]))
+for (l, tcode), pc in pct.items():
+    n = float(terr[tcode]["population"]) * pc / 100
+    spk[l] += n; by_terr[l][tcode] += n
 
 
 def wmean(l, f):
@@ -94,10 +106,12 @@ gdppc = lambda t: (float(terr[t]["gdp_usd_ppp"]) / float(terr[t]["population"]))
 lit = lambda t: float(terr[t]["literacy_pct"]) if terr[t]["literacy_pct"] else None
 
 official = set(to3(r["language"]) for r in rd("cldr49-language-population.csv") if r["official_status"] in ("official", "de_facto_official"))
+official_any = official | set(to3(r["language"]) for r in rd("cldr49-language-population.csv") if r["official_status"] == "official_regional")
 # ---- other footprints ----
 wiki = defaultdict(int)
 for r in rd("wikipedia-article-counts.csv"):
-    l = wm_to_3.get(r["wikimedia_code"]) or to3(r["wikimedia_code"]); l = ALIAS.get(l, l)
+    l = WM_FIX.get(r["wikimedia_code"]) or wm_to_3.get(r["wikimedia_code"]) or to3(r["wikimedia_code"])
+    if r["wikimedia_code"] not in WM_FIX: l = ALIAS_WM.get(l, l)
     if l: wiki[l] += int(r["articles"])
 fw = defaultdict(lambda: [0, 0]); bible = defaultdict(list)
 for r in rd("fineweb2-languages.csv"):
@@ -118,8 +132,8 @@ for l in sorted(set(cur) | set(spk)):
                      gdp_pc_ppp=round(gp) if gp else "", tertiary_pct=round(te, 1) if te is not None else "",
                      literacy_pct=round(li, 1) if li is not None else "", main_territory=top,
                      main_territory_share_pct=round(by_terr[l][top] / s * 100, 1) if s else "",
-                     pages_per_speaker=round(pages / s, 4) if s and pages else "",
-                     pages_per_internet_speaker=round(pages / (s * it / 100), 4) if s and it and pages else "",
+                     pages_per_speaker=float(f"{pages / s:.4g}") if s and pages else "",
+                     pages_per_internet_speaker=float(f"{pages / (s * it / 100):.4g}") if s and it and pages else "",
                      wikipedia_articles=wiki.get(l, ""), wikipedia_per_million=round(wiki[l] / s * 1e6, 1) if s and l in wiki else "",
                      fw2_documents=fw[l][1] if l in fw else "", fw2_words=fw[l][0] if l in fw else "",
                      fw2_words_per_speaker=round(fw[l][0] / s, 1) if s and l in fw else ""))
@@ -127,6 +141,7 @@ for r in rows:
     b = bible.get(r["iso3"]); w = sum(x[1] for x in b) if b else 0
     r["fw2_bible_ratio"] = round(sum(x[0] * x[1] for x in b) / w, 3) if b and w else ""
     r["official_somewhere"] = 1 if r["iso3"] in official else 0
+    r["official_incl_regional"] = 1 if r["iso3"] in official_any else 0
 sig = lambda x, n=3: float(f"{x:.{n}g}")
 F = list(rows[0])
 wr("languages-latest.csv", F, rows)
@@ -169,10 +184,13 @@ wr("multiverse-czech-rank.csv", ["choice", "czech_rank", "languages_ranked", "to
 
 # ---- country-code TLD view: pages per resident, no language detection involved ----
 TLD_FIX = {"uk": "GB"}   # JUDGEMENT: TLD to CLDR territory; everything else is the upper-case two-letter code
+# JUDGEMENT: ccTLDs sold and used mainly as generic domains are left out; territories under 300,000 residents are left out
+GENERIC_CCTLD = {"ai", "io", "tv", "cc", "nu", "me", "co", "ly", "fm", "to", "ws", "la", "gg", "sh", "ac", "vc", "tk", "ml", "ga", "cf", "gq", "pw", "st", "gl"}
+MIN_RES = 300_000
 tl = []
 for r in rd("cc-tlds-latest.csv"):
     t = TLD_FIX.get(r["tld"], r["tld"].upper())
-    if len(r["tld"]) == 2 and t in terr and float(terr[t]["population"]) >= 1_000_000:
+    if len(r["tld"]) == 2 and r["tld"] not in GENERIC_CCTLD and t in terr and float(terr[t]["population"]) >= MIN_RES:
         pop = float(terr[t]["population"])
         tl.append([r["tld"], t, int(r["pages"]), int(pop), round(int(r["pages"]) / pop, 3), int(r["domains"]), round(int(r["domains"]) / pop * 1000, 2)])
 tl.sort(key=lambda x: -x[4])
@@ -208,7 +226,9 @@ for k, cols in models.items():
     mrows.append([k, len(pool), round(r2, 3), "; ".join(f"{x:.3f}" for x in b)])
     resid[k] = (res, pred)
 m_o = lambda r: float(r["official_somewhere"])
-b, res, r2, pred = fit(pool, [m_a, m_g, m_t, m_o]); mrows.append(["D: C + official status somewhere", len(pool), round(r2, 3), "; ".join(f"{x:.3f}" for x in b)]); resid["D: C + official status somewhere"] = (res, pred)
+b, res, r2, pred = fit(pool, [m_a, m_g, m_t, m_o]); mrows.append(["D: C + national official status", len(pool), round(r2, 3), "; ".join(f"{x:.3f}" for x in b)]); resid["D: C + national official status"] = (res, pred)
+m_o2 = lambda r: float(r["official_incl_regional"])
+b2, res2, r22, _ = fit(pool, [m_a, m_g, m_t, m_o2]); mrows.append(["D2: C + official status incl. regional", len(pool), round(r22, 3), "; ".join(f"{x:.3f}" for x in b2)])
 wr("models.csv", ["model", "languages", "r_squared", "coefficients (intercept; then in order)"], mrows)
 # H: does missionary-type text push a language above expectation? (FineWeb-2 Bible ratio, languages that have it)
 pairs_b = [(float(r["fw2_bible_ratio"]), resid["B: A + GDP per head"][0][i]) for i, r in enumerate(pool) if r["fw2_bible_ratio"] != ""]
@@ -219,8 +239,12 @@ for i, r in enumerate(pool):
                     gdp_pc_ppp=r["gdp_pc_ppp"], pages_per_speaker=r["pages_per_speaker"],
                     expected_pages_A=int(10 ** resid["A: online speakers"][1][i]), factor_vs_A=sig(10 ** resid["A: online speakers"][0][i]),
                     expected_pages_B=int(10 ** resid["B: A + GDP per head"][1][i]), factor_vs_B=sig(10 ** resid["B: A + GDP per head"][0][i]),
-                    factor_vs_D=sig(10 ** resid["D: C + official status somewhere"][0][i]), official_somewhere=r["official_somewhere"], fw2_bible_ratio=r["fw2_bible_ratio"]))
-out.sort(key=lambda r: -r["factor_vs_A"])
+                    factor_vs_D=sig(10 ** resid["D: C + national official status"][0][i]), official_somewhere=r["official_somewhere"], fw2_bible_ratio=r["fw2_bible_ratio"]))
+out.sort(key=lambda r: -float(r["factor_vs_B"]))
+_big = [r for r in out if float(r["speakers_m"]) >= 1]
+for r in out: r["rank_vs_B_among_1m"] = (_big.index(r) + 1) if r in _big else ""
+r_of = len(_big)
+for r in out: r["of_1m_languages"] = r_of if r["rank_vs_B_among_1m"] != "" else ""
 wr("residuals.csv", list(out[0]), out)
 
 # ---- Czech and neighbours across crawls ----
@@ -271,7 +295,7 @@ summary = [
     ["unmatched CLDR language codes (speakers, m)", round(sum(unmatched.values()) / 1e6, 1)],
     ["Spearman: CC vs FineWeb-2 rank per speaker", round(sp_cf, 2)], ["Spearman: CC vs Wikipedia rank per speaker", round(sp_cw, 2)], ["languages in three-footprint table", len(trows)],
     ["languages with 1M+ speakers and no CLD2 category", len(low)],
-    ["ccTLDs with 1M+ residents in the TLD table", len(tl)], ["rank of .cz by pages per resident", tld_rank], ["top five ccTLDs by pages per resident", tld_top],
+    ["ccTLDs with 300k+ residents, generic-use ccTLDs removed", len(tl)], ["rank of .cz by pages per resident", tld_rank], ["top five ccTLDs by pages per resident", tld_top],
     ["crawls from 2018-34 on", len(modern)], ["crawls where Czech ranks first (1M+ speakers)", sum(1 for p in pairs if p["iso3"] == "ces" and p["rank_per_speaker"] == 1)],
     ["worst Czech rank in any of those crawls", max(p["rank_per_speaker"] for p in pairs if p["iso3"] == "ces")],
     ["crawls where Estonian pages per speaker exceed Czech", sum(1 for c in modern if cc[c].get("est", 0) / spk["est"] > cc[c].get("ces", 0) / spk["ces"])],
