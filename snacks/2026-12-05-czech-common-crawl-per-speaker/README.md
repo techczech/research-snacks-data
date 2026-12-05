@@ -21,10 +21,10 @@ uv run check.py 2026-12-05-czech-common-crawl-per-speaker
 |---|---|
 | `summary.csv` | Czech pages, share, speakers, pages per speaker, rank among 1M+ languages; crawl counts; footprint correlations; the ccTLD rank. |
 | `multiverse-czech-rank.csv` | Czech's rank under seven reasonable choices. |
-| `models.csv`, `residuals.csv` | The four regression models and every language's observed ÷ expected pages. |
+| `models.csv`, `residuals.csv` | The five regression models (A, B, C, D, D2) and every language's observed ÷ expected pages. |
 | `languages-latest.csv` | One row per language: pages, speakers, covariates and the other footprints. |
 | `czech-and-peers-by-crawl.csv` | Pages per speaker and rank in each crawl since 2018-34. |
 | `cctld-pages-per-resident.csv` | Pages per resident for country-code domains. |
 | `three-footprints.csv`, `cc-vs-fineweb2-rank-gaps.csv` | Common Crawl, FineWeb-2 and Wikipedia per speaker, and where Common Crawl and FineWeb-2 disagree most. |
-| `cldr-vs-ethnologue.csv` | The speaker-count cross-check (36 large languages). |
+| `cldr-vs-ethnologue.csv` | The speaker-count cross-check (37 large languages). |
 | `no-cld2-category-1m-speakers.csv` | Languages with 1M+ speakers that the detector has no category for. |

@@ -28,4 +28,5 @@ Estonian pages per speaker (latest),3.878
 "Estonian speakers, CLDR (m)",0.854
 residual (model B) vs FineWeb-2 Bible ratio: languages,66
 residual (model B) vs FineWeb-2 Bible ratio: Pearson r,-0.22
-model D official-status coefficient (log10 units),0.675
+model D official-status coefficient (log10 units),1.014
+model D2 official-status coefficient incl. regional (log10 units),0.675

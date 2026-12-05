@@ -10,12 +10,12 @@
 
 ## Judgement steps
 
-1. Ranking threshold: 1 million speakers. Varied in `multiverse-czech-rank.csv` (0.5, 2, 5 million).
+1. Ranking threshold: 1 million speakers (the Country view also needs 1 million or more residents). Varied in `multiverse-czech-rank.csv` (0.5, 2, 5 million).
 2. CLDR language codes that needed a manual match to Common Crawl codes (`CLDR_FIX`) and FineWeb-2/Wikipedia codes folded into the Common Crawl code (`ALIAS`). Examples: Mandarin `cmn` to `zho`; Norwegian Bokmål and Nynorsk to `nor`.
 3. Country view: languages with 60% or more of their CLDR speakers in one territory are assigned to it.
 4. ccTLD to territory: the upper-case two-letter code, with `uk` as GB. Territories under 300,000 residents and ccTLDs sold mainly as generic domains (list in `analyse.py`) are left out.
 5. Norwegian Nynorsk (`nno`) pages are added to Norwegian (`nor`) in every crawl. CLDR `fil` maps to `tgl`; Wikimedia `als` is Alemannic German, not Tosk Albanian.
-6. Model variables and the 0.5 million cut-off for fitting; four models are shown, none preferred as a causal account.
+6. Model variables and the 0.5 million cut-off for fitting; five models (A, B, C, D, D2) are shown, none preferred as a causal account.
 
 ## Data hygiene (tools/hygiene.py)
 
@@ -28,3 +28,5 @@ Check log started. Data hygiene run on every table. Source number check: CLDR sp
 ## Revision after independent review (5 December 2026)
 
 A second model reviewed the first version and found counting and mapping errors (variant double counting, Tagalog and Nynorsk orphaned, Alemannic/Albanian Wikipedia mix-up, a ccTLD size filter that dropped .is, Kashmiri rounded to zero on a log chart). All were fixed and all tables regenerated. FineWeb-2 has no English; that is stated on the page.
+
+Known small undercount: where CLDR splits a territory by script (Uzbek and Azerbaijani, Latin plus Cyrillic), taking the largest percentage drops the second script's speakers (about 14% for Uzbek, 3% for Azerbaijani). It changes no shown table or ranking.

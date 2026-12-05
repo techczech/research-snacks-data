@@ -124,9 +124,20 @@ fig = fig_frame(11, 6.8, "Czech is first to fourth by pages per speaker in every
 ax = fig.add_axes([0.07, 0.12, 0.86, 0.73]); ax.set_facecolor(SURF); ax.grid(axis="y", color=GRID); ax.set_axisbelow(True)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 crawls = sorted({d["crawl"] for d in d4})
+series = {}
 for lg, c in colors.items():
     ys = [next(float(d["pages_per_speaker"]) for d in d4 if d["crawl"] == cr and d["language"] == lg) for cr in crawls]
-    ax.plot(range(len(crawls)), ys, color=c, lw=3 if lg == "Czech" else 1.8); ax.text(len(crawls) - 0.6, ys[-1], lg, color=c, va="center", fontsize=10.5)
+    series[lg] = ys
+    ax.plot(range(len(crawls)), ys, color=c, lw=3 if lg == "Czech" else 1.8)
+# end labels, nudged apart so close lines (Polish, German) do not overlap
+ymax = max(max(v) for v in series.values()); gap = 0.055 * ymax
+pos = {}; last = None
+for lg in sorted(series, key=lambda k: series[k][-1]):
+    y = series[lg][-1]
+    if last is not None and y < last + gap: y = last + gap
+    pos[lg] = last = y
+for lg, c in colors.items():
+    ax.text(len(crawls) - 0.6, pos[lg], lg, color=c, va="center", fontsize=10.5)
 ax.set_xticks(range(0, len(crawls), 6)); ax.set_xticklabels([crawls[i] for i in range(0, len(crawls), 6)], fontsize=9); ax.set_xlim(-0.5, len(crawls) + 3); ax.set_ylabel("Pages per speaker")
 fig.savefig(OUT / "4-czech-over-crawls.png", dpi=150, facecolor=SURF); plt.close(fig)
 out("4-czech-over-crawls", list(d4[0]), d4, {

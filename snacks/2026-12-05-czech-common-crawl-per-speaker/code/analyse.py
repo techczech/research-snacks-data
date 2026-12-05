@@ -301,7 +301,8 @@ summary = [
     ["crawls where Estonian pages per speaker exceed Czech", sum(1 for c in modern if cc[c].get("est", 0) / spk["est"] > cc[c].get("ces", 0) / spk["ces"])],
     ["Estonian pages per speaker (latest)", by["est"]["pages_per_speaker"]], ["Estonian speakers, CLDR (m)", by["est"]["speakers_m"]],
     ["residual (model B) vs FineWeb-2 Bible ratio: languages", bib_n], ["residual (model B) vs FineWeb-2 Bible ratio: Pearson r", round(bib_r, 2)],
-    ["model D official-status coefficient (log10 units)", mrows[-1][3].split("; ")[-1]],
+    ["model D official-status coefficient (log10 units)", mrows[-2][3].split("; ")[-1]],
+    ["model D2 official-status coefficient incl. regional (log10 units)", mrows[-1][3].split("; ")[-1]],
 ]
 wr("summary.csv", ["measure", "value"], summary)
 print("ok")
