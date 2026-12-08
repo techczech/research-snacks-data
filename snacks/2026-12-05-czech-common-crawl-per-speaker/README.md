@@ -1,12 +1,12 @@
 ---
 title: "Is Czech the most represented language in Common Crawl per speaker? — checking guide"
 date: 2026-12-05
-provenance: Research Snack draft; public sources fetched 5 December 2026
+provenance: Research Snack published 5 December 2026; public sources fetched 5 December 2026
 ---
 
 # Is Czech the most represented language in Common Crawl per speaker?
 
-The page (preview until released) is at https://researchsnacks.semanticmachines.fyi/2026-12-05-czech-common-crawl-per-speaker/.
+The page is at https://researchsnacks.semanticmachines.fyi/2026-12-05-czech-common-crawl-per-speaker/.
 
 From the repository root:
 
