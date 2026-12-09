@@ -62,6 +62,41 @@ out("1-pages-per-speaker", list(d1[0]), d1, {
                  "tooltip": [{"field": "language"}, {"field": "pages_per_speaker", "title": "Pages per speaker"}, {"field": "pages", "title": "Pages", "format": ","},
                              {"field": "speakers_millions", "title": "Speakers (m)"}]}})
 
+# 6. Pages per speaker, every size of language (top 20 of all languages with a CLDR speaker count and a page), under-1M marked
+allsz = [r for r in rd("pages-per-speaker-all-sizes.csv")][:20]
+CAP = 4.6
+LIGHT = "#bcd6f5"
+def grp(r): return "Czech" if r["iso3"] == "ces" else ("1M+ speakers" if r["size_group"] == "1M+" else "Under 1M speakers")
+def fmt(v): return f"{v:,.0f}" if v >= 100 else f"{v:.2f}"
+d6 = [dict(rank=int(r["rank"]), language=r["name"], pages_per_speaker=r["pages_per_speaker"], axis_value=min(float(r["pages_per_speaker"]), CAP),
+           pages=r["cc_pages"], speakers_millions=r["speakers_m"], group=grp(r), label=fmt(float(r["pages_per_speaker"])) + (" (off the scale)" if float(r["pages_per_speaker"]) > CAP else ""))
+      for r in allsz]
+fig = fig_frame(11, 7.4, "With no minimum size, Czech is sixth per speaker",
+                "Pages per speaker, November 2026 crawl. Top 20 of the 152 languages with a speaker count and a page.")
+ax = fig.add_axes([0.2, 0.15, 0.74, 0.72]); style(ax); ax.set_xlim(0, 5.3)
+for i, d in enumerate(d6[::-1]):
+    v = d["axis_value"]; g = d["group"]
+    ax.barh(i, v, color=CZ if g == "Czech" else (LIGHT if g == "Under 1M speakers" else BLUE),
+            edgecolor=BLUE if g == "Under 1M speakers" else "none", linewidth=1.4 if g == "Under 1M speakers" else 0, hatch="////" if g == "Under 1M speakers" else None)
+    ax.text(v + 0.04, i, d["label"], va="center", fontsize=10.5, color=INK2)
+ax.text(5.25, 14.2, "Latin, Manx and Sanskrit have\n1,000 to 17,000 speakers in CLDR;\ntheir bars are cut at 4.6.", ha="right", va="center", fontsize=10.5, color=INK2)
+ax.set_yticks(range(len(d6))); ax.set_yticklabels([d["language"] for d in d6][::-1])
+ax.set_xlabel("Pages per speaker (speakers: CLDR language-use estimates, including second-language users)")
+from matplotlib.patches import Patch
+ax.legend(handles=[Patch(facecolor=CZ, label="Czech"), Patch(facecolor=BLUE, label="1 million or more speakers"),
+                   Patch(facecolor=LIGHT, edgecolor=BLUE, hatch="////", label="Under 1 million speakers")], loc="lower right", frameon=False, fontsize=11)
+fig.savefig(OUT / "6-pages-per-speaker-all-sizes.png", dpi=150, facecolor=SURF); plt.close(fig)
+out("6-pages-per-speaker-all-sizes", list(d6[0]), d6, {
+    "title": {"text": "With no minimum size, Czech is sixth per speaker", "subtitle": "Pages per speaker, November 2026 crawl. Top 20 of the 152 languages with a speaker count and a page. Bars are cut at 4.6."},
+    "height": {"step": 24}, "mark": {"type": "bar", "cornerRadiusEnd": 3, "clip": True},
+    "encoding": {"y": {"field": "language", "type": "nominal", "sort": [d["language"] for d in d6], "title": None},
+                 "x": {"field": "axis_value", "type": "quantitative", "title": "Pages per speaker (bars cut at 4.6)", "scale": {"domain": [0, 5.3]}},
+                 "color": {"field": "group", "type": "nominal", "scale": {"domain": ["Czech", "1M+ speakers", "Under 1M speakers"], "range": [CZ, BLUE, LIGHT]}},
+                 "stroke": {"field": "group", "type": "nominal", "scale": {"domain": ["Czech", "1M+ speakers", "Under 1M speakers"], "range": [CZ, BLUE, BLUE]}, "legend": None},
+                 "strokeWidth": {"value": 1.4},
+                 "tooltip": [{"field": "language"}, {"field": "label", "title": "Pages per speaker"}, {"field": "pages", "title": "Pages", "format": ","},
+                             {"field": "speakers_millions", "title": "Speakers (m)"}, {"field": "group", "title": "Group"}]}})
+
 # 2. Pages against online speakers, log-log, with model A fit
 mods = rd("models.csv"); bA = [float(x) for x in mods[0]["coefficients (intercept; then in order)"].split("; ")]
 res = rd("residuals.csv")

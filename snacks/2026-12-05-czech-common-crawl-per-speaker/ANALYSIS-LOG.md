@@ -18,7 +18,7 @@ Every calculation the run tried, in order, including ones that were dropped. It 
 
 The usage table on the page covers only the research agent; the two Antigravity runs keep no token record that can be read here.
 
-**Counts.** 36 entries (A01 to A36): 24 in the first build, 5 reviewer checks, 7 in the revision. Kept: 30. Kept in part: 3 (A03, A10, A23). Dropped or replaced: 3 (A02, A04, A21); the revision also superseded parts of A05, A08 and A18. Seven choices without a calculation are listed at the end (C1 to C7). Entries are in the order the calculations were first run.
+**Counts.** 37 entries (A01 to A37): 24 in the first build, 5 reviewer checks, 7 in the revision, 1 added on 9 December. Kept: 30. Kept in part: 3 (A03, A10, A23). Dropped or replaced: 3 (A02, A04, A21); the revision also superseded parts of A05, A08 and A18. Seven choices without a calculation are listed at the end (C1 to C7). Entries are in the order the calculations were first run.
 
 ---
 
@@ -248,6 +248,16 @@ These are the reviewer's own checks; results are as it reported them.
 - **Showed.** All numbers match. One bug: `summary.csv` labelled model D2's coefficient (0.675) as model D. Welsh and Basque rows lacked comparison labels.
 - **Outcome.** Kept; both fixed in the research agent's last edits.
 - **Choice made.** After; verification.
+
+---
+
+## Added on 9 December 2026 (with the correction)
+
+### A37 · Pages per speaker with no minimum number of speakers
+- **Computed.** Pages per speaker (latest crawl, CLDR 49 speakers) for every language with a CLDR speaker count above zero and at least one page, any size: 152 languages, 32 of them under 1 million speakers; the top 20 charted (chart 6, table `pages-per-speaker-all-sizes.csv`).
+- **Showed.** Czech sixth (1.98): Latin (2,546), Manx (7.4), Sanskrit (5.2; each with 17,000 or fewer CLDR speakers), Estonian (3.88) and Icelandic (2.20) above it; Faroese (1.73) just below.
+- **Outcome.** Kept: added to the page next to the correction, so that the effect of the 1 million cut-off is visible in a picture.
+- **Choice made.** After seeing the earlier results, at Dominik's request that a chart of languages under 1 million speakers be on the page. No minimum was applied, to avoid a further cut-off; the three tiny languages are marked in the chart note. Not a test of Czech's first place under a chosen line.
 
 ---
 

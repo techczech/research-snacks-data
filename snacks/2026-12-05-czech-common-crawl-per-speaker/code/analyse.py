@@ -147,6 +147,11 @@ F = list(rows[0])
 wr("languages-latest.csv", F, rows)
 by = {r["iso3"]: r for r in rows}
 
+# ---- pages per speaker for every language with a CLDR speaker count and at least one page, any size (chart 6) ----
+allsz = sorted((r for r in rows if r["speakers_m"] and r["speakers_m"] > 0 and r["cc_pages"] > 0), key=lambda r: -r["pages_per_speaker"])
+wr("pages-per-speaker-all-sizes.csv", ["rank", "iso3", "name", "speakers_m", "cc_pages", "pages_per_speaker", "size_group"],
+   [[i + 1, r["iso3"], r["name"], r["speakers_m"], r["cc_pages"], r["pages_per_speaker"], "1M+" if r["speakers_m"] >= 1 else "under 1M"] for i, r in enumerate(allsz)])
+
 # ---- ranking of Czech, and the multiverse ----
 def rank_of(metric, minspk=MIN_SPEAKERS, data=None):
     pool = [r for r in (data or rows) if r["speakers_m"] * 1e6 >= minspk and r[metric] != "" and r["cc_pages"] > 0]
