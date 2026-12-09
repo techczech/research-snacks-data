@@ -20,7 +20,7 @@ SURF, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUE, ORANGE, AMBER, GREY, LIGHT, DARK = "#2a78d6", "#eb6834", "#e3b341", "#a9a8a2", "#dddcd6", "#1d2433"
 plt.rcParams.update({"font.family": ["Arial", "Helvetica Neue", "DejaVu Sans"], "font.size": 13,
                      "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK})
-SRC = "Source: Research Snacks build sessions, 16 Nov to 9 Dec 2026, searches judged by hand; Shapiro, 8 Dec 2026."
+SRC = "Source: Research Snacks build sessions, 16 Nov to 9 Dec 2026, searches judged by one agent; Shapiro, 8 Dec 2026."
 
 
 def rd(name):
@@ -70,7 +70,7 @@ fig = plt.figure(figsize=(12, 6.75)); fig.patch.set_facecolor(SURF)
 fig.text(0.06, 0.93, "Research Snacks agents: how often was a guessed value in the query?", fontsize=20, fontweight="bold", va="top")
 fig.text(0.06, 0.865, "Share of web searches in the snacks' own build sessions that put a value nobody had supplied in the query", fontsize=13.5, color=INK2, va="top")
 fig.text(0.06, 0.78, f"{p_ours:g}%", fontsize=96, fontweight="bold", color=BLUE, va="top")
-fig.text(0.40, 0.745, f"{sm} of {n:,} searches in 38 sessions that built or revised\nResearch Snacks, 16 Nov to 9 Dec 2026, judged by hand.\nThe value had not been given in the brief or found in\nearlier evidence. Repeat calls count separately.\n{sruns} of {runs} sessions had at least one.", fontsize=14.5, va="top", linespacing=1.4)
+fig.text(0.40, 0.745, f"{sm} of {n:,} searches in 38 sessions that built or revised\nResearch Snacks, 16 Nov to 9 Dec 2026, judged by one agent.\nThe value had not been given in the brief or found in\nearlier evidence. Repeat calls count separately.\n{sruns} of {runs} sessions had at least one.", fontsize=14.5, va="top", linespacing=1.4)
 fig.patches.append(plt.Rectangle((0.06, 0.10), 0.88, 0.30, transform=fig.transFigure, facecolor="#f1f0ec", edgecolor="none"))
 fig.text(0.08, 0.375, "A different measure, for context", fontsize=13, fontweight="bold", color=ORANGE, va="top")
 fig.text(0.08, 0.33, f"Dan Shapiro's test of 11 models (8 Dec 2026) counted a price in a search, on one question whose\ntarget number does not appear in search: {shsm:,} of {shn:,} searches (~{round(p_sh):g}%); {shsr} of {shruns:,} runs.\nDifferent task, counting and unit (a session is not a run): not like for like.", fontsize=12.5, va="top", linespacing=1.4)
@@ -78,7 +78,7 @@ fig.text(0.06, 0.03, "Smuggling: guess an answer, then search for pages that agr
 save(fig, "1-headline-rate")
 (OUT / "1-headline-rate.html").write_text(f"""<p class="ig-kicker">Research Snacks audit: how often did build agents search for a value they had guessed?<span>Share of web searches in the snacks' own build sessions that put a value nobody had supplied in the query</span></p>
 <div class="ig-cols">
-<div class="new"><b>{p_ours:g}%</b>{sm} of {n:,} searches in 38 sessions that built or revised Research Snacks, 16 November to 9 December 2026, judged by hand: a value not given in the brief or found in earlier evidence. Repeat calls count separately. {sruns} of {runs} sessions had at least one.</div>
+<div class="new"><b>{p_ours:g}%</b>{sm} of {n:,} searches in 38 sessions that built or revised Research Snacks, 16 November to 9 December 2026, judged by one agent: a value not given in the brief or found in earlier evidence. Repeat calls count separately. {sruns} of {runs} sessions had at least one.</div>
 <div class="shrank"><b>A different measure, for context</b>Dan Shapiro's test of 11 models (8 December 2026) counted a price in a search on one question whose target number does not appear in search: {shsm:,} of {shn:,} searches (~{round(p_sh):g}%); {shsr} of {shruns:,} runs.</div>
 <div class="lost"><b>Not like for like</b>Different task, counting and unit: a session is not a run.</div>
 </div>
