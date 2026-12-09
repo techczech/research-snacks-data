@@ -132,15 +132,19 @@ for r in models:
     s, a, b = int(r["searches"]), int(r["smuggling"]), int(r["borderline"])
     rows3.append({"model": r["model"], "harness": r["harness"], "searches": s, "smuggling": a, "borderline": b,
                   "smuggling_share_pct": round(100 * a / s, 1), "borderline_share_pct": round(100 * b / s, 1)})
+for r in rows3:
+    r["label"] = f"{r['model']}: {r['smuggling']} + {r['borderline']} of {r['searches']}"
 write_csv("3-by-model", list(rows3[0]), rows3)
+_order = [r["label"] for r in rows3]
 write_spec("3-by-model", {
     "title": {"text": "GPT-6.1 Sol made 20 of the 22, and 78% of all searches",
-              "subtitle": "Share of each model's web searches judged smuggling or borderline. Seven of the eight made under 80 searches."},
-    "transform": [{"fold": ["smuggling_share_pct", "borderline_share_pct"], "as": ["kind", "pct"]},
-                  {"calculate": "datum.kind == 'smuggling_share_pct' ? 'Smuggling' : 'Borderline'", "as": "status"}],
+              "subtitle": "Share of each model's searches judged smuggling or borderline; label = smuggling + borderline of all searches. Seven of the eight made under 80 searches."},
     "height": {"step": 30}, "mark": {"type": "bar"},
+    "transform": [{"fold": ["smuggling_share_pct", "borderline_share_pct"], "as": ["kind", "pct"]},
+                  {"calculate": "datum.kind == 'smuggling_share_pct' ? 'Smuggling' : 'Borderline'", "as": "status"},
+                  {"filter": "datum.pct > 0"}],
     "params": [{"name": "pick", "select": {"type": "point", "fields": ["status"]}, "bind": "legend"}],
-    "encoding": {"y": {"field": "model", "type": "nominal", "sort": [r["model"] for r in models], "title": None},
+    "encoding": {"y": {"field": "label", "type": "nominal", "sort": _order, "scale": {"domain": _order}, "title": None, "axis": {"labelLimit": 190}},
                  "x": {"field": "pct", "type": "quantitative", "title": "% of the model's searches", "stack": "zero"},
                  "color": {"field": "status", "type": "nominal", "scale": {"domain": ["Smuggling", "Borderline"], "range": [ORANGE, AMBER]}},
                  "opacity": {"condition": {"param": "pick", "value": 1}, "value": 0.2},
