@@ -81,13 +81,13 @@ write_csv("1-headline", ["measure", "median", "p90", "mean", "unit", "scope"],
 fig = plt.figure(figsize=(12, 7.2))
 fig.patch.set_facecolor(SURF)
 fig.text(0.05, 0.94, "How much electricity does one AI query use?", fontsize=24, fontweight="bold", va="top")
-fig.text(0.05, 0.875, "OpenAI's measurement of ChatGPT and Codex queries in July 2026, including cooling and idle equipment", fontsize=13.5, color=INK2, va="top")
+fig.text(0.05, 0.875, "OpenAI's allocated estimates for ChatGPT and Codex queries in July 2026, including cooling and idle equipment", fontsize=13.5, color=INK2, va="top")
 tiles = [
-    (0.05, 0.50, "0.33 Wh", BLUE, "The median query: half use less.\nAbout 15 seconds of TV."),
-    (0.37, 0.50, "2.7 Wh", DARK, "The 90th percentile: nine in ten\nqueries use less."),
+    (0.05, 0.50, "0.33 Wh", BLUE, "The median query: half use this\nor less. About 15 seconds of TV."),
+    (0.37, 0.50, "2.7 Wh", DARK, "The 90th percentile: nine in ten\nqueries use this or less."),
     (0.69, 0.50, "2.9 Wh", ORANGE, "The mean: nearly 9 times the median,\nabove even the 90th percentile."),
-    (0.05, 0.20, "0.002 mL", BLUE, "Water used at the data centre,\nmedian query (mean: 0.97 mL)."),
-    (0.37, 0.20, "0.91 mL", DARK, "Water used to generate the electricity,\nUS sites, median (mean: 11 mL)."),
+    (0.05, 0.20, "0.002 mL", BLUE, "Estimated water consumed at the\ndata centre, median (mean: 0.97 mL)."),
+    (0.37, 0.20, "0.91 mL", DARK, "Estimated water consumed generating\nthe electricity, US sites, median\n(0.55 mL if hydropower counts as zero)."),
     (0.69, 0.20, "Not additive", ORANGE, "Each median is a separate measure.\nDo not add them together."),
 ]
 for x, y, big, colour, small in tiles:
@@ -98,13 +98,13 @@ for x, y, big, colour, small in tiles:
 fig.text(0.05, 0.12, "Electricity is facility electricity: servers, cooling, electrical losses and idle equipment. Water at the grid is US sites only.", fontsize=11, color=INK2)
 fig.text(0.05, 0.03, SRC_PAPER, fontsize=9, color=INK2)
 save(fig, "1-headline")
-(OUT / "1-headline.html").write_text(f"""<p class="ig-kicker">How much electricity does one AI query use?<span>OpenAI's measurement of ChatGPT and Codex queries in July 2026, including cooling and idle equipment</span></p>
+(OUT / "1-headline.html").write_text(f"""<p class="ig-kicker">How much electricity does one AI query use?<span>OpenAI's allocated estimates for ChatGPT and Codex queries in July 2026, including cooling and idle equipment</span></p>
 <div class="ig-cols">
-<div class="new"><b>0.33 Wh</b>The median query: half use less. About 15 seconds of TV.</div>
-<div class="lost"><b>2.7 Wh</b>The 90th percentile: nine in ten queries use less.</div>
+<div class="new"><b>0.33 Wh</b>The median query: half use this or less. About 15 seconds of TV.</div>
+<div class="lost"><b>2.7 Wh</b>The 90th percentile: nine in ten queries use this or less.</div>
 <div class="shrank"><b>2.9 Wh</b>The mean: nearly 9 times the median, above even the 90th percentile.</div>
-<div class="new"><b>0.002 mL</b>Water used at the data centre, median query (mean: 0.97 mL).</div>
-<div class="lost"><b>0.91 mL</b>Water used to generate the electricity, US sites, median (mean: 11 mL).</div>
+<div class="new"><b>0.002 mL</b>Estimated water consumed at the data centre, median (mean: 0.97 mL).</div>
+<div class="lost"><b>0.91 mL</b>Estimated water consumed generating the electricity, US sites, median (mean: 11 mL; 0.55 mL if hydropower counts as zero).</div>
 <div class="shrank"><b>Not additive</b>Each median is a separate measure. Do not add them together.</div>
 </div>
 <p class="ig-src">Source: OpenAI, Inference Water and Energy Use (Chun, Donnelly, Mohammad and Gaubert, 9 December 2026), Table 1; ChatGPT and Codex queries, July 2026.</p>
@@ -113,7 +113,7 @@ save(fig, "1-headline")
 # ---------- 2. The 2 December estimate against the paper ----------
 ovp = {int(r["assumed_output_tokens_per_query"]): r for r in rd("old-vs-paper.csv")}
 est, lo, hi = float(ovp[500]["old_estimate_wh_per_query"]), float(ovp[250]["old_estimate_wh_per_query"]), float(ovp[1000]["old_estimate_wh_per_query"])
-EST = "Price-based estimate (500-token answer)"
+EST = "Price-based estimate (500 output tokens)"
 d2 = [
     {"label": "OpenAI median", "source": "OpenAI measurement", "wh_per_query": float(E["median"]), "low_250_tokens": "", "high_1000_tokens": ""},
     {"label": EST, "source": "Price-based estimate", "wh_per_query": round(est, 2), "low_250_tokens": round(lo, 2), "high_1000_tokens": round(hi, 2)},
@@ -123,8 +123,8 @@ d2 = [
 write_csv("2-estimate-vs-paper", list(d2[0]), d2)
 est, lo, hi = round(est, 2), round(lo, 2), round(hi, 2)  # plot the same values as the CSV and spec
 fig = plt.figure(figsize=(11, 6.2))
-frame(fig, "The 2 December API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
-      "Electricity per query in watt-hours. The estimate (made on 2 December for a talk, from Claude Opus 5.5's API price) assumes a 500-token\nanswer; the line shows what 250 and 1,000 tokens would give. Different products: not a matched comparison.",
+frame(fig, "Claude-price estimate against OpenAI's median and mean per query",
+      "Electricity per query in watt-hours. The 2 December estimate, made from Claude Opus 5.5's API price at a stipulated\n500 billable output tokens, is 6.4 times OpenAI's median and 0.73 times its mean; the line shows 250 to 1,000 tokens.\nOpenAI's bars are allocated July ChatGPT and Codex query electricity, all products pooled: not a matched comparison.",
       "Sources: OpenAI, Inference Water and Energy Use (9 Dec 2026), Table 1; the 2 December estimate (20 USD per million output tokens x 20% x 10% / 0.095 USD per kWh).")
 ax = fig.add_axes([0.3, 0.16, 0.65, 0.58]); style(ax)
 ys = list(range(len(d2)))[::-1]
@@ -138,8 +138,8 @@ ax.text(hi + 0.15, ys[1], f"{est:.2f} Wh  (range {lo:.2f} to {hi:.2f})", va="cen
 ax.set_yticks(ys); ax.set_yticklabels([d["label"] for d in d2], fontsize=12); ax.set_xlim(0, 6.2); ax.set_xlabel("Watt-hours per query")
 save(fig, "2-estimate-vs-paper")
 write_spec("2-estimate-vs-paper", {
-    "title": {"text": "The 2 December API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
-              "subtitle": "Wh per query. Estimate assumes a 500-token answer; the line is 250 to 1,000 tokens. Not a matched comparison."},
+    "title": {"text": "Claude-price estimate against OpenAI's median and mean per query",
+              "subtitle": "Wh per query. Claude Opus 5.5 price-based estimate at a stipulated 500 billable output tokens (line: 250 to 1,000) against OpenAI's pooled July ChatGPT and Codex query electricity. Not a matched comparison."},
     "height": 230,
     "encoding": {"y": {"field": "label", "type": "nominal", "sort": [d["label"] for d in d2], "title": None}},
     "layer": [
@@ -178,7 +178,7 @@ long3 = [dict(rate=d["rate"], query="Median query (0.33 Wh)", share_pct=d["media
 write_csv("3-electricity-share-of-bill", list(long3[0]), long3)
 write_spec("3-electricity-share-of-bill", {
     "title": {"text": "A median query's electricity would be 0.2% to 4.6% of an illustrative API bill",
-              "subtitle": "US industrial rate, fixed example bill of 500 input + 500 output tokens at GPT-5.6 July list prices; a calculation, not an observed share"},
+              "subtitle": "ChatGPT and Codex energy priced at the US industrial rate against hypothetical GPT-5.6 API bills (500 input + 500 output tokens, July list prices); a calculation, not an observed share"},
     "height": {"step": 44},
     "mark": {"type": "bar"},
     "encoding": {"y": {"field": "rate", "type": "nominal", "sort": [d["rate"] for d in d3], "title": None},
@@ -203,8 +203,8 @@ order = ["Lower", "Reference", "Higher"]
 comp = ["Electricity", "Server hardware (straight-line)", "Colocation and maintenance"]
 ccol = {"Electricity": ORANGE, "Server hardware (straight-line)": BLUE, "Colocation and maintenance": GREY}
 fig = plt.figure(figsize=(11, 6.6))
-frame(fig, "In a model of a GPU server, electricity is the thinnest slice of the cost",
-      "Cost of generating one million answer tokens on an owned eight-GPU server, three sets of assumptions (US dollars).\nEngineering assumptions chosen to show the range, not anyone's actual cost; anchored to OpenAI's median energy per query.",
+frame(fig, "In a modelled GPU server, electricity is the smallest of three expenses",
+      "Modelled cost of generating one million answer tokens on an owned eight-GPU server, three sets of assumptions (US dollars).\nEngineering assumptions chosen to show the range, not anyone's actual cost; anchored to OpenAI's median energy per query.",
       "Sources: OpenAI paper Table 1 (energy anchor); Lenovo Press LP2368 (server price, maintenance, colocation); NVIDIA DGX B200 guide (14.3 kW); US EIA (electricity prices).")
 ax = fig.add_axes([0.1, 0.12, 0.86, 0.62]); style(ax, "y")
 for sp in ("left",): ax.spines[sp].set_visible(False)
@@ -218,13 +218,13 @@ for c in comp:
             ax.text(order.index(s) + 0.3, 0.2, f"Electricity ${v:.2f}\n({100 * v / total:.1f}% of total)", ha="left", va="center", fontsize=10, fontweight="bold", color=ORANGE)
         bottoms[s] += v
 for s in order:
-    ax.text(s, bottoms[s] + 0.1, f"${bottoms[s]:.2f} in all", ha="center", va="bottom", fontsize=13, fontweight="bold")
+    ax.text(s, bottoms[s] + 0.1, f"${bottoms[s]:.2f} modelled total", ha="center", va="bottom", fontsize=13, fontweight="bold")
 ax.set_ylim(0, 4.1); ax.set_xlim(-0.5, 2.85); ax.set_ylabel("US dollars per million answer tokens"); ax.legend(loc="upper left", frameon=False, fontsize=11.5)
 ax.set_xticks(range(3)); ax.set_xticklabels(["Lower: 5-year life, 85% busy,\ncheap power", "Reference: 4-year life, 65% busy,\nUS average power", "Higher: 3-year life, 40% busy,\nCalifornia power"], fontsize=11.5)
 save(fig, "4-server-cost-scenarios")
 write_spec("4-server-cost-scenarios", {
-    "title": {"text": "In a model of a GPU server, electricity is the thinnest slice of the cost",
-              "subtitle": "US dollars per million answer tokens, three sets of assumptions; not anyone's actual cost"},
+    "title": {"text": "In a modelled GPU server, electricity is the smallest of three expenses",
+              "subtitle": "Modelled cost per million answer tokens on an owned eight-GPU server, three sets of assumptions, calibrated to OpenAI's median energy per query; not anyone's actual cost"},
     "height": 380, "mark": {"type": "bar", "width": 70},
     "encoding": {"x": {"field": "scenario", "type": "nominal", "sort": order, "title": None, "axis": {"labelAngle": 0}},
                  "y": {"field": "usd_per_million_answer_tokens", "type": "quantitative", "title": "US dollars per million answer tokens"},
