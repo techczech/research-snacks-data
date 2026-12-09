@@ -29,4 +29,4 @@ uv run check.py 2026-12-05-czech-common-crawl-per-speaker
 | `cldr-vs-ethnologue.csv` | The speaker-count cross-check (37 large languages). |
 | `no-cld2-category-1m-speakers.csv` | Languages with 1M+ speakers that the detector has no category for. |
 
-Two records of how the work went (added 9 December 2026, pilot): `queries.jsonl` lists every web search (none) and every request to a data source (85; one marked) from the three instances that worked on the snack; `ANALYSIS-LOG.md` lists every calculation tried (36), including dropped ones, and whether each choice was made before or after its result was seen. Neither is checked by `check.py`.
+Two records of how the work went (added 9 December 2026): `queries.jsonl` lists every web search (none) and every request to a data source (85; one marked) from the three instances that worked on the snack; `ANALYSIS-LOG.md` lists every calculation tried (36), including dropped ones, and whether each choice was made before or after its result was seen. Neither is checked by `check.py`.

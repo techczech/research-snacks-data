@@ -10,7 +10,7 @@
 
 ## Judgement steps
 
-1. Ranking threshold: 1 million speakers (the Country view also needs 1 million or more residents). Varied in `multiverse-czech-rank.csv` (0.5, 2, 5 million).
+1. Ranking threshold: 1 million speakers (the Country view also needs 1 million or more residents). Varied in `multiverse-czech-rank.csv` (0.5, 2, 5 million). The 1 million line was set after a first ranking (Wikidata speaker counts) had put Estonian first among real languages; see `ANALYSIS-LOG.md` (C1) and the page's Corrections section.
 2. CLDR language codes that needed a manual match to Common Crawl codes (`CLDR_FIX`) and FineWeb-2/Wikipedia codes folded into the Common Crawl code (`ALIAS`). Examples: Mandarin `cmn` to `zho`; Norwegian Bokmål and Nynorsk to `nor`.
 3. Country view: languages with 60% or more of their CLDR speakers in one territory are assigned to it.
 4. ccTLD to territory: the upper-case two-letter code, with `uk` as GB. Territories under 300,000 residents and ccTLDs sold mainly as generic domains (list in `analyse.py`) are left out.
