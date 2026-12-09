@@ -1,0 +1,7 @@
+measure,median,p90,mean,unit,scope,paper_location
+Facility electricity,0.33,2.7,2.9,Wh per query,Sampled global sites,Table 1 (printed p. 11)
+IT electricity,0.25,2.5,2.5,Wh per query,Sampled global sites,Section 4 (printed p. 11)
+Onsite water consumption,0.002,1.0,0.97,mL per query,Sampled global sites,Table 1 (printed p. 11)
+Electricity-generation water consumption,0.91,11,11,mL per query,US only; hydro evaporation counted,Table 1 (printed p. 11)
+Electricity-generation water consumption excluding hydropower,0.55,4.9,5.7,mL per query,US only; hydro assigned zero,Table 1 (printed p. 11)
+Electricity-generation emissions,0.15,1.5,1.5,g CO2e per query,US only; location-based,Table 1 (printed p. 11)

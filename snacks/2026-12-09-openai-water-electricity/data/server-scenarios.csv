@@ -1,0 +1,4 @@
+case,server_price_usd,life_years,productive_fraction,pue,tariff_location
+Lower,400000,5,0.85,1.10,Tennessee September
+Reference,475000,4,0.65,1.20,US July
+Higher,550475.10,3,0.40,1.30,California September

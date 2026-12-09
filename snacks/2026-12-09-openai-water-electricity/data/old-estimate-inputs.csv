@@ -1,0 +1,4 @@
+case,output_price_usd_per_million,gross_margin,electricity_share_of_cost,usd_per_kwh,source_in_2_dec_note
+Lower,20,0.88,0.07,0.12,Output price S01; margin S12; share S16/S17; price S21
+Central,20,0.80,0.10,0.095,Output price S01; margin S10/S13; share S16/S17; price S21
+Upper,20,0.50,0.15,0.07,Output price S01; margin S13; share S16/S17; price S21

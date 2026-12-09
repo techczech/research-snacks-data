@@ -1,0 +1,4 @@
+assumed_output_tokens_per_query,old_estimate_wh_per_query,paper_median_kwh_per_million_output,paper_p90_kwh_per_million_output,paper_mean_kwh_per_million_output,old_over_paper_median,old_over_paper_p90,old_over_paper_mean
+250,1.05263,1.32,10.8,11.6,3.18979,0.389864,0.362976
+500,2.10526,0.66,5.4,5.8,6.37959,0.779727,0.725953
+1000,4.21053,0.33,2.7,2.9,12.7592,1.55945,1.45191
