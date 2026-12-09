@@ -9,5 +9,5 @@ nvidia-dgx-b200.html,f8b37516dc1291d8703c5fca1e16ecdec6639dc0c3a221ca9b44dda93be
 lenovo-b200-tco.html,60dec75ffce9451524b541d02c7cb7f68776b110b4e05b9402e65a5077dbcc60,https://lenovopress.lenovo.com/lp2368-on-premise-vs-cloud-generative-ai-total-cost-of-ownership-2026-edition,no
 anthropic-424b4.html,b0936702c0c543b21d527c669731bb2ef30d9372742f1b16bc3174ab03a6af55,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm,no
 anthropic-424b4.pdf,4b9683833153ffbe440513396b9168ec0f10358caa2be754ea3fb903ba09d871,issuer investor-relations copy of the same filing,no
-local-benchmark/pro.jsonl,10e63682aefaa270574036c9bbd7d7c1cdfc8f5b526b0afc73e00cd2f9becdf5,own measurement (original run file; 8-field projection published as data/local-benchmark-macbook.jsonl),projection only
+local-benchmark/pro.jsonl,10e63682aefaa270574036c9bbd7d7c1cdfc8f5b526b0afc73e00cd2f9becdf5,own measurement (original run file; 8-field projection published as data/local-benchmark-laptop.jsonl),projection only
 local-benchmark/spark.jsonl,504a517a1c61ea1c3111a81cb97b6e0ad54265f27322ac89118b4d911f6c02bd,own measurement (original run file; 8-field projection published as data/local-benchmark-spark.jsonl),projection only

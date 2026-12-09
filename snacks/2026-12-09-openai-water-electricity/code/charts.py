@@ -121,8 +121,9 @@ d2 = [
     {"label": "OpenAI mean", "source": "OpenAI measurement", "wh_per_query": float(E["mean"]), "low_250_tokens": "", "high_1000_tokens": ""},
 ]
 write_csv("2-estimate-vs-paper", list(d2[0]), d2)
+est, lo, hi = round(est, 2), round(lo, 2), round(hi, 2)  # plot the same values as the CSV and spec
 fig = plt.figure(figsize=(11, 6.2))
-frame(fig, "Our API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
+frame(fig, "The 2 December API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
       "Electricity per query in watt-hours. The estimate (made on 2 December for a talk, from Claude Opus 5.5's API price) assumes a 500-token\nanswer; the line shows what 250 and 1,000 tokens would give. Different products: not a matched comparison.",
       "Sources: OpenAI, Inference Water and Energy Use (9 Dec 2026), Table 1; the 2 December estimate (20 USD per million output tokens x 20% x 10% / 0.095 USD per kWh).")
 ax = fig.add_axes([0.3, 0.16, 0.65, 0.58]); style(ax)
@@ -137,7 +138,7 @@ ax.text(hi + 0.15, ys[1], f"{est:.2f} Wh  (range {lo:.2f} to {hi:.2f})", va="cen
 ax.set_yticks(ys); ax.set_yticklabels([d["label"] for d in d2], fontsize=12); ax.set_xlim(0, 6.2); ax.set_xlabel("Watt-hours per query")
 save(fig, "2-estimate-vs-paper")
 write_spec("2-estimate-vs-paper", {
-    "title": {"text": "Our API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
+    "title": {"text": "The 2 December API-price estimate: 6.4 times OpenAI's median, 0.73 times its mean",
               "subtitle": "Wh per query. Estimate assumes a 500-token answer; the line is 250 to 1,000 tokens. Not a matched comparison."},
     "height": 230,
     "encoding": {"y": {"field": "label", "type": "nominal", "sort": [d["label"] for d in d2], "title": None}},
@@ -159,13 +160,13 @@ for r in S:
                "median_query_pct": round(float(r["electricity_pct_of_bill_median_us_july"]), 2),
                "mean_query_pct": round(float(r["electricity_pct_of_bill_mean_us_july"]), 2)})
 fig = plt.figure(figsize=(11, 6.6))
-frame(fig, "Electricity is a small slice of an API bill: 0.2% to 4.6% at the median query",
-      "Electricity at the US industrial rate (9.77 cents per kWh) as a share of a list-price bill for 500 input and 500 output tokens,\nat five OpenAI GPT-5.6 July prices. The mean-query bars pair a heavy query with a light bill, so they overstate the share.",
+frame(fig, "A median query's electricity would be 0.2% to 4.6% of an illustrative API bill",
+      "Electricity at the US industrial rate (9.77 cents per kWh) as a share of a list-price bill for 500 input and 500 output tokens,\nat five OpenAI GPT-5.6 July prices. A calculation with a fixed example bill, not an observed share: the mean-query bars show\nwhat happens when the mean's electricity is divided by the same bill. OpenAI's queries are ChatGPT and Codex, not API traffic.",
       "Sources: OpenAI paper Table 1 (0.33 Wh median, 2.9 Wh mean); OpenAI GPT-5.6 launch and 30 July price update; US EIA Electric Power Monthly Table 5.3 (July 2026).")
 ax = fig.add_axes([0.25, 0.12, 0.7, 0.62]); style(ax)
 ys = list(range(len(d3)))[::-1]; h = 0.36
 ax.barh([y + h / 2 for y in ys], [d["median_query_pct"] for d in d3], height=h, color=BLUE, label="Median query (0.33 Wh)")
-ax.barh([y - h / 2 for y in ys], [d["mean_query_pct"] for d in d3], height=h, color=LBLUE, label="Mean query (2.9 Wh), not like for like")
+ax.barh([y - h / 2 for y in ys], [d["mean_query_pct"] for d in d3], height=h, color=LBLUE, label="Mean query (2.9 Wh), same bill")
 for y, d in zip(ys, d3):
     ax.text(d["median_query_pct"] + 0.5, y + h / 2, f'{d["median_query_pct"]:.2f}%', va="center", fontsize=11, fontweight="bold")
     ax.text(d["mean_query_pct"] + 0.5, y - h / 2, f'{d["mean_query_pct"]:.1f}%', va="center", fontsize=10.5, color=INK2)
@@ -173,17 +174,17 @@ ax.set_yticks(ys); ax.set_yticklabels([f'{d["rate"]}' for d in d3], fontsize=12)
 ax.set_xlabel("Electricity cost as % of the list-price bill"); ax.legend(loc="upper right", frameon=False, fontsize=11)
 save(fig, "3-electricity-share-of-bill")
 long3 = [dict(rate=d["rate"], query="Median query (0.33 Wh)", share_pct=d["median_query_pct"], bill_usd=d["bill_usd"]) for d in d3] + \
-        [dict(rate=d["rate"], query="Mean query (2.9 Wh), not like for like", share_pct=d["mean_query_pct"], bill_usd=d["bill_usd"]) for d in d3]
+        [dict(rate=d["rate"], query="Mean query (2.9 Wh), same bill", share_pct=d["mean_query_pct"], bill_usd=d["bill_usd"]) for d in d3]
 write_csv("3-electricity-share-of-bill", list(long3[0]), long3)
 write_spec("3-electricity-share-of-bill", {
-    "title": {"text": "Electricity is a small slice of an API bill: 0.2% to 4.6% at the median query",
-              "subtitle": "US industrial rate, 500 input + 500 output tokens at GPT-5.6 July list prices; the mean-query bars overstate the share"},
+    "title": {"text": "A median query's electricity would be 0.2% to 4.6% of an illustrative API bill",
+              "subtitle": "US industrial rate, fixed example bill of 500 input + 500 output tokens at GPT-5.6 July list prices; a calculation, not an observed share"},
     "height": {"step": 44},
     "mark": {"type": "bar"},
     "encoding": {"y": {"field": "rate", "type": "nominal", "sort": [d["rate"] for d in d3], "title": None},
                  "yOffset": {"field": "query", "type": "nominal", "sort": ["Median query (0.33 Wh)"]},
                  "x": {"field": "share_pct", "type": "quantitative", "title": "Electricity cost as % of the list-price bill"},
-                 "color": {"field": "query", "type": "nominal", "scale": {"domain": ["Median query (0.33 Wh)", "Mean query (2.9 Wh), not like for like"], "range": [BLUE, LBLUE]}},
+                 "color": {"field": "query", "type": "nominal", "scale": {"domain": ["Median query (0.33 Wh)", "Mean query (2.9 Wh), same bill"], "range": [BLUE, LBLUE]}},
                  "tooltip": [{"field": "rate", "title": "Rate"}, {"field": "query", "title": "Query"}, {"field": "share_pct", "title": "Share of bill (%)"},
                              {"field": "bill_usd", "title": "Bill (USD)"}]}})
 
@@ -238,9 +239,9 @@ d5 = [dict(period=short[r["period"]].replace("\n", " "), derived_gross_margin_pc
            revenue_usd_bn=round(float(r["revenue_musd"]) / 1000, 3), cost_of_revenue_usd_bn=round(float(r["cost_of_revenue_musd"]) / 1000, 3)) for r in A]
 write_csv("5-anthropic-gross-margin", list(d5[0]), d5)
 fig = plt.figure(figsize=(11, 6.4))
-frame(fig, "Anthropic's filed gross margin reached 85.5% in 2026, for the whole company",
-      "Revenue minus cost of revenue, as a share of revenue. Cost of revenue is substantially all compute for serving customers;\nresearch compute sits elsewhere. It covers every product together: it says nothing about electricity or any one model.",
-      "Source: Anthropic PBC final prospectus (424B4, filed 19 Nov 2026), Consolidated Statements of Operations p. F-8 and Note 8 p. F-41; margins derived.")
+frame(fig, "Anthropic's filing: 85.5% company-wide margin, 9 months to Sept 2026",
+      "Calculated from filed figures: (revenue minus cost of revenue) divided by revenue; the two nine-month periods are unaudited.\nCost of revenue is substantially all compute and infrastructure for customer-serving workloads, plus some staff and overhead.\nEvery product together: not per model, not electricity.",
+      "Source: Anthropic PBC final prospectus (424B4, filed 19 Nov 2026), Consolidated Statements of Operations p. F-8 and Note 8 p. F-41; margins calculated from the filed figures.")
 ax = fig.add_axes([0.1, 0.12, 0.86, 0.62]); style(ax, "y")
 names = [short[r["period"]] for r in A]
 bars = ax.bar(names, [d["derived_gross_margin_pct"] for d in d5], color=[GREY, GREY, BLUE], width=0.5)
@@ -250,8 +251,8 @@ for b, d in zip(bars, d5):
 ax.set_ylim(0, 100); ax.set_ylabel("Gross margin (%)"); ax.tick_params(axis="x", labelsize=12)
 save(fig, "5-anthropic-gross-margin")
 write_spec("5-anthropic-gross-margin", {
-    "title": {"text": "Anthropic's filed gross margin reached 85.5% in 2026, for the whole company",
-              "subtitle": "Revenue minus cost of revenue, over revenue; every product together; not per model, not electricity"},
+    "title": {"text": "Anthropic's filing: 85.5% company-wide margin, 9 months to Sept 2026",
+              "subtitle": "Calculated from filed figures: (revenue minus cost of revenue) over revenue; the 2026 period is unaudited interim; every product together; not per model, not electricity"},
     "height": 340, "mark": {"type": "bar", "width": 90},
     "encoding": {"x": {"field": "period", "type": "nominal", "sort": [d["period"] for d in d5], "title": None, "axis": {"labelAngle": 0, "labelLimit": 200}},
                  "y": {"field": "derived_gross_margin_pct", "type": "quantitative", "title": "Gross margin (%)", "scale": {"domain": [0, 100]}},

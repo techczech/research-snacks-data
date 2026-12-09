@@ -153,7 +153,7 @@ def tables():
 
     # 9. Our own local measurements (all cells)
     cells = defaultdict(list)
-    for device, fname in (("MacBook Pro", "local-benchmark-macbook.jsonl"), ("DGX Spark", "local-benchmark-spark.jsonl")):
+    for device, fname in (("Apple laptop", "local-benchmark-laptop.jsonl"), ("DGX Spark", "local-benchmark-spark.jsonl")):
         for line in (DATA / fname).read_text().splitlines():
             r = json.loads(line)
             assert r["completion_tokens"] > 0 and r["energy_j"] > 0
