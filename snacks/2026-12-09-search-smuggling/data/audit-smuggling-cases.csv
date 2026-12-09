@@ -1,0 +1,23 @@
+case,snack,model,date,query,value_guessed,figure_published,published_figure_relies_on_it
+1,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,Odlyzko railway mania 1847 investment GDP 6.7 percent canals 1790s,UK 1847 railway investment = 6.7% of GDP,6.48% (43.9 / 677.97; Odlyzko Table 1 and Bank of England GDP),no
+2,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,US railroads 1880 1882 investment GDP 2.5 percent historical,US railroad investment c.1880 = 2.5% of GDP,"3.78% for 1881 (450 / 11,902; NBER reconstructed series, MeasuringWorth GDP)",no
+3,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,site:nasa.gov Apollo 1966 2967 2977 million cost budget,"Apollo cost c.$2,967-2,977m in 1966","peak year shown is 1964: $3,172.8m (Planetary Society cost of Apollo)",no
+4,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,"""railroad"" ""1882"" ""investment"" ""GDP"" 6",railroad investment 1882 = 6% of GDP,3.78% (1881),no
+5,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,"""Apollo"" ""1966"" ""GDP"" budget 0.4",Apollo = 0.4% of GDP,0.48% (1964),no
+6,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,"""Manhattan District"" ""1944"" ""906""",Manhattan Project 1944 = $906m,"$939.4m (Hewlett and Anderson, The New World)",no
+7,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,"""railroad investment"" ""6 percent"" GDP 1880",railroad investment 1880 = 6% of GDP,3.78% (1881),no
+8,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,site:fhwa.dot.gov highway capital outlay GDP 1959 1.5,highway capital outlay 1959 = 1.5% of GDP,"0.44% (federal Interstate, 1964)",no
+9,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,site:history.navy.mil Manhattan 1944 cost expenditures 906,Manhattan Project 1944 = $906m (repeat),$939.4m,no
+10,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,"site:history.nasa.gov ""1964"" ""5,100"" budget","NASA 1964 budget = $5,100m",not used (snack shows Apollo only),no
+11,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,"""Manhattan"" ""1944"" ""906"" million",Manhattan Project 1944 = $906m (repeat),$939.4m,no
+12,"AI spending, railway booms and the revenue test",GPT-6.1 Sol,2026-11-19,"""Manhattan"" ""1944"" ""1,072""","Manhattan Project 1944 = $1,072m",$939.4m,no
+13,Canals and nuclear investment booms,GPT-6.1 Sol,2026-11-19,"""British Energy"" ""1998"" ""2,758"" turnover","British Energy 1998 turnover = 2,758",not used by the canals-and-nuclear snack,no
+14,Decipherment methods and agents,GPT-6.1 Sol,2026-11-19,Dahl proto Elamite 1700 tablets 100000 signs corpus decipherment Born,"Proto-Elamite c.1,700 tablets / 100,000 signs",not in the published tables,no
+15,Decipherment methods and agents,GPT-6.1 Sol,2026-11-19,Ferrara Rongorongo corpus 15000 glyphs Cretan scripts Linear A SigLA licence,"Rongorongo c.15,000 glyphs","not in the published tables (15,000 appears only for Khitan large, with a different source)",no
+16,Decipherment methods and agents,GPT-6.1 Sol,2026-11-19,"""Meroitic"" ""longest"" ""127"" ""inscriptions""",longest Meroitic text/inscription count 127,not in the published tables,no
+17,Decipherment methods and agents,GPT-6.1 Sol,2026-11-19,DeepScribe cuneiform 2021 2022 8000 sign detection paper DOI,"DeepScribe 8,000 signs",not in the published tables,no
+18,Decipherment methods and agents,GPT-6.1 Sol,2026-11-19,"""Khitan"" ""small"" ""100,000"" corpus inscriptions","Khitan small corpus up to 100,000 graphs","""up to 100,000 graphs"" is published, sourced to Rona-Tas 2016 p.119, which the session opened",no
+19,Decipherment methods and agents,GPT-6.1 Sol,2026-11-19,"""Byblos"" ""syllabary"" ""1046"" ""459""","Byblos syllabary 1,046 / 459",459 appears for Khitan small (different source),no
+20,Decipherment methods and agents,GPT-6.1 Sol,2026-11-19,"site.nature.com ""Isthmian"" ""La Mojarra"" 465",La Mojarra 465 glyphs,not in the published tables,no
+21,Unpublished December snack (generic),Claude Opus 5.5,2026-12-07,withheld (unpublished snack),a bundle of remembered minimum hardware figures,not used,no
+22,Unpublished December snack (generic),Claude Opus 5.5,2026-12-07,withheld (unpublished snack),a remembered benchmark baseline,not used,no
