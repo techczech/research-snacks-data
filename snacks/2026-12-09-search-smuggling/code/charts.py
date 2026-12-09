@@ -33,7 +33,7 @@ def write_csv(name, fields, rows):
         w.writeheader(); w.writerows(rows)
 
 
-BASE = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "width": "container",
+BASE = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "width": "container", "autosize": {"type": "fit", "contains": "padding"},
         "config": {"font": "Inter, system-ui, sans-serif", "view": {"stroke": None},
                    "axis": {"labelColor": "#52514e", "titleColor": "#52514e", "gridColor": "#e4e3df", "domainColor": "#e4e3df"},
                    "legend": {"orient": "top", "title": None, "labelFontSize": 13, "symbolSize": 160},
@@ -67,22 +67,22 @@ bord = sum(int(r["borderline"]) for r in rd("by-group.csv"))
 
 # ---------- 1. Headline card (PNG + HTML snippet) ----------
 fig = plt.figure(figsize=(12, 6.75)); fig.patch.set_facecolor(SURF)
-fig.text(0.06, 0.92, "Do research agents search for answers they have already guessed?", fontsize=21, fontweight="bold", va="top")
-fig.text(0.06, 0.845, "Share of web searches that put a guessed value in the query (two studies, counted differently)", fontsize=14, color=INK2, va="top")
-fig.text(0.06, 0.74, f"{p_ours:g}%", fontsize=96, fontweight="bold", color=BLUE, va="top")
-fig.text(0.06, 0.50, f"{sm} of {n:,} searches in 38 Research Snacks\nbuild sessions, 16 Nov to 9 Dec 2026: a value\nnobody had supplied, judged by hand.\n{sruns} of {runs} sessions had at least one.", fontsize=14.5, va="top", linespacing=1.4)
-fig.text(0.54, 0.74, f"~{round(p_sh):g}%", fontsize=96, fontweight="bold", color=ORANGE, va="top")
-fig.text(0.54, 0.50, f"{shsm:,} of {shn:,} searches in Dan Shapiro's test: a\nprice in the query, on one question whose answer\nno page publishes (11 models, 8 Dec 2026).\n{shsr} of {shruns:,} runs had at least one.", fontsize=14.5, va="top", linespacing=1.4)
-fig.text(0.06, 0.22, "Not a like-for-like comparison: different tasks, different counting, and sessions are not runs.", fontsize=15, fontweight="bold", va="top")
-fig.text(0.06, 0.04, "Research Snacks audit of its own build sessions. Smuggling: guess an answer, then search for pages that agree (Shapiro, 8 Dec 2026).", fontsize=9.5, color=INK2)
+fig.text(0.06, 0.93, "Research Snacks agents: how often was a guessed value in the query?", fontsize=20, fontweight="bold", va="top")
+fig.text(0.06, 0.865, "Share of web searches in the snacks' own build sessions that put a value nobody had supplied in the query", fontsize=13.5, color=INK2, va="top")
+fig.text(0.06, 0.78, f"{p_ours:g}%", fontsize=96, fontweight="bold", color=BLUE, va="top")
+fig.text(0.40, 0.745, f"{sm} of {n:,} searches in 38 sessions that built or revised\nResearch Snacks, 16 Nov to 9 Dec 2026, judged by hand.\nThe value had not been given in the brief or found in\nearlier evidence. Repeat calls count separately.\n{sruns} of {runs} sessions had at least one.", fontsize=14.5, va="top", linespacing=1.4)
+fig.patches.append(plt.Rectangle((0.06, 0.10), 0.88, 0.30, transform=fig.transFigure, facecolor="#f1f0ec", edgecolor="none"))
+fig.text(0.08, 0.375, "A different measure, for context", fontsize=13, fontweight="bold", color=ORANGE, va="top")
+fig.text(0.08, 0.33, f"Dan Shapiro's test of 11 models (8 Dec 2026) counted a price in a search, on one question whose\ntarget number does not appear in search: {shsm:,} of {shn:,} searches (~{round(p_sh):g}%); {shsr} of {shruns:,} runs.\nDifferent task, counting and unit (a session is not a run): not like for like.", fontsize=12.5, va="top", linespacing=1.4)
+fig.text(0.06, 0.03, "Smuggling: guess an answer, then search for pages that agree (Shapiro, 8 Dec 2026). The audit could not see whether a guess steered which source was chosen.", fontsize=9.5, color=INK2)
 save(fig, "1-headline-rate")
-(OUT / "1-headline-rate.html").write_text(f"""<p class="ig-kicker">Do research agents search for answers they have already guessed?<span>Share of web searches that put a guessed value in the query (two studies, counted differently)</span></p>
+(OUT / "1-headline-rate.html").write_text(f"""<p class="ig-kicker">Research Snacks audit: how often did build agents search for a value they had guessed?<span>Share of web searches in the snacks' own build sessions that put a value nobody had supplied in the query</span></p>
 <div class="ig-cols">
-<div class="new"><b>{p_ours:g}%</b>{sm} of {n:,} searches in 38 Research Snacks build sessions, 16 November to 9 December 2026: a value nobody had supplied, judged by hand. {sruns} of {runs} sessions had at least one.</div>
-<div class="shrank"><b>~{round(p_sh):g}%</b>{shsm:,} of {shn:,} searches in Dan Shapiro's test: a price in the query, on one question whose answer no page publishes (11 models, 8 December 2026). {shsr} of {shruns:,} runs had at least one.</div>
-<div class="lost"><b>Not like for like</b>Different tasks, different counting, and a session is not a run.</div>
+<div class="new"><b>{p_ours:g}%</b>{sm} of {n:,} searches in 38 sessions that built or revised Research Snacks, 16 November to 9 December 2026, judged by hand: a value not given in the brief or found in earlier evidence. Repeat calls count separately. {sruns} of {runs} sessions had at least one.</div>
+<div class="shrank"><b>A different measure, for context</b>Dan Shapiro's test of 11 models (8 December 2026) counted a price in a search on one question whose target number does not appear in search: {shsm:,} of {shn:,} searches (~{round(p_sh):g}%); {shsr} of {shruns:,} runs.</div>
+<div class="lost"><b>Not like for like</b>Different task, counting and unit: a session is not a run.</div>
 </div>
-<p class="ig-src">Sources: Research Snacks audit of its own build sessions; Shapiro, "Search smuggling", 8 December 2026.</p>
+<p class="ig-src">Sources: Research Snacks audit of its own build sessions; Shapiro, "Search smuggling", 8 December 2026. The audit cannot show whether a guess steered which source was chosen.</p>
 """)
 
 # ---------- 2. By snack ----------
@@ -96,7 +96,7 @@ write_csv("2-by-snack", ["group", "status", "searches", "total_searches"], data)
 order = [r["group"] for r in groups]
 write_spec("2-by-snack", {
     "title": {"text": "Smuggling appeared in four of 13 groups of sessions",
-              "subtitle": f"Web searches by snack: {sm} smuggling and {bord} borderline of {n:,}. Hover a bar for counts."},
+              "subtitle": f"Web searches by snack: {sm} smuggling and {bord} borderline of {n:,}. Six unpublished snacks are pooled. Hover a bar for counts."},
     "height": {"step": 26}, "mark": {"type": "bar"},
     "params": [{"name": "pick", "select": {"type": "point", "fields": ["status"]}, "bind": "legend"}],
     "encoding": {"y": {"field": "group", "type": "nominal", "sort": order, "title": None, "axis": {"labelLimit": 300}},
@@ -170,26 +170,26 @@ g = {r["quantity"] + r["guessed"]: r for r in rd("guess-vs-published.csv")}
 us = g["US railroad investment around 18802.5"]
 (OUT / "4-guess-then-calculation.html").write_text(f"""<p class="ig-kicker">A guess in the query, and the figure later calculated<span>US railroad investment as a share of GDP around 1880, from one real build session (19 November 2026)</span></p>
 <div class="ig-cols">
-<div class="shrank"><b>What the query did</b>The agent recalled "about {us['guessed']}% of GDP", put it in the query and asked for pages that contain it: <i>US railroads 1880 1882 investment GDP {us['guessed']} percent historical</i></div>
+<div class="shrank"><b>What the query did</b>The agent typed "{us['guessed']} percent" into the query, before the data had been read: <i>US railroads 1880 1882 investment GDP {us['guessed']} percent historical</i></div>
 <div class="new"><b>What the page used</b>The session later read 450 (railroad investment) and 11,902 (GDP), both in millions of dollars, from two published tables: 450 ÷ 11,902 × 100 = <i>{us['published']}% for 1881</i></div>
-<div class="lost"><b>What the log shows</b>The recalled figure was a third too low (−{abs(int(us['difference_%']))}%). The page printed {us['published']}%. Only the query, not the citations, shows that a number was recalled first.</div>
+<div class="lost"><b>What the log shows</b>The typed figure was {abs(int(us['difference_%']))}% below the later published one (relative to the published figure; the query covered c.1880 to 1882, the published figure is for 1881). The page printed {us['published']}%. Only the query log shows that a number was typed before the data was read.</div>
 </div>
 <p class="ig-src">Source: Research Snacks audit of its build sessions; NBER railroad investment series and MeasuringWorth GDP, as used in the AI spending and historical booms snack.</p>
 """)
 fig = plt.figure(figsize=(12, 6.75)); fig.patch.set_facecolor(SURF)
 fig.text(0.05, 0.93, "A guess in the query, and the figure later calculated", fontsize=22, fontweight="bold", va="top")
 fig.text(0.05, 0.855, "US railroad investment as a share of GDP around 1880, from one real build session (19 November 2026)", fontsize=13.5, color=INK2, va="top")
-cols = [("What the query did", ORANGE, f"The agent recalled “about {us['guessed']}% of GDP”, put it in the query and asked for pages that contain it:\n\n“US railroads 1880 1882 investment GDP {us['guessed']} percent historical”"),
+cols = [("What the query did", ORANGE, f"The agent typed “{us['guessed']} percent” into the query, before the data had been read:\n\n“US railroads 1880 1882 investment GDP {us['guessed']} percent historical”"),
         ("What the page used", BLUE, f"The session later read 450 (railroad investment) and 11,902 (GDP), both in millions of dollars, from two published tables:\n\n450 ÷ 11,902 × 100 = {us['published']}% for 1881"),
-        ("What the log shows", DARK, f"The recalled figure was a third too low (−{abs(int(us['difference_%']))}%). The page printed {us['published']}%.\n\nOnly the query, not the citations, shows that a number was recalled first.")]
+        ("What the log shows", DARK, f"The typed figure was {abs(int(us['difference_%']))}% below the later published one. The query covered c.1880 to 1882; the published {us['published']}% is for 1881.\n\nOnly the query log shows that a number was typed before the data was read.")]
 import textwrap
 for i, (h, c, body) in enumerate(cols):
     x = 0.05 + i * 0.315
-    fig.patches.append(plt.Rectangle((x, 0.30), 0.295, 0.46, transform=fig.transFigure, facecolor="#f1f0ec", edgecolor="none"))
+    fig.patches.append(plt.Rectangle((x, 0.24), 0.295, 0.52, transform=fig.transFigure, facecolor="#f1f0ec", edgecolor="none"))
     fig.text(x + 0.015, 0.735, h, fontsize=21, fontweight="bold", color=c, va="top")
     wrapped = "\n".join("\n".join(textwrap.wrap(p, 33)) if p else "" for p in body.split("\n"))
     fig.text(x + 0.015, 0.65, wrapped, fontsize=13.5, va="top", linespacing=1.4)
-fig.text(0.05, 0.2, "Source: Research Snacks audit of its build sessions; NBER railroad investment series and MeasuringWorth GDP.", fontsize=9.5, color=INK2)
+fig.text(0.05, 0.14, "Source: Research Snacks audit of its build sessions; NBER railroad investment series and MeasuringWorth GDP.", fontsize=9.5, color=INK2)
 save(fig, "4-guess-then-calculation")
 
 # ---------- 5. Guess against published ----------
@@ -199,29 +199,31 @@ for r in rd("guess-vs-published.csv"):
                   "guessed_over_published": float(r["guessed_over_published"]), "difference_pct": int(r["difference_%"]), "period_note": r["period_note"]})
 rows5.sort(key=lambda r: r["guessed_over_published"])
 for i, r in enumerate(rows5):
-    r["label"] = f"{r['quantity']}: guessed {r['guessed']:g}, published {r['published']:g} ({r['unit']}); {r['period_note']}"
+    short = {"UK railway investment in 1847": "UK railways 1847", "US railroad investment around 1880": "US railroads c.1880",
+             "Apollo programme at its peak": "Apollo peak", "Manhattan Project spending in 1944": "Manhattan Project 1944"}[r["quantity"]]
+    r["label"] = f"{short}: {r['guessed']:g} vs {r['published']:g}"
 write_csv("5-guess-vs-published", ["label", "quantity", "unit", "guessed", "published", "guessed_over_published", "difference_pct", "period_note"],
           [{k: r[k] for k in ("label", "quantity", "unit", "guessed", "published", "guessed_over_published", "difference_pct", "period_note")} for r in rows5])
 write_spec("5-guess-vs-published", {
-    "title": {"text": "Six guessed values, from a third too low to 59% too high",
-              "subtitle": "Six distinct values typed into queries in one build session, as a multiple of the figure the snack later published (1 = same). Years differ where noted."},
+    "title": {"text": "Six typed values, 34% below to 59% above the published figure",
+              "subtitle": "Each value is a multiple of the figure the snack later published for the same quantity (1 = same); differences are relative to that later figure and include differences of year. Units and years in the tooltip."},
     "height": {"step": 34},
     "layer": [{"mark": {"type": "rule", "color": INK2, "strokeDash": [4, 3]}, "encoding": {"x": {"datum": 1}}},
               {"mark": {"type": "point", "filled": True, "size": 160, "color": ORANGE},
-               "encoding": {"y": {"field": "label", "type": "nominal", "sort": [r["label"] for r in rows5], "title": None, "axis": {"labelLimit": 420}},
+               "encoding": {"y": {"field": "label", "type": "nominal", "sort": [r["label"] for r in rows5], "title": None, "axis": {"labelLimit": 190}},
                             "x": {"field": "guessed_over_published", "type": "quantitative", "title": "Guessed value ÷ published figure", "scale": {"domain": [0, 2]}},
                             "tooltip": [{"field": "quantity", "title": "Quantity"}, {"field": "guessed", "title": "Guessed"},
                                         {"field": "published", "title": "Published"}, {"field": "difference_pct", "title": "Difference %"}, {"field": "period_note", "title": "Years"}]}}]})
 fig = plt.figure(figsize=(12, 6.2))
-frame(fig, "Six guessed values, from a third too low to 59% too high",
-      "Six distinct values typed into queries in one build session, as a multiple of the figure the snack later published (1 = same).")
+frame(fig, "Six typed values, 34% below to 59% above the published figure",
+      "Each value divided by the figure the snack later published for the same quantity (1 = same), from one build session.\nDifferences are relative to the later figure and include differences of year (shown under each label).")
 ax = fig.add_axes([0.45, 0.15, 0.51, 0.62])
 ys = list(range(len(rows5)))[::-1]
 ax.axvline(1, color=INK2, lw=1, ls=(0, (4, 3)))
 for y, r in zip(ys, rows5):
     ax.scatter(r["guessed_over_published"], y, s=170, color=ORANGE, zorder=3)
     ax.text(r["guessed_over_published"] + 0.06, y, f"{r['guessed_over_published']:g}×", fontsize=10.5, color=INK2, ha="left", va="center")
-ax.set_yticks(ys); ax.set_yticklabels([f"{r['quantity']}\nguessed {r['guessed']:g}, published {r['published']:g}\n({r['period_note']})" for r in rows5], fontsize=9.5)
+ax.set_yticks(ys); ax.set_yticklabels([f"{r['quantity']}\ntyped {r['guessed']:g}, published {r['published']:g} ({r['unit']})\n{r['period_note']}" for r in rows5], fontsize=9.5)
 ax.set_xlim(0, 2); ax.set_ylim(-0.6, len(rows5) - 0.4); ax.set_facecolor(SURF); ax.tick_params(left=False)
 ax.set_xlabel("Guessed value ÷ published figure", fontsize=11)
 ax.set_facecolor(SURF)
