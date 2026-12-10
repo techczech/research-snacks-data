@@ -94,14 +94,14 @@ tiles = [
     ("Any model, per dollar", f'{F(k["posterior_median"]):.2f} kWh', BLUE,
      "of electricity per US dollar of API spend", f'90% interval {F(k["posterior_p05"]):.2f} to {F(k["posterior_p95"]):.2f} kWh'),
     ("What OpenAI's figures add", f'{F(k["prior_p95_over_p05"]):.0f}× → {F(k["posterior_p95_over_p05"]):.1f}×', DARK,
-     "width of the 90% interval, before and after", "calibrating on OpenAI's measured mean query"),
+     "spread of the 90% interval, top ÷ bottom", "before → after the OpenAI check"),
 ]
 write_csv("1-headline", ["label", "big", "line", "detail"],
           [{"label": a, "big": b, "line": d, "detail": e} for a, b, _, d, e in tiles])
 fig = plt.figure(figsize=(12, 6.0))
 fig.patch.set_facecolor(SURF)
 fig.text(0.05, 0.93, "How much electricity does an AI model use? Estimated from its price", fontsize=22, fontweight="bold", va="top")
-fig.text(0.05, 0.865, "Price × share of price that is serving cost × share of that cost that is electricity ÷ price of electricity,\ncalibrated on OpenAI's measured ChatGPT and Codex energy for July 2026", fontsize=13, color=INK2, va="top", linespacing=1.4)
+fig.text(0.05, 0.865, "Price × share of price that is serving cost × share of that cost that is electricity ÷ price of electricity,\nchecked against OpenAI's measured electricity for ChatGPT and Codex in July 2026", fontsize=13, color=INK2, va="top", linespacing=1.4)
 for i, (label, big, colour, line, detail) in enumerate(tiles):
     ax = fig.add_axes([0.05 + i * 0.31, 0.2, 0.29, 0.5]); ax.axis("off")
     ax.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0,rounding_size=0.04", fc=CARD, ec="none", transform=ax.transAxes))
@@ -114,7 +114,7 @@ save(fig, "1-headline")
 (OUT / "1-headline.html").write_text(
     '<p class="ig-kicker">How much electricity does an AI model use? Estimated from its price'
     "<span>Price × share of price that is serving cost × share of that cost that is electricity ÷ price of electricity, "
-    "calibrated on OpenAI's measured ChatGPT and Codex energy for July 2026</span></p>\n<div class=\"ig-cols\">\n"
+    "checked against OpenAI's measured electricity for ChatGPT and Codex in July 2026</span></p>\n<div class=\"ig-cols\">\n"
     + "".join(f'<div class="{c}"><b>{b}</b>{l}. {d}.</div>\n' for (a, b, _, l, d), c in zip(tiles, ("shrank", "new", "lost")))
     + "</div>\n<p class=\"ig-src\">" + SRC + "</p>\n")
 
