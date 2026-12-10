@@ -65,25 +65,48 @@ p_ours, p_sh = float(head["share of searches that smuggled, %"]["ours"]), float(
 r_ours, r_sh = float(head["share of runs, %"]["ours"]), float(head["share of runs, %"]["shapiro"])
 bord = sum(int(r["borderline"]) for r in rd("by-group.csv"))
 
-# ---------- 1. Headline card (PNG + HTML snippet) ----------
-fig = plt.figure(figsize=(12, 6.75)); fig.patch.set_facecolor(SURF)
-fig.text(0.06, 0.93, "Research Snacks agents: how often was a guessed value in the query?", fontsize=20, fontweight="bold", va="top")
-fig.text(0.06, 0.865, "Share of web searches in the snacks' own build sessions that put a value nobody had supplied in the query", fontsize=13.5, color=INK2, va="top")
-fig.text(0.06, 0.78, f"{p_ours:g}%", fontsize=96, fontweight="bold", color=BLUE, va="top")
-fig.text(0.40, 0.745, f"{sm} of {n:,} searches in 38 sessions that built or revised\nResearch Snacks, 16 Nov to 9 Dec 2026, judged by one agent.\nThe value had not been given in the brief or found in\nearlier evidence. Repeat calls count separately.\n{sruns} of {runs} sessions had at least one.", fontsize=14.5, va="top", linespacing=1.4)
-fig.patches.append(plt.Rectangle((0.06, 0.10), 0.88, 0.30, transform=fig.transFigure, facecolor="#f1f0ec", edgecolor="none"))
-fig.text(0.08, 0.375, "A different measure, for context", fontsize=13, fontweight="bold", color=ORANGE, va="top")
-fig.text(0.08, 0.33, f"Dan Shapiro's test of 11 models (8 Dec 2026) counted a price in a search, on one question whose\ntarget number does not appear in search: {shsm:,} of {shn:,} searches (~{round(p_sh):g}%); {shsr} of {shruns:,} runs.\nDifferent task, counting and unit (a session is not a run): not like for like.", fontsize=12.5, va="top", linespacing=1.4)
-fig.text(0.06, 0.03, "Smuggling: guess an answer, then search for pages that agree (Shapiro, 8 Dec 2026). The audit could not see whether a guess steered which source was chosen.", fontsize=9.5, color=INK2)
+# ---------- 1. Headline bars: benchmark vs field ----------
+# Not like for like (different task, counting and unit), but side by side the sizes are illustrative.
+SRC_B, SRC_F = "Benchmark: Shapiro's test", "In the field: Research Snacks builds"
+data = [
+    {"measure": "Share of searches", "setting": SRC_B, "pct": round(p_sh, 1), "count": f"{shsm:,} of {shn:,} searches"},
+    {"measure": "Share of searches", "setting": SRC_F, "pct": p_ours, "count": f"{sm} of {n:,} searches"},
+    {"measure": "Share of runs or sessions", "setting": SRC_B, "pct": round(r_sh, 1), "count": f"{shsr} of {shruns:,} runs"},
+    {"measure": "Share of runs or sessions", "setting": SRC_F, "pct": r_ours, "count": f"{sruns} of {runs} sessions"},
+]
+write_csv("1-headline-rate", ["measure", "setting", "pct", "count"], data)
+T1 = "How often did agents search for a value they had guessed?"
+S1 = "Observed in one benchmark against observed in the field. Not directly comparable: different task, counting and unit."
+write_spec("1-headline-rate", {
+    "title": {"text": T1, "subtitle": S1}, "height": 300,
+    "mark": {"type": "bar"},
+    "encoding": {"x": {"field": "measure", "type": "nominal", "title": None, "axis": {"labelAngle": 0, "labelFontSize": 13}},
+                 "xOffset": {"field": "setting", "sort": [SRC_B, SRC_F]},
+                 "y": {"field": "pct", "type": "quantitative", "title": "Per cent", "scale": {"domain": [0, 60]}},
+                 "color": {"field": "setting", "type": "nominal", "sort": [SRC_B, SRC_F], "scale": {"domain": [SRC_B, SRC_F], "range": [ORANGE, BLUE]}},
+                 "tooltip": [{"field": "setting", "title": "Where"}, {"field": "measure", "title": "Measure"},
+                             {"field": "pct", "title": "Per cent"}, {"field": "count", "title": "Count"}]}})
+fig = plt.figure(figsize=(12, 6.75))
+frame(fig, T1, "Observed in one benchmark against observed in the field.\nNot directly comparable: different task, counting and unit (a session holds more searches than a run).",
+      foot="Benchmark: Dan Shapiro, 'Search smuggling', 8 Dec 2026: 11 models, one price question. Field: Research Snacks build sessions, 16 Nov to 9 Dec 2026, judged by one agent.")
+ax = fig.add_axes([0.08, 0.13, 0.88, 0.62]); ax.set_facecolor(SURF)
+groups1 = ["Share of searches", "Share of runs or sessions"]
+w = 0.36
+for i, g in enumerate(groups1):
+    for j, (st, col) in enumerate(((SRC_B, ORANGE), (SRC_F, BLUE))):
+        r = next(d for d in data if d["measure"] == g and d["setting"] == st)
+        x = i + (j - 0.5) * (w + 0.04)
+        ax.bar(x, r["pct"], width=w, color=col, label=st if i == 0 else None)
+        ax.text(x, r["pct"] + 1.2, f"{r['pct']:g}%", ha="center", fontsize=17, fontweight="bold", color=col)
+        ax.text(x, r["pct"] + 5.2, r["count"], ha="center", fontsize=10.5, color=INK2)
+ax.set_xticks(range(len(groups1))); ax.set_xticklabels(groups1, fontsize=13)
+ax.set_ylim(0, 66); ax.set_ylabel("Per cent", fontsize=11)
+for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
+ax.spines["bottom"].set_color(GRID); ax.tick_params(axis="y", length=0); ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
+ax.legend(loc="upper left", frameon=False, fontsize=13)
 save(fig, "1-headline-rate")
-(OUT / "1-headline-rate.html").write_text(f"""<p class="ig-kicker">Research Snacks audit: how often did build agents search for a value they had guessed?<span>Share of web searches in the snacks' own build sessions that put a value nobody had supplied in the query</span></p>
-<div class="ig-cols">
-<div class="new"><b>{p_ours:g}%</b>{sm} of {n:,} searches in 38 sessions that built or revised Research Snacks, 16 November to 9 December 2026, judged by one agent: a value not given in the brief or found in earlier evidence. Repeat calls count separately. {sruns} of {runs} sessions had at least one.</div>
-<div class="shrank"><b>A different measure, for context</b>Dan Shapiro's test of 11 models (8 December 2026) counted a price in a search on one question whose target number does not appear in search: {shsm:,} of {shn:,} searches (~{round(p_sh):g}%); {shsr} of {shruns:,} runs.</div>
-<div class="lost"><b>Not like for like</b>Different task, counting and unit: a session is not a run.</div>
-</div>
-<p class="ig-src">Sources: Research Snacks audit of its own build sessions; Shapiro, "Search smuggling", 8 December 2026. The audit cannot show whether a guess steered which source was chosen.</p>
-""")
+_h = OUT / "1-headline-rate.html"
+if _h.exists(): _h.unlink()
 
 # ---------- 2. By snack ----------
 groups = rd("by-group.csv")
