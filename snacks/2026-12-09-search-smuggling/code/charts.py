@@ -195,28 +195,29 @@ save(fig, "3-by-model")
 # ---------- 4. A guess in the query, and the figure later calculated (HTML + PNG) ----------
 g = {r["quantity"] + r["guessed"]: r for r in rd("guess-vs-published.csv")}
 us = g["US railroad investment around 18802.5"]
-(OUT / "4-guess-then-calculation.html").write_text(f"""<p class="ig-kicker">A guess in the query, and the figure later calculated<span>US railroad investment as a share of GDP around 1880, from one real build session (19 November 2026)</span></p>
+gap = abs(int(us['difference_%']))
+cols = [(f"{us['guessed']}%", ORANGE, "shrank", "Typed into the search",
+         f"Before any data was read, the agent searched for: US railroads 1880 1882 investment GDP {us['guessed']} percent historical."),
+        (f"{us['published']}%", BLUE, "new", "Calculated from the data",
+         "The session later read railroad investment ($450m) and GDP ($11,902m) for 1881 from two published tables: 450 ÷ 11,902 × 100. The page printed this figure."),
+        (f"{gap}% lower", DARK, "lost", "The guess against the published figure",
+         f"The guess was {gap}% below the published figure. Nothing on the page shows that a number was typed first; only the query log does.")]
+(OUT / "4-guess-then-calculation.html").write_text("""<p class="ig-kicker">A guess in the search, and the figure later calculated<span>US railroad investment as a share of GDP around 1880, from one real build session (19 November 2026)</span></p>
 <div class="ig-cols">
-<div class="shrank"><b>What the query did</b>The agent typed "{us['guessed']} percent" into the query, before the data had been read: <i>US railroads 1880 1882 investment GDP {us['guessed']} percent historical</i></div>
-<div class="new"><b>What the page used</b>The session later read 450 (railroad investment) and 11,902 (GDP), both in millions of dollars, from two published tables: 450 ÷ 11,902 × 100 = <i>{us['published']}% for 1881</i></div>
-<div class="lost"><b>What the log shows</b>The typed figure was {abs(int(us['difference_%']))}% below the later published one (relative to the published figure; the query covered c.1880 to 1882, the published figure is for 1881). The page printed {us['published']}%. Only the query log shows that a number was typed before the data was read.</div>
-</div>
+""" + "".join(f'<div class="{cls}"><b>{big}</b><strong>{short}</strong><br>{long}</div>\n' for big, _, cls, short, long in cols) + """</div>
 <p class="ig-src">Source: Research Snacks audit of its build sessions; NBER railroad investment series and MeasuringWorth GDP, as used in the AI spending and historical booms snack.</p>
 """)
 fig = plt.figure(figsize=(12, 6.75)); fig.patch.set_facecolor(SURF)
-fig.text(0.05, 0.93, "A guess in the query, and the figure later calculated", fontsize=22, fontweight="bold", va="top")
+fig.text(0.05, 0.93, "A guess in the search, and the figure later calculated", fontsize=22, fontweight="bold", va="top")
 fig.text(0.05, 0.855, "US railroad investment as a share of GDP around 1880, from one real build session (19 November 2026)", fontsize=13.5, color=INK2, va="top")
-cols = [("What the query did", ORANGE, f"The agent typed “{us['guessed']} percent” into the query, before the data had been read:\n\n“US railroads 1880 1882 investment GDP {us['guessed']} percent historical”"),
-        ("What the page used", BLUE, f"The session later read 450 (railroad investment) and 11,902 (GDP), both in millions of dollars, from two published tables:\n\n450 ÷ 11,902 × 100 = {us['published']}% for 1881"),
-        ("What the log shows", DARK, f"The typed figure was {abs(int(us['difference_%']))}% below the later published one. The query covered c.1880 to 1882; the published {us['published']}% is for 1881.\n\nOnly the query log shows that a number was typed before the data was read.")]
 import textwrap
-for i, (h, c, body) in enumerate(cols):
+for i, (big, c, _, short, long) in enumerate(cols):
     x = 0.05 + i * 0.315
-    fig.patches.append(plt.Rectangle((x, 0.24), 0.295, 0.52, transform=fig.transFigure, facecolor="#f1f0ec", edgecolor="none"))
-    fig.text(x + 0.015, 0.735, h, fontsize=21, fontweight="bold", color=c, va="top")
-    wrapped = "\n".join("\n".join(textwrap.wrap(p, 33)) if p else "" for p in body.split("\n"))
-    fig.text(x + 0.015, 0.65, wrapped, fontsize=13.5, va="top", linespacing=1.4)
-fig.text(0.05, 0.14, "Source: Research Snacks audit of its build sessions; NBER railroad investment series and MeasuringWorth GDP.", fontsize=9.5, color=INK2)
+    fig.patches.append(plt.Rectangle((x, 0.27), 0.295, 0.51, transform=fig.transFigure, facecolor="#f1f0ec", edgecolor="none"))
+    fig.text(x + 0.015, 0.765, big, fontsize=40, fontweight="bold", color=c, va="top")
+    fig.text(x + 0.015, 0.645, "\n".join(textwrap.wrap(short, 28)), fontsize=15, fontweight="bold", va="top")
+    fig.text(x + 0.015, 0.565, "\n".join(textwrap.wrap(long, 32)), fontsize=14.5, va="top", linespacing=1.4, color=INK2)
+fig.text(0.05, 0.2, "Source: Research Snacks audit of its build sessions; NBER railroad investment series and MeasuringWorth GDP.", fontsize=9.5, color=INK2)
 save(fig, "4-guess-then-calculation")
 
 # ---------- 5. Guess against published ----------
