@@ -1,0 +1,10 @@
+measure,ours,shapiro
+searches,1022,13248
+searches that smuggled,22,1894
+"share of searches that smuggled, %",2.2,14.3
+"95% interval for that share, %",1.4 to 3.2,13.7 to 14.9
+runs (ours: sessions),38,1075
+runs with at least one smuggled search,4,579
+"share of runs, %",10.5,53.9
+"95% interval for that share, %",4.2 to 24.1,50.9 to 56.8
+searches per run,26.9,12.3

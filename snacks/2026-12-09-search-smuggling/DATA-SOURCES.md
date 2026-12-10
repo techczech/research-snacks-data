@@ -1,0 +1,5 @@
+# Data sources and redistribution
+
+- **Shapiro, "Search smuggling" (8 December 2026).** The page's published table (runs, runs that smuggled, searches, searches that smuggled per thinking level) is copied by hand into `data/shapiro-published.csv` as facts, with the author and URL. His per-search browser of 13,248 searches needs JavaScript and was not read; his per-model charts are images, so per-model values are not available. No text of the post is republished beyond short quotation.
+- **Research Snacks build sessions (own work).** Agent transcripts of Claude Code and Codex sessions on this machine. Only counts and the 20 smuggled search texts from published snacks are published. Texts from unpublished snacks are withheld. No transcript content, file paths or account details are published.
+- **Published figures** in `data/guess-vs-published.csv` are the figures the earlier snacks published from their own data packages (Odlyzko; Bank of England; NBER; MeasuringWorth; Planetary Society; Hewlett and Anderson); see those packages for their sources and terms.

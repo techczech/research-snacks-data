@@ -1,0 +1,5 @@
+thinking_level,runs_that_smuggled_%,searches_per_run,searches_that_smuggled_%
+Low,32.0,3.4,15.2
+Medium,41.8,5.4,13.6
+High,65.1,15.7,13.0
+XHigh,78.8,26.1,15.2

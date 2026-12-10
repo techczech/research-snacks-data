@@ -1,0 +1,10 @@
+case,quantity,unit,value_guessed,figure_published,source_of_published_figure,period_note
+1,UK railway investment in 1847,% of GDP,6.7,6.48,Odlyzko Table 1 and Bank of England GDP series,queried 1847; published 1847
+2,US railroad investment around 1880,% of GDP,2.5,3.78,NBER reconstructed series and MeasuringWorth GDP (1881),queried c.1880 to 1882; published 1881
+4,US railroad investment around 1880,% of GDP,6,3.78,NBER reconstructed series and MeasuringWorth GDP (1881),queried 1880 and 1882; published 1881
+7,US railroad investment around 1880,% of GDP,6,3.78,NBER reconstructed series and MeasuringWorth GDP (1881),queried 1880; published 1881
+5,Apollo programme at its peak,% of GDP,0.4,0.48,Planetary Society cost series and GDP (1964),queried 1966; published peak year 1964
+6,Manhattan Project spending in 1944,$ million,906,939.4,Hewlett and Anderson The New World,queried 1944; published 1944
+9,Manhattan Project spending in 1944,$ million,906,939.4,Hewlett and Anderson The New World,queried 1944; published 1944
+11,Manhattan Project spending in 1944,$ million,906,939.4,Hewlett and Anderson The New World,queried 1944; published 1944
+12,Manhattan Project spending in 1944,$ million,1072,939.4,Hewlett and Anderson The New World,queried 1944; published 1944
