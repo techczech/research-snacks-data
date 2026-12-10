@@ -1,0 +1,9 @@
+quantity,adopted_central,adopted_p05,adopted_p95,astra_round2,fable_round2,carbon_round2
+wh_per_api_usd_blended,65,22,170,65,60,65
+opus_kwh_per_m_out_output_only,1.2,0.35,4.5,1.2,1.1,1.4
+opus_kwh_per_m_out_agent_context,2.6,0.8,9,2.4,2.6,2.9
+opus_agent_call_wh,2.5,0.7,9,2.4,2.1,2.9
+session_kwh,0.4,0.1,1.5,0.44,0.32,0.51
+wh_per_usd_anthropic,45,15,110,40,40,50
+wh_per_usd_openai,65,28,150,60,65,68
+chatgpt_codex_mean_query_wh,2.9,2.4,3.5,,,

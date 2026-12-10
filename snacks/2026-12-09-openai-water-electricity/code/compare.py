@@ -1,8 +1,8 @@
-"""Three independent models side by side: kWh per million output tokens for the models all three priced.
+"""Four independent models side by side: kWh per million output tokens for the models all three priced.
 
 Reads expected/model-estimates.csv (this model, built by Claude Opus 5.5) and the results files of the two
-independent models in independent-models/ (Claude Fable 5.2 and GPT-6.2 Astra), which were built without
-seeing this one. Their Wh figures are converted to kWh.
+independent models in independent-models/ (Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Carbon), which were
+built without seeing this one or each other. Fable's and Astra's Wh figures are converted to kWh; Carbon reports kWh.
 """
 import csv
 from pathlib import Path
@@ -29,6 +29,8 @@ def table(own_rows):
     own = {norm(r[1]): r for r in own_rows}
     fable = {norm(r["model"]): r for r in rd(SNACK / "independent-models/fable/results.csv")}
     astra = {norm(r["model"]): r for r in rd(SNACK / "independent-models/astra/results.csv")}
+    carbon = {norm(r["model"]): r for r in rd(SNACK / "independent-models/carbon/results.csv")
+              if r["category"] == "kwh_per_million_output_tokens"}
     rows = []
     for m in COMMON:
         o = own[m]
@@ -39,4 +41,7 @@ def table(own_rows):
         a = astra[m]
         rows.append([m, "GPT-6.2 Astra", o[3],
                      *(sig(float(a[f"posterior_wh_per_million_output_only_{q}"]) / 1000) for q in ("p05", "p50", "p95"))])
+        c = carbon[m]
+        rows.append([m, "Gemini 4 Carbon", o[3],
+                     *(sig(float(c[f"posterior_{q}"])) for q in ("p05", "p50", "p95"))])
     return (["model", "modeller", "output_usd_per_million", "p05", "median", "p95"], rows)

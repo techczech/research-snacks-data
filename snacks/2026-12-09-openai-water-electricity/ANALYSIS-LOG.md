@@ -82,3 +82,17 @@ Yes, four. The prominence given to the mean-and-cheap-bill pairing as a warning,
 ## After the independent review (Claude Code, Claude Sonnet 5.5, 9 December)
 
 An independent reviewer (Codex, GPT-6.2 Sol) found seven blockers and seventeen should-fix items in the first draft. Changes that followed: the break-even lengths are described as approximate and the whole-token range is 79 to 688; the mean-query share is described as a conditional calculation, not an overstatement; the two filing locators were corrected (revenue and all-functions compute and infrastructure on p. F-8, cost of revenue in Note 8 on p. F-41); the Anthropic chart now says the margin is calculated from filed figures and the 2026 period is unaudited; unit conversions were added to the calculation notes; the claim that every ratio depends on answer length was narrowed. Not done: legend-selection on the single-series charts (the specs carry tooltips, PNG and CSV), and splitting the headline card's supporting CSV rows from its exact card values.
+
+## 10 December, evening: fourth model, council and revision
+
+| Work | What it returned | Decision and timing |
+|---|---|---|
+| Gemini 4 Carbon independent model (19:31 to 19:46, blind to the other three) | 88 Wh per dollar (57 to 137); Opus 5.5 2.18 kWh per million output tokens (1.24 to 3.83); Wh per dollar by token type (output 107, uncached input 64, cache write 56, cached read 16 direct, 36.6 with long-context attention); the 93-call session 1.02 kWh flat, 0.59 kWh by token type | Kept as the fourth estimate; Carbon's own log records its priors as fixed at 19:38 before its run at 19:41 |
+| Council round 1 (19:47 to 20:01) | Positions: Wh per dollar 70 / 73 / 50 (Astra / Carbon / Fable); Opus output-only 1.2 / 1.6 / 1.0 kWh | Judgement over the four estimates; no new runs |
+| Council round 2 (20:04 to 20:19) | Converged: 65 / 65 / 60 Wh per dollar; Opus 1.2 / 1.4 / 1.1; session 0.44 / 0.51 / 0.32 kWh | Same |
+| Synthesis (20:25) | Adopted: 65 (22 to 170) Wh per dollar; Anthropic 45, OpenAI 65; Opus 1.2 (0.35 to 4.5) and 2.6 (0.8 to 9) kWh per million output tokens; agent call 2.5 Wh (0.7 to 9); session 0.4 kWh (0.1 to 1.5) | Adopted by Dominik for the page at 22:47; all made after seeing the four estimates, by design |
+| `code/council.py`: the session by token type (22:55 onwards) | 455 Wh at the council's rates; 1,157 Wh at the first estimate's flat 99.5 Wh per dollar (2.5 times); 523 Wh at a flat 45 | Kept. The 60 Wh per output dollar is derived from the adopted 1.2 kWh; chosen before computing |
+| Everyday units | Mug of tea 26 Wh (UK Tea and Infusions Association); a minute of streaming video 1.28 Wh (IEA). A 25 Wh toast slice proposed in the council was not found on its cited page and was dropped | Unit choice by Dominik before the conversion; conversions made afterwards |
+| Charts dropped | The reference-query chart (1,000 input + 500 output tokens) of the first estimate | Dropped after the council: an agent call and a measured query compare better |
+
+**Did any choice that reached the page follow the results?** Yes, by design: the council's figures were set after seeing all four estimates, and the page says so. The token-type rates and the session calculation follow the council's figures without further choices. The reference-query chart was dropped after the council's figures were known.

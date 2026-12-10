@@ -39,3 +39,15 @@ Sources were read and archived on 9 December 2026. The archives (and their hashe
 | Bloomberg / WSJ reporting of OpenAI Q3 2026 revenue (~$10bn) | July revenue prior | Quoted figure only; linked |
 | Elsworth et al. 2025 (arXiv 2508.15734) | Google median 0.24 Wh per Gemini Apps text prompt (reference line) | Quoted figure only; linked |
 | Independent models (Claude Fable 5.2; GPT-6.2 Astra) | Code, results, methods and logs in `independent-models/` | Written for this project; published in full |
+| Gemini 4 Carbon independent model; council of three (Gemini 4 Carbon, GPT-6.2 Astra, Claude Fable 5.2) | Code, results, method and logs in `independent-models/carbon/`; packets, six round answers and synthesis in `council/`; positions transcribed to `data/council-positions.csv` | Written for this project; published in full |
+
+## Added 10 December 2026, evening (council revision)
+
+Both pages were opened on 10 December 2026 and the figures found in their text.
+
+| Source | What is used | Redistribution decision |
+|---|---|---|
+| UK Tea and Infusions Association, Join the Smart Boil campaign (23 Oct 2021), https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet | "0.106 kWh energy required to heat one litre of water in a kettle (with 85% efficiency)"; "One mug of tea is 250ml"; "0.026 kWh in electricity" per mug | Quoted figures only; linked |
+| IEA, The carbon footprint of streaming video: fact-checking the headlines (2020, updated), https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines | "typically consumed around 0.077 kWh of electricity per hour" (2019); devices 72%, transmission 23%, data centres 5% | Quoted figures only; linked |
+
+A toast figure proposed in the council (25 Wh a slice, attributed to MacKay, *Sustainable Energy — Without the Hot Air*, ch. 7 p. 50) was not on that page (it gives only a 1 kW toaster power), so it is not used.

@@ -210,7 +210,9 @@ def tables():
         if p["model"] == "Claude Opus 5.5":
             opus = (per_m, w, prm, pom)
     import compare  # noqa: E402  (same folder)
-    out["three-models.csv"] = compare.table(mrows)
+    out["four-models.csv"] = compare.table(mrows)
+    import council  # noqa: E402  (same folder)
+    out.update(council.tables())
     out["model-estimates.csv"] = (["provider", "model", "input_usd_per_million", "output_usd_per_million",
                                    "prior_kwh_per_m_out_p05", "prior_kwh_per_m_out_median", "prior_kwh_per_m_out_p95",
                                    "post_kwh_per_m_out_p05", "post_kwh_per_m_out_median", "post_kwh_per_m_out_p95",

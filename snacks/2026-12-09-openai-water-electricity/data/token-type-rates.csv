@@ -1,0 +1,6 @@
+token_type,relative_to_output_dollar,basis
+output,1,council/SYNTHESIS.md: reference
+uncached_input,0.6,council/SYNTHESIS.md: all three members agree (~0.6)
+cache_write_5min,0.55,council/SYNTHESIS.md: all three members agree (~0.55)
+cached_read_direct,0.15,council/SYNTHESIS.md: all three members agree (~0.15)
+long_context_decode_multiplier,3,"council/SYNTHESIS.md: long cached context roughly triples decode energy per output token at ~220k tokens; the extra is booked on cached-read dollars"
