@@ -1,8 +1,12 @@
-quantity,value,unit
-old chain: implied electricity share of price (cost of revenue 20% x electricity 10%),2.0,% of price
-busy output throughput implied by the median at 500 output tokens (reference case),6750.0,tokens per second per node
-median facility electricity per million output tokens at 500 output tokens,0.66,kWh
-median electricity per query at the US July industrial rate,3.224e-05,USD
-median electricity per million output tokens at the US July industrial rate,0.06448,USD
-mean over median,8.78788,ratio
-mean over 90th percentile,1.07407,ratio
+name,value
+draws,400000
+seed,20261210
+effective_sample_size,53578
+between_model_log_sd,0.399
+old_opus_kwh_per_m_out,4.21
+old_opus_percentile_in_prior,79.4
+old_opus_percentile_in_posterior,87.7
+energy_per_usd_interval_narrowing,1.53
+opus_interval_narrowing,1.35
+capacity_bound_kwh_per_usd,0.832
+chatgpt_codex_kwh_per_usd_posterior_p95_over_bound,0.407

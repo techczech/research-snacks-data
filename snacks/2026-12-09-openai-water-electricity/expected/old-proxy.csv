@@ -1,6 +1,0 @@
-case,output_price_usd_per_million,gross_margin,electricity_share_of_cost,usd_per_kwh,kwh_per_million_output_tokens,wh_per_thousand_output_tokens,kwh_per_coding_task_at_12.61_usd,ratio_to_paper_median_at_500_output_tokens
-Lower,20.0,0.88,0.07,0.12,1.4,1.4,0.8827,
-Central,20.0,0.8,0.1,0.095,4.21053,4.21053,2.65474,
-Upper,20.0,0.5,0.15,0.07,21.4286,21.4286,13.5107,
-Central with the filed Anthropic margin,20.0,0.855243,0.1,0.095,3.04751,3.04751,,
-Same chain at GPT-5.6 Sol output price,30.0,0.8,0.1,0.095,6.31579,6.31579,,9.56938

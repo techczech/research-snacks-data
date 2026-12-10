@@ -1,4 +1,0 @@
-case,server_price_usd,life_years,productive_fraction,pue,us_cents_per_kwh,facility_kwh_per_million_output,depreciation_usd_per_million_output,power_usd_per_million_output,depreciation_plus_power_usd_per_million_output,with_colocation_and_maintenance_usd_per_million_output,power_pct_of_depreciation_plus_power,power_pct_of_full_cost,depreciation_plus_power_usd_per_million_all_tokens_1to1,with_colo_maintenance_usd_per_million_all_tokens_1to1
-Lower,400000.0,5.0,0.85,1.1,6.81,0.546419,0.4421,0.03721,0.4794,0.9451,7.763,3.937,0.2397,0.4725
-Reference,475000.0,4.0,0.65,1.2,9.77,0.66,0.8582,0.06448,0.9227,1.532,6.988,4.21,0.4614,0.7659
-Higher,550475.1,3.0,0.4,1.3,24.17,0.898899,2.155,0.2173,2.372,3.362,9.159,6.462,1.186,1.681

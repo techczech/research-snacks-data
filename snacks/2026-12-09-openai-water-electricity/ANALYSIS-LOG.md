@@ -1,8 +1,43 @@
 ---
-title: "Analysis log: OpenAI's electricity figures against the 2 December price-based estimate"
-date: 2026-12-09
-provenance: Research run by an OpenAI model (GPT-6.2 Sol) in a Codex-harness child thread, 9 December 2026, 22:05 to 22:14 UK time; page and package built afterwards by Claude Code (Claude Sonnet 5.5)
+title: "Analysis log: estimating AI models' electricity from API prices"
+date: 2026-12-10
+provenance: "Reframed 10 December 2026 by Claude Code (Claude Opus 5.5). The 9 December log of the earlier version follows at the end."
 ---
+
+# Analysis log (house rule 19)
+
+Every calculation tried, in order, with what it showed, whether it was kept, and whether the choice was made before or after seeing the result. Times are UK time (UTC in December).
+
+## 10 December: the reframed question
+
+Can the energy use of any provider's model be estimated from its API price? The chain is energy = price × (1 − gross margin) × electricity share of serving cost ÷ electricity price, set up as a Bayesian estimate: priors on each link, OpenAI's measured mean (2.9 Wh per ChatGPT or Codex query, July 2026) as calibration, Monte Carlo importance sampling for the posterior.
+
+### Choices fixed before any model output (16:10 to 16:15)
+
+Written into `data/priors.csv` and this section before `code/model.py` was first run.
+
+1. **The transferable quantity is energy per dollar of revenue** (kWh per US dollar). The chain gives it directly: (1 − margin) × electricity share ÷ tariff. OpenAI's figures identify it only for ChatGPT and Codex taken together: total energy (mean Wh × queries) over their revenue. Nothing in the data identifies margin, electricity share and tariff separately; the calibration can move only their product.
+2. **Priors** as in `data/priors.csv`: margin logit-normal, median 0.80 (90% 0.56 to 0.93); electricity share lognormal, median 4.5% (2% to 10%); tariff lognormal, median $0.085 per kWh ($0.055 to $0.13). The share prior was set from the eight-B200 server model of the 9 December version (3.9% to 6.5% of owned cost), lowered for cloud rental and other cost-of-revenue items; the 2 December note's 10% sits at the top.
+3. **Calibration route.** Predicted mean Wh per query = generic energy per dollar × OpenAI's own factor × consumer-to-API ratio × ChatGPT/Codex revenue per query. Revenue per query = July revenue × (1 − API share) ÷ (31 × queries per day). Nuisance priors in `data/priors.csv`. The likelihood compares the predicted mean with 2.9 Wh on a log scale with standard deviation 0.1.
+4. **Consumer-to-API ratio** median 2 (1 to 4): free users' energy with no revenue (press figure of about 46% of OpenAI's 2025 inference cost going to non-paying users would give 1.86 on its own) and flat-rate subscriptions. This prior was set at a time when a rough back-of-envelope of the calibration had already been done in planning (about 0.13 to 0.19 kWh per dollar for ChatGPT and Codex), so it is not blind to the data; its effect is shown in the multiverse.
+5. **Queries per day** median 5 billion (3 to 8.5 billion). Set after reading the OpenAI usage paper (2.6 billion a day in July 2025, fivefold growth in the year before) and the March 2026 announcement (more than 900 million weekly users).
+6. **Transfer to other models**: each model's energy per dollar = generic value × its own factor, lognormal with log standard deviation 0.4 (90% ×/÷ 1.93), the same for OpenAI's own API models.
+7. **Outputs**: per model, kWh per million output tokens counting the output price only (the 2 December definition), and Wh for a reference query of 1,000 input and 500 output tokens with no caching. Prior and posterior for energy per dollar. The 2 December figure (4.21 kWh per million output tokens for Claude Opus 5.5) placed against the Opus prior and posterior.
+8. **Multiverse** (alternatives chosen now): consumer-to-API ratio median 1, 2 or 3; between-model log standard deviation 0.25, 0.4 or 0.6; queries per day median 3.6, 5 or 7 billion; measurement error 0.1 or 0.25. One at a time, reporting the Opus posterior.
+9. **Sanity bound** (not in the likelihood): OpenAI's CFO gave about 1.9 GW of compute and more than $20 billion of annualised revenue for 2025; running 1.9 GW all year would be about 0.83 kWh per dollar for everything, training included. ChatGPT/Codex energy per dollar should come out well below that.
+10. Seeded Monte Carlo, 400,000 draws, Python standard library only.
+
+### Outcomes in run order
+
+| Work | What it returned | Decision and timing |
+|---|---|---|
+| 1. First run of `code/model.py` (16:10) | Energy per dollar of API revenue: prior median 0.104 kWh per dollar (90% 0.027 to 0.358, a 13-fold spread); posterior median 0.0995 (0.042 to 0.232, 5.5-fold). Effective sample size 53,578 of 400,000. Claude Opus 5.5: prior 2.06 kWh per million output tokens (0.46 to 8.42), posterior 1.99 (0.68 to 5.81). The 2 December figure of 4.21 sits at the 79th percentile of the prior and the 88th of the posterior. ChatGPT/Codex energy per dollar, posterior 0.19 (0.11 to 0.34), well under the 0.83 capacity bound. | Kept as the result. All settings were the ones fixed above; nothing was changed after seeing the output. |
+| 2. Comparison with two independent models (16:17 to 16:20) | Read the Claude Fable 5.2 and GPT-6.2 Astra models only after this model's outputs were written and committed to the expected tables. Opus 5.5 median kWh per million output tokens: this model 1.99, Fable 0.637, Astra 2.21. Gap with Fable traced to two links: electricity per dollar of serving cost (Fable about 290 Wh per dollar, this model's prior about 515) and Anthropic's own margin (Fable 0.12 cost share from the filing, this model 0.20 generic). Astra's centre matches; its intervals are wider because of a factor-6 consumer-to-API allowance and provider and model factors of 3 and 4. | Kept as a comparison table and chart, not averaged. This model was not changed after seeing the other two. |
+| 1b. Multiverse (same run as 1) | Opus posterior median 1.59 to 2.97 kWh per million across the alternatives; the consumer-to-API ratio (median 1 or 3) and the queries per day (3.6 or 7 billion) move it most; the between-model spread changes the width, not the centre; doubling the measurement error changes almost nothing. | Kept; the alternatives were chosen before the run. |
+
+
+## 9 December version (superseded)
+
 
 # Analysis log (house rule 19)
 

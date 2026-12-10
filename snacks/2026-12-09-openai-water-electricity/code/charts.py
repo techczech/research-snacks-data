@@ -1,11 +1,12 @@
-"""Shareable charts for the OpenAI electricity snack: PNG, CSV (exactly the plotted data) and Vega-Lite spec for each,
-and an HTML infographic with a PNG for the headline card. Needs matplotlib. Reads expected/ and data/.
+"""Shareable charts: PNG, CSV (exactly the plotted data) and Vega-Lite spec for each, plus an HTML
+infographic with a PNG for the headline card. Needs matplotlib. Reads expected/ and data/.
 
 Usage: python3 -I charts.py ENTRY_DIR      (writes ENTRY_DIR/charts/)
 Run scripts/stamp-charts.py in the site repo afterwards to add the attribution strip to each PNG.
 """
 import csv
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -19,9 +20,12 @@ SNACK = HERE.parent
 EXP, DATA = SNACK / "expected", SNACK / "data"
 OUT = Path(sys.argv[1]) / "charts"
 OUT.mkdir(parents=True, exist_ok=True)
+for old in OUT.glob("*"):
+    old.unlink()
 
 SURF, INK, INK2, GRID, CARD = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df", "#f1f0ec"
-BLUE, ORANGE, AMBER, GREY, DARK, LBLUE = "#2a78d6", "#eb6834", "#e3b341", "#a9a8a2", "#1d2433", "#a9c9ee"
+BLUE, ORANGE, AMBER, GREY, DARK, LBLUE, GREEN = "#2a78d6", "#eb6834", "#e3b341", "#a9a8a2", "#1d2433", "#a9c9ee", "#2e8b57"
+PROV = {"Anthropic": ORANGE, "Google": BLUE, "OpenAI": DARK}
 plt.rcParams.update({"font.family": ["Arial", "Helvetica Neue", "DejaVu Sans"], "font.size": 13, "text.color": INK,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK})
 BASE = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "width": "container",
@@ -29,6 +33,8 @@ BASE = {"$schema": "https://vega.github.io/schema/vega-lite/v5.json", "width": "
                    "axis": {"labelColor": "#52514e", "titleColor": "#52514e", "gridColor": "#e4e3df", "domainColor": "#e4e3df"},
                    "legend": {"orient": "top", "title": None, "labelFontSize": 13, "symbolSize": 160},
                    "title": {"anchor": "start", "fontSize": 17, "subtitleColor": "#52514e", "subtitleFontSize": 13}}}
+SRC = ("Sources: API list prices, 10 Dec 2026; OpenAI, Inference Water and Energy Use (9 Dec 2026); "
+       "Anthropic prospectus; US EIA. Model: research-snacks-data.")
 
 
 def rd(name, base=EXP):
@@ -48,7 +54,7 @@ def write_spec(name, spec):
         json.dump({**BASE, **spec, "data": {"url": f"charts/{name}.csv"}}, f, indent=1, ensure_ascii=False)
 
 
-def frame(fig, title, subtitle, foot):
+def frame(fig, title, subtitle, foot=SRC):
     fig.patch.set_facecolor(SURF)
     fig.text(0.04, 0.955, title, fontsize=20, fontweight="bold", va="top")
     fig.text(0.04, 0.885, subtitle, fontsize=12.5, color=INK2, va="top", linespacing=1.4)
@@ -62,7 +68,7 @@ def save(fig, name):
 
 def style(ax, grid="x"):
     ax.set_facecolor(SURF)
-    ax.grid(axis=grid, color=GRID, lw=0.8)
+    ax.grid(axis=grid, color=GRID, lw=0.8, which="both")
     ax.set_axisbelow(True)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
@@ -70,193 +76,211 @@ def style(ax, grid="x"):
     ax.tick_params(axis="y", length=0)
 
 
-paper = {r["measure"]: r for r in rd("paper-table1.csv", DATA)}
-E, W, GW = paper["Facility electricity"], paper["Onsite water consumption"], paper["Electricity-generation water consumption"]
-GW0 = paper["Electricity-generation water consumption excluding hydropower"]
-SRC_PAPER = "Source: OpenAI, Inference Water and Energy Use (Chun, Donnelly, Mohammad and Gaubert, 9 Dec 2026), Table 1; ChatGPT and Codex queries, July 2026."
+def fmt(x):
+    return f"{x:.2g}" if x < 1 else f"{x:.1f}" if x < 10 else f"{x:.0f}"
 
-# ---------- 1. Headline card: PNG + HTML infographic + CSV ----------
-write_csv("1-headline", ["measure", "median", "p90", "mean", "unit", "scope"],
-          [{k: r[k] for k in ("measure", "median", "p90", "mean", "unit", "scope")} for r in (E, W, GW, GW0)])
-fig = plt.figure(figsize=(12, 7.2))
-fig.patch.set_facecolor(SURF)
-fig.text(0.05, 0.94, "How much electricity does one AI query use?", fontsize=24, fontweight="bold", va="top")
-fig.text(0.05, 0.875, "OpenAI's allocated estimates for ChatGPT and Codex queries in July 2026, including cooling and idle equipment", fontsize=13.5, color=INK2, va="top")
+
+models = rd("model-estimates.csv")
+epd = {r["quantity"]: r for r in rd("energy-per-dollar.csv")}
+summ = {r["name"]: r["value"] for r in rd("summary.csv")}
+opus = next(r for r in models if r["model"] == "Claude Opus 5.5")
+k = epd["energy_per_usd_kwh"]
+F = float
+
+# ---------- 1. Headline card ----------
 tiles = [
-    (0.05, 0.50, "0.33 Wh", BLUE, "The median query: half use this\nor less. About 15 seconds of TV."),
-    (0.37, 0.50, "2.7 Wh", DARK, "The 90th percentile: nine in ten\nqueries use this or less."),
-    (0.69, 0.50, "2.9 Wh", ORANGE, "The mean: nearly 9 times the median,\nabove even the 90th percentile."),
-    (0.05, 0.20, "0.002 mL", BLUE, "Estimated water consumed at the\ndata centre, median (mean: 0.97 mL)."),
-    (0.37, 0.20, "0.91 mL", DARK, "Estimated water consumed generating\nthe electricity, US sites, median\n(0.55 mL if hydropower counts as zero)."),
-    (0.69, 0.20, "Not additive", ORANGE, "Each median is a separate measure.\nDo not add them together."),
+    ("Claude Opus 5.5", f'{fmt(F(opus["post_kwh_per_m_out_median"]))} kWh', ORANGE,
+     "per million output tokens", f'90% interval {fmt(F(opus["post_kwh_per_m_out_p05"]))} to {fmt(F(opus["post_kwh_per_m_out_p95"]))} kWh'),
+    ("Any model, per dollar", f'{F(k["posterior_median"]):.2f} kWh', BLUE,
+     "of electricity per US dollar of API spend", f'90% interval {F(k["posterior_p05"]):.2f} to {F(k["posterior_p95"]):.2f} kWh'),
+    ("What OpenAI's figures add", f'{F(k["prior_p95_over_p05"]):.0f}× → {F(k["posterior_p95_over_p05"]):.1f}×', DARK,
+     "width of the 90% interval, before and after", "calibrating on OpenAI's measured mean query"),
 ]
-for x, y, big, colour, small in tiles:
-    ax = fig.add_axes([x, y, 0.28, 0.25]); ax.axis("off")
+write_csv("1-headline", ["label", "big", "line", "detail"],
+          [{"label": a, "big": b, "line": d, "detail": e} for a, b, _, d, e in tiles])
+fig = plt.figure(figsize=(12, 6.0))
+fig.patch.set_facecolor(SURF)
+fig.text(0.05, 0.93, "How much electricity does an AI model use? Estimated from its price", fontsize=22, fontweight="bold", va="top")
+fig.text(0.05, 0.865, "Price × share of price that is serving cost × share of that cost that is electricity ÷ price of electricity,\ncalibrated on OpenAI's measured ChatGPT and Codex energy for July 2026", fontsize=13, color=INK2, va="top", linespacing=1.4)
+for i, (label, big, colour, line, detail) in enumerate(tiles):
+    ax = fig.add_axes([0.05 + i * 0.31, 0.2, 0.29, 0.5]); ax.axis("off")
     ax.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0,rounding_size=0.04", fc=CARD, ec="none", transform=ax.transAxes))
-    ax.text(0.07, 0.72, big, fontsize=34, fontweight="bold", color=colour, va="center", transform=ax.transAxes)
-    ax.text(0.07, 0.30, small, fontsize=12.2, color=INK, va="center", linespacing=1.45, transform=ax.transAxes)
-fig.text(0.05, 0.12, "Electricity is facility electricity: servers, cooling, electrical losses and idle equipment. Water at the grid is US sites only.", fontsize=11, color=INK2)
-fig.text(0.05, 0.03, SRC_PAPER, fontsize=9, color=INK2)
+    ax.text(0.07, 0.86, label, fontsize=13, color=INK2, va="center", transform=ax.transAxes)
+    ax.text(0.07, 0.62, big, fontsize=36, fontweight="bold", color=colour, va="center", transform=ax.transAxes)
+    ax.text(0.07, 0.36, line, fontsize=13, color=INK, va="center", transform=ax.transAxes, wrap=True)
+    ax.text(0.07, 0.17, detail, fontsize=11.5, color=INK2, va="center", transform=ax.transAxes)
+fig.text(0.05, 0.03, SRC, fontsize=9, color=INK2)
 save(fig, "1-headline")
-(OUT / "1-headline.html").write_text(f"""<p class="ig-kicker">How much electricity does one AI query use?<span>OpenAI's allocated estimates for ChatGPT and Codex queries in July 2026, including cooling and idle equipment</span></p>
-<div class="ig-cols">
-<div class="new"><b>0.33 Wh</b>The median query: half use this or less. About 15 seconds of TV.</div>
-<div class="lost"><b>2.7 Wh</b>The 90th percentile: nine in ten queries use this or less.</div>
-<div class="shrank"><b>2.9 Wh</b>The mean: nearly 9 times the median, above even the 90th percentile.</div>
-<div class="new"><b>0.002 mL</b>Estimated water consumed at the data centre, median (mean: 0.97 mL).</div>
-<div class="lost"><b>0.91 mL</b>Estimated water consumed generating the electricity, US sites, median (mean: 11 mL; 0.55 mL if hydropower counts as zero).</div>
-<div class="shrank"><b>Not additive</b>Each median is a separate measure. Do not add them together.</div>
-</div>
-<p class="ig-src">Source: OpenAI, Inference Water and Energy Use (Chun, Donnelly, Mohammad and Gaubert, 9 December 2026), Table 1; ChatGPT and Codex queries, July 2026.</p>
-""")
+(OUT / "1-headline.html").write_text(
+    '<p class="ig-kicker">How much electricity does an AI model use? Estimated from its price'
+    "<span>Price × share of price that is serving cost × share of that cost that is electricity ÷ price of electricity, "
+    "calibrated on OpenAI's measured ChatGPT and Codex energy for July 2026</span></p>\n<div class=\"ig-cols\">\n"
+    + "".join(f'<div class="{c}"><b>{b}</b>{l}. {d}.</div>\n' for (a, b, _, l, d), c in zip(tiles, ("shrank", "new", "lost")))
+    + "</div>\n<p class=\"ig-src\">" + SRC + "</p>\n")
 
-# ---------- 2. The 2 December estimate against the paper ----------
-ovp = {int(r["assumed_output_tokens_per_query"]): r for r in rd("old-vs-paper.csv")}
-est, lo, hi = float(ovp[500]["old_estimate_wh_per_query"]), float(ovp[250]["old_estimate_wh_per_query"]), float(ovp[1000]["old_estimate_wh_per_query"])
-EST = "Price-based estimate (500 output tokens)"
-d2 = [
-    {"label": "OpenAI median", "source": "OpenAI measurement", "wh_per_query": float(E["median"]), "low_250_tokens": "", "high_1000_tokens": ""},
-    {"label": EST, "source": "Price-based estimate", "wh_per_query": round(est, 2), "low_250_tokens": round(lo, 2), "high_1000_tokens": round(hi, 2)},
-    {"label": "OpenAI 90th percentile", "source": "OpenAI measurement", "wh_per_query": float(E["p90"]), "low_250_tokens": "", "high_1000_tokens": ""},
-    {"label": "OpenAI mean", "source": "OpenAI measurement", "wh_per_query": float(E["mean"]), "low_250_tokens": "", "high_1000_tokens": ""},
-]
-write_csv("2-estimate-vs-paper", list(d2[0]), d2)
-est, lo, hi = round(est, 2), round(lo, 2), round(hi, 2)  # plot the same values as the CSV and spec
-fig = plt.figure(figsize=(11, 6.2))
-frame(fig, "Claude-price estimate against OpenAI's median and mean per query",
-      "Electricity per query in watt-hours. The 2 December estimate, made from Claude Opus 5.5's API price at a stipulated\n500 billable output tokens, is 6.4 times OpenAI's median and 0.73 times its mean; the line shows 250 to 1,000 tokens.\nOpenAI's bars are allocated July ChatGPT and Codex query electricity, all products pooled: not a matched comparison.",
-      "Sources: OpenAI, Inference Water and Energy Use (9 Dec 2026), Table 1; the 2 December estimate (20 USD per million output tokens x 20% x 10% / 0.095 USD per kWh).")
-ax = fig.add_axes([0.3, 0.16, 0.65, 0.58]); style(ax)
-ys = list(range(len(d2)))[::-1]
-cols = [BLUE if d["source"] == "OpenAI measurement" else ORANGE for d in d2]
-ax.barh(ys, [d["wh_per_query"] for d in d2], color=cols, height=0.55)
-ax.plot([lo, hi], [ys[1], ys[1]], color=INK, lw=2); ax.plot([lo, lo], [ys[1] - 0.12, ys[1] + 0.12], color=INK, lw=2); ax.plot([hi, hi], [ys[1] - 0.12, ys[1] + 0.12], color=INK, lw=2)
-for y, d in zip(ys, d2):
-    if d["low_250_tokens"] == "":
-        ax.text(d["wh_per_query"] + 0.12, y, f'{d["wh_per_query"]:g} Wh', va="center", fontsize=12, fontweight="bold")
-ax.text(hi + 0.15, ys[1], f"{est:.2f} Wh  (range {lo:.2f} to {hi:.2f})", va="center", fontsize=12, fontweight="bold")
-ax.set_yticks(ys); ax.set_yticklabels([d["label"] for d in d2], fontsize=12); ax.set_xlim(0, 6.2); ax.set_xlabel("Watt-hours per query")
-save(fig, "2-estimate-vs-paper")
-write_spec("2-estimate-vs-paper", {
-    "title": {"text": "Claude-price estimate against OpenAI's median and mean per query",
-              "subtitle": "Wh per query. Claude Opus 5.5 price-based estimate at a stipulated 500 billable output tokens (line: 250 to 1,000) against OpenAI's pooled July ChatGPT and Codex query electricity. Not a matched comparison."},
-    "height": 230,
-    "encoding": {"y": {"field": "label", "type": "nominal", "sort": [d["label"] for d in d2], "title": None}},
-    "layer": [
-        {"mark": {"type": "bar", "height": 26},
-         "encoding": {"x": {"field": "wh_per_query", "type": "quantitative", "title": "Watt-hours per query", "scale": {"domain": [0, 6.2]}},
-                      "color": {"field": "source", "type": "nominal", "scale": {"domain": ["OpenAI measurement", "Price-based estimate"], "range": [BLUE, ORANGE]}},
-                      "tooltip": [{"field": "label", "title": "Measure"}, {"field": "wh_per_query", "title": "Wh per query"},
-                                  {"field": "low_250_tokens", "title": "At 250 tokens"}, {"field": "high_1000_tokens", "title": "At 1,000 tokens"}]}},
-        {"transform": [{"filter": "datum.low_250_tokens != null && datum.low_250_tokens !== ''"}],
-         "mark": {"type": "rule", "color": INK, "strokeWidth": 2},
-         "encoding": {"x": {"field": "low_250_tokens", "type": "quantitative"}, "x2": {"field": "high_1000_tokens"}}}]})
-
-# ---------- 3. Electricity as a share of an API bill ----------
-S = rd("electricity-share-of-bill.csv")
-d3 = []
-for r in S:
-    d3.append({"rate": r["rate"].replace(" from ", " from ").replace("9-29", "9 to 29"), "bill_usd": r["bill_usd_500_in_500_out"],
-               "median_query_pct": round(float(r["electricity_pct_of_bill_median_us_july"]), 2),
-               "mean_query_pct": round(float(r["electricity_pct_of_bill_mean_us_july"]), 2)})
-fig = plt.figure(figsize=(11, 6.6))
-frame(fig, "A median query's electricity would be 0.2% to 4.6% of an illustrative API bill",
-      "Electricity at the US industrial rate (9.77 cents per kWh) as a share of a list-price bill for 500 input and 500 output tokens,\nat five OpenAI GPT-5.6 July prices. A calculation with a fixed example bill, not an observed share: the mean-query bars show\nwhat happens when the mean's electricity is divided by the same bill. OpenAI's queries are ChatGPT and Codex, not API traffic.",
-      "Sources: OpenAI paper Table 1 (0.33 Wh median, 2.9 Wh mean); OpenAI GPT-5.6 launch and 30 July price update; US EIA Electric Power Monthly Table 5.3 (July 2026).")
-ax = fig.add_axes([0.25, 0.12, 0.7, 0.62]); style(ax)
-ys = list(range(len(d3)))[::-1]; h = 0.36
-ax.barh([y + h / 2 for y in ys], [d["median_query_pct"] for d in d3], height=h, color=BLUE, label="Median query (0.33 Wh)")
-ax.barh([y - h / 2 for y in ys], [d["mean_query_pct"] for d in d3], height=h, color=LBLUE, label="Mean query (2.9 Wh), same bill")
-for y, d in zip(ys, d3):
-    ax.text(d["median_query_pct"] + 0.5, y + h / 2, f'{d["median_query_pct"]:.2f}%', va="center", fontsize=11, fontweight="bold")
-    ax.text(d["mean_query_pct"] + 0.5, y - h / 2, f'{d["mean_query_pct"]:.1f}%', va="center", fontsize=10.5, color=INK2)
-ax.set_yticks(ys); ax.set_yticklabels([f'{d["rate"]}' for d in d3], fontsize=12); ax.set_xlim(0, 46)
-ax.set_xlabel("Electricity cost as % of the list-price bill"); ax.legend(loc="upper right", frameon=False, fontsize=11)
-save(fig, "3-electricity-share-of-bill")
-long3 = [dict(rate=d["rate"], query="Median query (0.33 Wh)", share_pct=d["median_query_pct"], bill_usd=d["bill_usd"]) for d in d3] + \
-        [dict(rate=d["rate"], query="Mean query (2.9 Wh), same bill", share_pct=d["mean_query_pct"], bill_usd=d["bill_usd"]) for d in d3]
-write_csv("3-electricity-share-of-bill", list(long3[0]), long3)
-write_spec("3-electricity-share-of-bill", {
-    "title": {"text": "A median query's electricity would be 0.2% to 4.6% of an illustrative API bill",
-              "subtitle": "ChatGPT and Codex energy priced at the US industrial rate against hypothetical GPT-5.6 API bills (500 input + 500 output tokens, July list prices); a calculation, not an observed share"},
-    "height": {"step": 44},
-    "mark": {"type": "bar"},
-    "encoding": {"y": {"field": "rate", "type": "nominal", "sort": [d["rate"] for d in d3], "title": None},
-                 "yOffset": {"field": "query", "type": "nominal", "sort": ["Median query (0.33 Wh)"]},
-                 "x": {"field": "share_pct", "type": "quantitative", "title": "Electricity cost as % of the list-price bill"},
-                 "color": {"field": "query", "type": "nominal", "scale": {"domain": ["Median query (0.33 Wh)", "Mean query (2.9 Wh), same bill"], "range": [BLUE, LBLUE]}},
-                 "tooltip": [{"field": "rate", "title": "Rate"}, {"field": "query", "title": "Query"}, {"field": "share_pct", "title": "Share of bill (%)"},
-                             {"field": "bill_usd", "title": "Bill (USD)"}]}})
-
-# ---------- 4. Server cost scenarios ----------
-SC = rd("server-scenarios.csv")
-d4 = []
-for r in SC:
-    power, dep = float(r["power_usd_per_million_output"]), float(r["depreciation_usd_per_million_output"])
-    full = float(r["with_colocation_and_maintenance_usd_per_million_output"])
-    core = float(r["depreciation_plus_power_usd_per_million_output"])
-    d4 += [dict(scenario=r["case"], component="Electricity", usd_per_million_answer_tokens=round(power, 3)),
-           dict(scenario=r["case"], component="Server hardware (straight-line)", usd_per_million_answer_tokens=round(dep, 3)),
-           dict(scenario=r["case"], component="Colocation and maintenance", usd_per_million_answer_tokens=round(full - core, 3))]
-write_csv("4-server-cost-scenarios", list(d4[0]), d4)
-order = ["Lower", "Reference", "Higher"]
-comp = ["Electricity", "Server hardware (straight-line)", "Colocation and maintenance"]
-ccol = {"Electricity": ORANGE, "Server hardware (straight-line)": BLUE, "Colocation and maintenance": GREY}
-fig = plt.figure(figsize=(11, 6.6))
-frame(fig, "In a modelled GPU server, electricity is the smallest of three expenses",
-      "Modelled cost of generating one million answer tokens on an owned eight-GPU server, three sets of assumptions (US dollars).\nEngineering assumptions chosen to show the range, not anyone's actual cost; anchored to OpenAI's median energy per query.",
-      "Sources: OpenAI paper Table 1 (energy anchor); Lenovo Press LP2368 (server price, maintenance, colocation); NVIDIA DGX B200 guide (14.3 kW); US EIA (electricity prices).")
-ax = fig.add_axes([0.1, 0.12, 0.86, 0.62]); style(ax, "y")
-for sp in ("left",): ax.spines[sp].set_visible(False)
-bottoms = {s: 0.0 for s in order}
-for c in comp:
-    vals = [next(d["usd_per_million_answer_tokens"] for d in d4 if d["scenario"] == s and d["component"] == c) for s in order]
-    ax.bar(order, vals, bottom=[bottoms[s] for s in order], color=ccol[c], width=0.55, label=c)
-    for s, v in zip(order, vals):
-        if c == "Electricity":
-            total = sum(d["usd_per_million_answer_tokens"] for d in d4 if d["scenario"] == s)
-            ax.text(order.index(s) + 0.3, 0.2, f"Electricity ${v:.2f}\n({100 * v / total:.1f}% of total)", ha="left", va="center", fontsize=10, fontweight="bold", color=ORANGE)
-        bottoms[s] += v
-for s in order:
-    ax.text(s, bottoms[s] + 0.1, f"${bottoms[s]:.2f} modelled total", ha="center", va="bottom", fontsize=13, fontweight="bold")
-ax.set_ylim(0, 4.1); ax.set_xlim(-0.5, 2.85); ax.set_ylabel("US dollars per million answer tokens"); ax.legend(loc="upper left", frameon=False, fontsize=11.5)
-ax.set_xticks(range(3)); ax.set_xticklabels(["Lower: 5-year life, 85% busy,\ncheap power", "Reference: 4-year life, 65% busy,\nUS average power", "Higher: 3-year life, 40% busy,\nCalifornia power"], fontsize=11.5)
-save(fig, "4-server-cost-scenarios")
-write_spec("4-server-cost-scenarios", {
-    "title": {"text": "In a modelled GPU server, electricity is the smallest of three expenses",
-              "subtitle": "Modelled cost per million answer tokens on an owned eight-GPU server, three sets of assumptions, calibrated to OpenAI's median energy per query; not anyone's actual cost"},
-    "height": 380, "mark": {"type": "bar", "width": 70},
-    "encoding": {"x": {"field": "scenario", "type": "nominal", "sort": order, "title": None, "axis": {"labelAngle": 0}},
-                 "y": {"field": "usd_per_million_answer_tokens", "type": "quantitative", "title": "US dollars per million answer tokens"},
-                 "color": {"field": "component", "type": "nominal", "sort": comp, "scale": {"domain": comp, "range": [ccol[c] for c in comp]}},
-                 "order": {"field": "component", "sort": "ascending"},
-                 "tooltip": [{"field": "scenario"}, {"field": "component"}, {"field": "usd_per_million_answer_tokens", "title": "USD per million answer tokens"}]}})
-
-# ---------- 5. Anthropic's filed gross margin ----------
-A = rd("anthropic-margin.csv")
-short = {"FY 2025": "2025 financial year", "9 months to September 2025 (interim)": "9 months to\nSeptember 2025", "9 months to September 2026 (interim)": "9 months to\nSeptember 2026"}
-d5 = [dict(period=short[r["period"]].replace("\n", " "), derived_gross_margin_pct=round(float(r["derived_gross_margin_pct"]), 1),
-           revenue_usd_bn=round(float(r["revenue_musd"]) / 1000, 3), cost_of_revenue_usd_bn=round(float(r["cost_of_revenue_musd"]) / 1000, 3)) for r in A]
-write_csv("5-anthropic-gross-margin", list(d5[0]), d5)
+# ---------- 2. Prior and posterior for energy per dollar ----------
+dist = rd("energy-per-dollar-distribution.csv")
+rows2 = []
+for r in dist:
+    rows2.append({"kwh_per_usd": F(r["kwh_per_usd_bin_mid"]), "distribution": "Before calibration (prior)", "share_of_draws_pct": F(r["prior_pct"])})
+    rows2.append({"kwh_per_usd": F(r["kwh_per_usd_bin_mid"]), "distribution": "After calibration (posterior)", "share_of_draws_pct": F(r["posterior_pct"])})
+write_csv("2-prior-posterior", ["kwh_per_usd", "distribution", "share_of_draws_pct"], rows2)
+OLD_K = 0.20 * 0.10 / 0.095
 fig = plt.figure(figsize=(11, 6.4))
-frame(fig, "Anthropic's filing: 85.5% company-wide margin, 9 months to Sept 2026",
-      "Calculated from filed figures: (revenue minus cost of revenue) divided by revenue; the two nine-month periods are unaudited.\nCost of revenue is substantially all compute and infrastructure for customer-serving workloads, plus some staff and overhead.\nEvery product together: not per model, not electricity.",
-      "Source: Anthropic PBC final prospectus (424B4, filed 19 Nov 2026), Consolidated Statements of Operations p. F-8 and Note 8 p. F-41; margins calculated from the filed figures.")
-ax = fig.add_axes([0.1, 0.12, 0.86, 0.62]); style(ax, "y")
-names = [short[r["period"]] for r in A]
-bars = ax.bar(names, [d["derived_gross_margin_pct"] for d in d5], color=[GREY, GREY, BLUE], width=0.5)
-for b, d in zip(bars, d5):
-    ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, f'{d["derived_gross_margin_pct"]:.1f}%', ha="center", fontsize=15, fontweight="bold")
-    ax.text(b.get_x() + b.get_width() / 2, 4, f'revenue ${d["revenue_usd_bn"]:.1f}bn', ha="center", fontsize=11, color="white" if b.get_facecolor()[0] < 0.5 else INK)
-ax.set_ylim(0, 100); ax.set_ylabel("Gross margin (%)"); ax.tick_params(axis="x", labelsize=12)
-save(fig, "5-anthropic-gross-margin")
-write_spec("5-anthropic-gross-margin", {
-    "title": {"text": "Anthropic's filing: 85.5% company-wide margin, 9 months to Sept 2026",
-              "subtitle": "Calculated from filed figures: (revenue minus cost of revenue) over revenue; the 2026 period is unaudited interim; every product together; not per model, not electricity"},
-    "height": 340, "mark": {"type": "bar", "width": 90},
-    "encoding": {"x": {"field": "period", "type": "nominal", "sort": [d["period"] for d in d5], "title": None, "axis": {"labelAngle": 0, "labelLimit": 200}},
-                 "y": {"field": "derived_gross_margin_pct", "type": "quantitative", "title": "Gross margin (%)", "scale": {"domain": [0, 100]}},
-                 "color": {"condition": {"test": "datum.derived_gross_margin_pct > 80", "value": BLUE}, "value": GREY},
-                 "tooltip": [{"field": "period"}, {"field": "derived_gross_margin_pct", "title": "Gross margin (%)"},
-                             {"field": "revenue_usd_bn", "title": "Revenue (USD bn)"}, {"field": "cost_of_revenue_usd_bn", "title": "Cost of revenue (USD bn)"}]}})
-print("charts ok")
+frame(fig, "OpenAI's measurements narrow the estimate without moving it",
+      f'Electricity per US dollar of API spend, kWh, log scale. Prior median {F(k["prior_median"]):.2f} (90%: {F(k["prior_p05"]):.2f} to {F(k["prior_p95"]):.2f});\n'
+      f'posterior median {F(k["posterior_median"]):.2f} (90%: {F(k["posterior_p05"]):.2f} to {F(k["posterior_p95"]):.2f}). The 2 December chain assumed {OLD_K:.2f}.')
+ax = fig.add_axes([0.08, 0.14, 0.88, 0.6]); style(ax, grid="y")
+xs = [F(r["kwh_per_usd_bin_mid"]) for r in dist]
+ax.fill_between(xs, [F(r["prior_pct"]) for r in dist], color=GREY, alpha=0.45, step="mid", label="Before calibration (prior)")
+ax.fill_between(xs, [F(r["posterior_pct"]) for r in dist], color=BLUE, alpha=0.75, step="mid", label="After calibration (posterior)")
+ax.axvline(OLD_K, color=ORANGE, lw=2.5)
+ax.text(OLD_K * 1.06, ax.get_ylim()[1] * 0.92, "2 December\nassumption", color=ORANGE, fontsize=12, fontweight="bold", va="top")
+ax.set_xscale("log"); ax.set_xlim(0.006, 1.6)
+ax.set_xticks([0.01, 0.03, 0.1, 0.3, 1]); ax.set_xticklabels(["0.01", "0.03", "0.1", "0.3", "1"])
+ax.set_xlabel("kWh of electricity per US dollar of API spend"); ax.set_ylabel("Share of model draws, %")
+ax.legend(frameon=False, loc="upper left")
+save(fig, "2-prior-posterior")
+write_spec("2-prior-posterior", {
+    "title": {"text": "OpenAI's measurements narrow the estimate without moving it",
+              "subtitle": "Electricity per US dollar of API spend (kWh, log scale): share of model draws before and after calibration."},
+    "height": 300,
+    "layer": [
+        {"mark": {"type": "area", "interpolate": "step", "opacity": 0.6},
+         "encoding": {"x": {"field": "kwh_per_usd", "type": "quantitative", "scale": {"type": "log", "domain": [0.006, 1.6]}, "title": "kWh per US dollar of API spend"},
+                      "y": {"field": "share_of_draws_pct", "type": "quantitative", "stack": None, "title": "Share of model draws, %"},
+                      "color": {"field": "distribution", "type": "nominal", "scale": {"domain": ["Before calibration (prior)", "After calibration (posterior)"], "range": [GREY, BLUE]}},
+                      "tooltip": [{"field": "distribution"}, {"field": "kwh_per_usd", "title": "kWh per $"}, {"field": "share_of_draws_pct", "title": "% of draws"}]}},
+        {"mark": {"type": "rule", "color": ORANGE, "strokeWidth": 2.5}, "encoding": {"x": {"datum": round(OLD_K, 3)}}},
+    ]})
+
+# ---------- 3. Per-model estimates, kWh per million output tokens ----------
+order = sorted(models, key=lambda r: F(r["post_kwh_per_m_out_median"]))
+rows3 = [{"model": r["model"], "provider": r["provider"], "output_usd_per_million": F(r["output_usd_per_million"]),
+          "kwh_per_m_out_median": F(r["post_kwh_per_m_out_median"]), "p05": F(r["post_kwh_per_m_out_p05"]),
+          "p95": F(r["post_kwh_per_m_out_p95"])} for r in order]
+write_csv("3-models", list(rows3[0]), rows3)
+fig = plt.figure(figsize=(11.5, 8.2))
+frame(fig, "Estimated electricity per million output tokens, by model",
+      "Posterior median and 90% interval, kWh per million output tokens, log scale. Counts only the output price,\n"
+      "as the 2 December estimate did. A model's estimate scales with its price, so models at the same price match.")
+ax = fig.add_axes([0.27, 0.1, 0.68, 0.66]); style(ax)
+for y, r in enumerate(rows3):
+    c = PROV[r["provider"]]
+    ax.plot([r["p05"], r["p95"]], [y, y], color=c, lw=4, alpha=0.45, solid_capstyle="round")
+    ax.plot(r["kwh_per_m_out_median"], y, "o", color=c, ms=9)
+    ax.text(r["p95"] * 1.12, y, fmt(r["kwh_per_m_out_median"]), va="center", fontsize=11.5, fontweight="bold", color=c)
+ax.plot(4.21, [y for y, r in enumerate(rows3) if r["model"] == "Claude Opus 5.5"][0], "D", color=INK, ms=8)
+ax.text(4.21, [y for y, r in enumerate(rows3) if r["model"] == "Claude Opus 5.5"][0] + 0.42, "2 Dec: 4.21", ha="center", fontsize=10.5)
+ax.set_yticks(range(len(rows3))); ax.set_yticklabels([f'{r["model"]}  (${r["output_usd_per_million"]:g})' for r in rows3], fontsize=11.5)
+ax.set_xscale("log"); ax.set_xlim(0.01, 40)
+ax.set_xticks([0.01, 0.1, 1, 10]); ax.set_xticklabels(["0.01", "0.1", "1", "10"])
+ax.set_xlabel("kWh per million output tokens (output price per million in brackets)")
+for i, (p, c) in enumerate(PROV.items()):
+    fig.text(0.27 + i * 0.12, 0.785, "● " + p, color=c, fontsize=12.5, fontweight="bold")
+save(fig, "3-models")
+write_spec("3-models", {
+    "title": {"text": "Estimated electricity per million output tokens, by model",
+              "subtitle": "Posterior median and 90% interval, kWh per million output tokens (log scale)."},
+    "height": 420,
+    "encoding": {"y": {"field": "model", "type": "nominal", "sort": [r["model"] for r in rows3][::-1], "title": None},
+                 "color": {"field": "provider", "type": "nominal", "scale": {"domain": list(PROV), "range": list(PROV.values())}}},
+    "layer": [
+        {"mark": {"type": "rule", "strokeWidth": 4, "opacity": 0.45},
+         "encoding": {"x": {"field": "p05", "type": "quantitative", "scale": {"type": "log", "domain": [0.01, 40]}, "title": "kWh per million output tokens"}, "x2": {"field": "p95"}}},
+        {"mark": {"type": "point", "filled": True, "size": 110},
+         "encoding": {"x": {"field": "kwh_per_m_out_median", "type": "quantitative"},
+                      "tooltip": [{"field": "model"}, {"field": "output_usd_per_million", "title": "Output $ per million"},
+                                  {"field": "kwh_per_m_out_median", "title": "Median kWh"}, {"field": "p05", "title": "5th percentile"}, {"field": "p95", "title": "95th percentile"}]}},
+    ]})
+
+# ---------- 4. Per reference query, with published medians ----------
+order4 = sorted(models, key=lambda r: F(r["post_wh_ref_query_median"]))
+rows4 = [{"model": r["model"], "provider": r["provider"], "wh_median": F(r["post_wh_ref_query_median"]),
+          "p05": F(r["post_wh_ref_query_p05"]), "p95": F(r["post_wh_ref_query_p95"])} for r in order4]
+write_csv("4-reference-query", list(rows4[0]), rows4)
+fig = plt.figure(figsize=(11.5, 8.2))
+frame(fig, "Estimated electricity for one query of 1,000 input and 500 output tokens",
+      "Posterior median and 90% interval, watt-hours, log scale. Lines: published medians per query,\n"
+      "OpenAI ChatGPT and Codex 0.33 Wh (July 2026) and Google Gemini Apps text prompt 0.24 Wh (May 2025).")
+ax = fig.add_axes([0.27, 0.1, 0.68, 0.68]); style(ax)
+for x, lab in ((0.33, "OpenAI median 0.33"), (0.24, "Google median 0.24")):
+    ax.axvline(x, color=GREEN, lw=1.6, ls="--")
+ax.text(0.34, len(rows4) - 0.4, "OpenAI\n0.33", color=GREEN, fontsize=10.5)
+ax.text(0.235, len(rows4) - 0.4, "Google\n0.24", color=GREEN, fontsize=10.5, ha="right")
+for y, r in enumerate(rows4):
+    c = PROV[r["provider"]]
+    ax.plot([r["p05"], r["p95"]], [y, y], color=c, lw=4, alpha=0.45, solid_capstyle="round")
+    ax.plot(r["wh_median"], y, "o", color=c, ms=9)
+    ax.text(r["p95"] * 1.12, y, fmt(r["wh_median"]), va="center", fontsize=11.5, fontweight="bold", color=c)
+ax.set_yticks(range(len(rows4))); ax.set_yticklabels([r["model"] for r in rows4], fontsize=11.5)
+ax.set_xscale("log"); ax.set_xlim(0.008, 25)
+ax.set_xticks([0.01, 0.1, 1, 10]); ax.set_xticklabels(["0.01", "0.1", "1", "10"])
+ax.set_xlabel("Watt-hours per query")
+for i, (p, c) in enumerate(PROV.items()):
+    fig.text(0.04 + i * 0.12, 0.815, "● " + p, color=c, fontsize=12.5, fontweight="bold")
+save(fig, "4-reference-query")
+write_spec("4-reference-query", {
+    "title": {"text": "Estimated electricity for one query of 1,000 input and 500 output tokens",
+              "subtitle": "Posterior median and 90% interval, Wh (log scale). Dashed: OpenAI median 0.33 Wh; Google median 0.24 Wh."},
+    "height": 420,
+    "encoding": {"y": {"field": "model", "type": "nominal", "sort": [r["model"] for r in rows4][::-1], "title": None},
+                 "color": {"field": "provider", "type": "nominal", "scale": {"domain": list(PROV), "range": list(PROV.values())}}},
+    "layer": [
+        {"mark": {"type": "rule", "strokeWidth": 4, "opacity": 0.45},
+         "encoding": {"x": {"field": "p05", "type": "quantitative", "scale": {"type": "log", "domain": [0.008, 25]}, "title": "Watt-hours per query"}, "x2": {"field": "p95"}}},
+        {"mark": {"type": "point", "filled": True, "size": 110},
+         "encoding": {"x": {"field": "wh_median", "type": "quantitative"},
+                      "tooltip": [{"field": "model"}, {"field": "wh_median", "title": "Median Wh"}, {"field": "p05", "title": "5th percentile"}, {"field": "p95", "title": "95th percentile"}]}},
+        {"mark": {"type": "rule", "color": GREEN, "strokeDash": [5, 4], "strokeWidth": 1.6}, "encoding": {"x": {"datum": 0.33}, "color": {"value": GREEN}}},
+        {"mark": {"type": "rule", "color": GREEN, "strokeDash": [5, 4], "strokeWidth": 1.6}, "encoding": {"x": {"datum": 0.24}, "color": {"value": GREEN}}},
+    ]})
+
+# ---------- 5. Comparison of three independent models (written by compare.py) ----------
+cmp_path = EXP / "three-models.csv"
+if cmp_path.exists():
+    cmp = rd("three-models.csv")
+    write_csv("5-three-models", list(cmp[0]), cmp)
+    mods = []
+    for r in cmp:
+        if r["model"] not in mods:
+            mods.append(r["model"])
+    builders = []
+    for r in cmp:
+        if r["modeller"] not in builders:
+            builders.append(r["modeller"])
+    BC = dict(zip(builders, [BLUE, ORANGE, DARK, AMBER]))
+    fig = plt.figure(figsize=(11.5, 7.6))
+    frame(fig, "Three independent models of the same question",
+          "Median and 90% interval, kWh per million output tokens, log scale. Each modeller chose its own priors\n"
+          "and calibration without seeing the others.")
+    ax = fig.add_axes([0.24, 0.1, 0.71, 0.64]); style(ax)
+    off = {b: (i - (len(builders) - 1) / 2) * 0.22 for i, b in enumerate(builders)}
+    for y, m in enumerate(mods):
+        for r in (r for r in cmp if r["model"] == m):
+            yy = y + off[r["modeller"]]
+            c = BC[r["modeller"]]
+            ax.plot([F(r["p05"]), F(r["p95"])], [yy, yy], color=c, lw=3.5, alpha=0.5, solid_capstyle="round")
+            ax.plot(F(r["median"]), yy, "o", color=c, ms=7)
+    ax.set_yticks(range(len(mods))); ax.set_yticklabels(mods, fontsize=11.5)
+    ax.set_xscale("log"); ax.set_xlim(0.003, 100)
+    ax.set_xticks([0.01, 0.1, 1, 10, 100]); ax.set_xticklabels(["0.01", "0.1", "1", "10", "100"])
+    ax.set_xlabel("kWh per million output tokens")
+    for i, b in enumerate(builders):
+        fig.text(0.24 + i * 0.22, 0.775, "● " + b, color=BC[b], fontsize=12.5, fontweight="bold")
+    save(fig, "5-three-models")
+    write_spec("5-three-models", {
+        "title": {"text": "Three independent models of the same question",
+                  "subtitle": "Median and 90% interval, kWh per million output tokens (log scale)."},
+        "height": 380,
+        "encoding": {"y": {"field": "model", "type": "nominal", "sort": mods, "title": None},
+                     "yOffset": {"field": "modeller"},
+                     "color": {"field": "modeller", "type": "nominal", "scale": {"domain": builders, "range": [BC[b] for b in builders]}}},
+        "layer": [
+            {"mark": {"type": "rule", "strokeWidth": 3.5, "opacity": 0.5},
+             "encoding": {"x": {"field": "p05", "type": "quantitative", "scale": {"type": "log", "domain": [0.003, 100]}, "title": "kWh per million output tokens"}, "x2": {"field": "p95"}}},
+            {"mark": {"type": "point", "filled": True, "size": 80},
+             "encoding": {"x": {"field": "median", "type": "quantitative"},
+                          "tooltip": [{"field": "modeller"}, {"field": "model"}, {"field": "median"}, {"field": "p05"}, {"field": "p95"}]}},
+        ]})
+print("charts written to", OUT)

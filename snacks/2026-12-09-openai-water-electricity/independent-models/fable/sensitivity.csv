@@ -1,0 +1,65 @@
+target,analysis,input,value
+Claude Opus 5.5,posterior variance share (freeze one),cost fraction c (provider margin),0.212
+Claude Opus 5.5,posterior variance share (freeze one),phi (Wh per $ of compute),0.332
+Claude Opus 5.5,posterior variance share (freeze one),model-level margin spread,0.283
+Claude Opus 5.5,posterior variance share (freeze one),price tilt beta,0.027
+Claude Opus 5.5,posterior variance share (freeze one),price drift since calibration,0.065
+Claude Opus 5.5,posterior variance share (freeze one),compute share g,0.005
+Claude Opus 5.5,posterior variance share (freeze one),output-vs-input attribution,0.088
+Claude Opus 5.5,posterior log-SD,all,0.884
+Claude Haiku 5.5,posterior variance share (freeze one),cost fraction c (provider margin),0.187
+Claude Haiku 5.5,posterior variance share (freeze one),phi (Wh per $ of compute),0.225
+Claude Haiku 5.5,posterior variance share (freeze one),model-level margin spread,0.251
+Claude Haiku 5.5,posterior variance share (freeze one),price tilt beta,0.143
+Claude Haiku 5.5,posterior variance share (freeze one),price drift since calibration,0.056
+Claude Haiku 5.5,posterior variance share (freeze one),compute share g,0.002
+Claude Haiku 5.5,posterior variance share (freeze one),output-vs-input attribution,0.077
+Claude Haiku 5.5,posterior log-SD,all,0.941
+GPT-6.2 Sol,posterior variance share (freeze one),cost fraction c (provider margin),0.162
+GPT-6.2 Sol,posterior variance share (freeze one),phi (Wh per $ of compute),0.091
+GPT-6.2 Sol,posterior variance share (freeze one),model-level margin spread,0.327
+GPT-6.2 Sol,posterior variance share (freeze one),price tilt beta,0.0
+GPT-6.2 Sol,posterior variance share (freeze one),price drift since calibration,0.243
+GPT-6.2 Sol,posterior variance share (freeze one),compute share g,-0.002
+GPT-6.2 Sol,posterior variance share (freeze one),output-vs-input attribution,0.103
+GPT-6.2 Sol,posterior log-SD,all,0.826
+Gemini 4 Carbon,posterior variance share (freeze one),cost fraction c (provider margin),0.379
+Gemini 4 Carbon,posterior variance share (freeze one),phi (Wh per $ of compute),0.323
+Gemini 4 Carbon,posterior variance share (freeze one),model-level margin spread,0.201
+Gemini 4 Carbon,posterior variance share (freeze one),price tilt beta,0.018
+Gemini 4 Carbon,posterior variance share (freeze one),price drift since calibration,0.0
+Gemini 4 Carbon,posterior variance share (freeze one),compute share g,0.001
+Gemini 4 Carbon,posterior variance share (freeze one),output-vs-input attribution,0.064
+Gemini 4 Carbon,posterior log-SD,all,1.046
+phi_obs,observation variance share (freeze one),queries_per_day,0.384
+phi_obs,observation variance share (freeze one),sample_representativeness,0.108
+phi_obs,observation variance share (freeze one),api_token_share,0.002
+phi_obs,observation variance share (freeze one),api_vs_chat_energy_per_token,0.0
+phi_obs,observation variance share (freeze one),july_revenue_usd,0.0
+phi_obs,observation variance share (freeze one),api_revenue_share,0.0
+phi_obs,observation variance share (freeze one),july_inference_spend_usd,0.505
+kappa_api_obs,observation variance share (freeze one),queries_per_day,0.171
+kappa_api_obs,observation variance share (freeze one),sample_representativeness,0.048
+kappa_api_obs,observation variance share (freeze one),api_token_share,0.115
+kappa_api_obs,observation variance share (freeze one),api_vs_chat_energy_per_token,0.407
+kappa_api_obs,observation variance share (freeze one),july_revenue_usd,0.031
+kappa_api_obs,observation variance share (freeze one),api_revenue_share,0.224
+kappa_api_obs,observation variance share (freeze one),july_inference_spend_usd,0.0
+kappa_ref Anthropic,OpenAI data only,p05|median|p95,11.6|34.3|107
+kappa_ref OpenAI,OpenAI data only,p05|median|p95,24.3|53.8|120
+kappa_ref Google,OpenAI data only,p05|median|p95,21.4|94.3|426
+kappa_ref Anthropic,host anchor only,p05|median|p95,9.97|33.5|119
+kappa_ref OpenAI,host anchor only,p05|median|p95,18.2|70.2|281
+kappa_ref Google,host anchor only,p05|median|p95,20.3|105|551
+Claude Opus 5.5 Wh per M output,shift data input,queries 2.6bn/day (x0.65),121|509|2.21e+03
+GPT-6.2 Sol Wh per M output,shift data input,queries 2.6bn/day (x0.65),125|486|1.89e+03
+Claude Opus 5.5 Wh per M output,shift data input,queries 6bn/day (x1.5),184|790|3.38e+03
+GPT-6.2 Sol Wh per M output,shift data input,queries 6bn/day (x1.5),232|899|3.51e+03
+Claude Opus 5.5 Wh per M output,shift data input,API revenue share 0.15,155|656|2.81e+03
+GPT-6.2 Sol Wh per M output,shift data input,API revenue share 0.15,208|813|3.18e+03
+Claude Opus 5.5 Wh per M output,shift data input,API revenue share 0.32,147|620|2.66e+03
+GPT-6.2 Sol Wh per M output,shift data input,API revenue share 0.32,142|550|2.15e+03
+Claude Opus 5.5 Wh per M output,shift data input,inference spend $1.0bn,168|719|3.07e+03
+GPT-6.2 Sol Wh per M output,shift data input,inference spend $1.0bn,182|707|2.77e+03
+Claude Opus 5.5 Wh per M output,shift data input,inference spend $1.8bn,131|550|2.38e+03
+GPT-6.2 Sol Wh per M output,shift data input,inference spend $1.8bn,159|621|2.42e+03

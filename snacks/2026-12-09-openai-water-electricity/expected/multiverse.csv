@@ -1,0 +1,9 @@
+choice,energy_per_usd_p05,energy_per_usd_median,energy_per_usd_p95,opus_kwh_per_m_out_p05,opus_kwh_per_m_out_median,opus_kwh_per_m_out_p95
+as fixed,0.0429,0.0992,0.233,0.682,1.99,5.81
+consumer-to-API ratio median 1,0.0621,0.147,0.347,0.998,2.97,8.61
+consumer-to-API ratio median 3,0.0328,0.0793,0.186,0.535,1.59,4.71
+between-model log sd 0.25,0.045,0.0986,0.22,0.808,1.97,4.9
+between-model log sd 0.6,0.0383,0.101,0.256,0.519,2.03,7.81
+queries per day median 3.6 billion,0.0343,0.0822,0.194,0.556,1.65,4.85
+queries per day median 7 billion,0.0514,0.121,0.28,0.828,2.41,6.99
+measurement log sd 0.25,0.0414,0.0995,0.239,0.665,2,5.95

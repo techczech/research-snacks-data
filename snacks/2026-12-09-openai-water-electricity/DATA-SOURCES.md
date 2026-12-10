@@ -27,3 +27,15 @@ Sources were read and archived on 9 December 2026. The archives (and their hashe
 - **The Information, two articles on OpenAI's compute margin and inference costs.** Paywalled. The one archived page holds only the paywall; the other was seen only in search-result excerpts (a roughly 70% compute margin on paid users in October 2025 and $8.4 billion of 2025 inference cost, as reported). Not used in any calculation.
 - **A supplier page for B200 prices (Gatewell).** The downloaded page did not reproduce the quote the search result had shown. The $400,000 and $475,000 server prices are rounded scenarios against Lenovo's $550,475.10, with no claim about anyone's procurement.
 - **Artificial Analysis Coding Agent Index and the other sources of the 2 December note** are used only through the note's recorded assumptions.
+
+## Added 10 December 2026 (reframed version)
+
+| Source | What is used | Redistribution decision |
+|---|---|---|
+| Anthropic, Google and OpenAI API price pages (10 Dec 2026) | List prices per million tokens, transcribed to `data/model-prices.csv` | Facts transcribed; pages linked, not republished |
+| OpenAI, Accelerating the next phase of AI (31 Mar 2026) | $2bn revenue a month; >900m weekly users; >50m subscribers | Quoted figures only; linked |
+| OpenAI (Sarah Friar), A business that scales with the value of intelligence (18 Jan 2026) | ~1.9 GW compute and $20bn+ ARR in 2025 (sanity bound) | Quoted figures only; linked |
+| Chatterji et al., How People Use ChatGPT (Sept 2025) | 18bn messages a week from 700m users, July 2025 | Quoted figures only; linked |
+| Bloomberg / WSJ reporting of OpenAI Q3 2026 revenue (~$10bn) | July revenue prior | Quoted figure only; linked |
+| Elsworth et al. 2025 (arXiv 2508.15734) | Google median 0.24 Wh per Gemini Apps text prompt (reference line) | Quoted figure only; linked |
+| Independent models (Claude Fable 5.2; GPT-6.2 Astra) | Code, results, methods and logs in `independent-models/` | Written for this project; published in full |

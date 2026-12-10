@@ -7,13 +7,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import analyse  # noqa: E402
+import model  # noqa: E402
 
 out = Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
-for name, (header, rows) in analyse.tables().items():
+tables = model.tables()
+for name, (header, rows) in tables.items():
     with open(out / name, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
         w.writerows(rows)
-print(f"wrote {len(analyse.tables())} tables")
+print(f"wrote {len(tables)} tables")
