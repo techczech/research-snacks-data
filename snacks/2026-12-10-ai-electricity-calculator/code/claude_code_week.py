@@ -122,6 +122,9 @@ def main():
         pin, pout = p
         usd = {"input": inp * pin / 1e6, "cache_read": cr * pin * CACHE_READ / 1e6,
                "cache_write": (w5 * WRITE_5M + w1 * WRITE_1H) * pin / 1e6, "output": out * pout / 1e6}
+        # Energy: every cache write at the 5-minute rate. The 2x price of a 1-hour write pays for keeping
+        # the cache longer, not for more compute (decision of 11 Dec 2026, after the first run).
+        energy_usd = {**usd, "cache_write": (w5 + w1) * WRITE_5M * pin / 1e6}
         r = models.setdefault(model, {"calls": 0, "input": 0, "cache_read": 0, "cache_write": 0, "output": 0,
                                       "cache_write_5m": 0, "cache_write_1h": 0, "usd": 0.0, "wh": 0.0})
         r["calls"] += 1
@@ -133,6 +136,7 @@ def main():
         for k, v in usd.items():
             dollars[k] += v
             r["usd"] += v
+        for k, v in energy_usd.items():
             for i in range(3):
                 tot[k][i] += v * WH_PER_DOLLAR[k][i]
             r["wh"] += v * WH_PER_DOLLAR[k][0]

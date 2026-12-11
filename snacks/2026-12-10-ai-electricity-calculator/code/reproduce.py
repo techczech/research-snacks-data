@@ -18,10 +18,12 @@ NAMES = {"claude-fable-5-2": "Claude Fable 5.2", "claude-opus-5-5": "Claude Opus
 CACHE_READ, WRITE_5M, WRITE_1H = 0.10, 1.25, 2.0
 # Wh per list-price dollar (central, low, high), model council round 2, 10 Dec 2026.
 RATES = {
-    "anthropic": {"output": (55, 20, 150), "input": (38, 12, 110), "cache_write": (33, 10, 100), "cache_read": (20, 6, 65), "agent_usd": (28, 9, 90)},
-    "openai": {"output": (88, 32, 240), "input": (61, 19, 176), "cache_write": (53, 16, 160), "cache_read": (32, 10, 104), "agent_usd": (45, 14, 144)},
+    "anthropic": {"output": (55, 20, 150), "input": (38, 12, 110), "cache_write": (33, 10, 100), "cache_read": (20, 6, 65), "agent_usd": (25, 8, 80)},
+    "openai": {"output": (88, 32, 240), "input": (61, 19, 176), "cache_write": (53, 16, 160), "cache_read": (32, 10, 104), "agent_usd": (40, 13, 128)},
 }
 MUG_WH, TOAST_WH, STREAM_WH_PER_MIN = 25, 20, 1.3
+# Large units (data/everyday-units.csv): 40°C wash, 2 kW heater hour, Which? EV mile, IEA EU average EV battery.
+WASH_WH, HEATER_WH, EV_MILE_WH, EV_CHARGE_WH = 1000, 2000, 1000 / 3.19, 70000
 UTILISATION = 0.8
 WEEKS_PER_MONTH = 52 / 12
 TYPES = ["cache_read", "cache_write", "output", "input"]
@@ -50,9 +52,12 @@ for m, x in d["by_model"].items():
     usd = {"input": x["input"] * pin / 1e6, "cache_read": x["cache_read"] * pin * CACHE_READ / 1e6,
            "cache_write": (x["cache_write_5m"] * WRITE_5M + x["cache_write_1h"] * WRITE_1H) * pin / 1e6,
            "output": x["output"] * pout / 1e6}
+    # Energy: every cache write at the 5-minute rate (the 1-hour premium buys storage time, not compute).
+    energy_usd = {**usd, "cache_write": x["cache_write"] * WRITE_5M * pin / 1e6}
     wh = 0.0
     for t, v in usd.items():
         usd_type[t] += v
+    for t, v in energy_usd.items():
         for i in range(3):
             wh_type[t][i] += v * A[t][i]
         wh += v * A[t][0]
@@ -78,6 +83,8 @@ summary = [
     ("wh_per_list_price_usd", r(wh[0] / usd_total, 1)),
     ("mugs_of_tea", round(wh[0] / MUG_WH)), ("slices_of_toast", round(wh[0] / TOAST_WH)),
     ("streaming_hours", round(wh[0] / STREAM_WH_PER_MIN / 60)),
+    ("washes_at_40c", r(wh[0] / WASH_WH, 1)), ("heater_hours_2kw", r(wh[0] / HEATER_WH, 1)),
+    ("ev_miles", round(wh[0] / EV_MILE_WH)), ("ev_full_charges", r(wh[0] / EV_CHARGE_WH, 2)),
     ("mugs_per_agent_hour", r(wh[0] / ah / MUG_WH, 1)), ("streaming_minutes_per_call", r(wh[0] / calls / STREAM_WH_PER_MIN, 1)),
 ]
 write("week-summary.csv", ["measure", "value"], summary)

@@ -2,7 +2,7 @@
   "period_end_utc": "2026-12-10T22:50+00:00",
   "period_days": 7,
   "gap_minutes": 5,
-  "session_files": 785,
+  "session_files": 789,
   "sessions_with_calls": 746,
   "calls_priced": 31945,
   "calls_unpriced": 0,
@@ -24,22 +24,22 @@
   },
   "list_price_usd_total": 3392.08,
   "kwh": {
-    "central": 96.87,
-    "low": 30.81,
-    "high": 294.28
+    "central": 85.52,
+    "low": 27.37,
+    "high": 259.87
   },
   "kwh_by_token_type": {
     "output": 26.017,
     "input": 0.078,
-    "cache_write": 31.578,
+    "cache_write": 20.224,
     "cache_read": 39.201
   },
-  "wh_per_call": 3.03,
-  "wh_per_agent_hour": 712.0,
-  "wh_per_wall_hour": 1432.0,
-  "wh_per_day": 13839.0,
-  "mugs_of_tea": 3875,
-  "tv_hours": 1242.0,
+  "wh_per_call": 2.68,
+  "wh_per_agent_hour": 629.0,
+  "wh_per_wall_hour": 1264.0,
+  "wh_per_day": 12217.0,
+  "mugs_of_tea": 3421,
+  "tv_hours": 1096.4,
   "gap_sensitivity": [
     {
       "gap_minutes": 2,
@@ -72,8 +72,8 @@
       "cache_write_5m": 4512412,
       "cache_write_1h": 92753891,
       "usd": 2837.17,
-      "wh": 79850.46555602062,
-      "kwh": 79.85
+      "wh": 70667.83034701967,
+      "kwh": 70.668
     },
     "claude-sonnet-5-5": {
       "calls": 5392,
@@ -84,8 +84,8 @@
       "cache_write_5m": 6611387,
       "cache_write_1h": 22030150,
       "usd": 332.9,
-      "wh": 10284.417549499893,
-      "kwh": 10.284
+      "wh": 9193.925124499627,
+      "kwh": 9.194
     },
     "claude-fable-5-2": {
       "calls": 646,
@@ -96,8 +96,8 @@
       "cache_write_5m": 0,
       "cache_write_1h": 5446331,
       "usd": 221.04,
-      "wh": 6705.574808000028,
-      "kwh": 6.706
+      "wh": 5627.201270000001,
+      "kwh": 5.627
     },
     "claude-haiku-5-5": {
       "calls": 348,
@@ -108,8 +108,8 @@
       "cache_write_5m": 2576632,
       "cache_write_1h": 1084854,
       "usd": 0.96,
-      "wh": 34.35806670000006,
-      "kwh": 0.034
+      "wh": 31.67305304999998,
+      "kwh": 0.032
     }
   }
 }

@@ -29,6 +29,7 @@ Use whichever of these exist. Check the field names in one record before you par
 - A **call** is one model response (one API request).
 - **Active time**: within each session, sort the calls by time and add up the gaps between consecutive calls, counting a gap only if it is 5 minutes or shorter. Sum over sessions. This is **agent time**: two agents running side by side for an hour count as two agent hours. Also give **wall-clock active time**: the same calculation over all calls merged into one timeline.
 - Report calls per agent hour and calls per wall-clock hour.
+- The electricity is counted from tokens processed, so time agents spend waiting on tools or on the person adds nothing. Active time is used only to express the rate per hour.
 
 ## Step 3. Price the tokens at list prices
 
@@ -70,6 +71,7 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
 
 \* The cache-read rate includes the extra work that a long cached context adds to generating each output token.
 
+- **Cache writes count at the 5-minute price for electricity.** Where a 1-hour cache write was billed at 2× input, use 1.25× input for the electricity: the premium pays for keeping the cache longer, not for more computing. Keep the 2× price in the dollar figure.
 - **Central estimate**: sum dollars × central rate over all token types and models.
 - **Range**: sum dollars × low rate, and dollars × high rate. Do not narrow the range by combining types; the errors share one cause and move together.
 - **Subscription without token counts**: turn the plan into API dollars, then use the per-dollar rate for the kind of use. API dollars = plan price × multiplier × share of the usage limit used (default 80%; ask). Show the sum, for example "$200 × 20 × 0.8 = $3,200 of API use". Multipliers are published estimates of how much API use each plan gives at full use, checked 11 December 2026 (sources: https://researchsnacks.semanticmachines.fyi/ai-electricity/#plans):
@@ -83,7 +85,7 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
   | ChatGPT Pro | $100 | 8× | 7–15× |
   | ChatGPT Pro | $200 | 24× | 22–29× |
 
-  No published estimate was found for Google's plans: say so and use message counts. API credits that come with a plan are API dollars: add them to the API bill, not to the plan. Per-dollar rates (Wh per list-price dollar, central and 90% range): agent use, mostly cached, Anthropic 28 (9–90), OpenAI 45 (14–144), others 42 (13–135); chat use, mostly output, Anthropic 50 (18–140), OpenAI 80 (29–224), others 75 (27–210). Report the central estimate and the 90% range at the central multiplier, then one line with the range at the plan's lowest and highest multipliers. If you also have token counts, the token-based figure is the better one; give the plan-based figure as a cross-check.
+  No published estimate was found for Google's plans: say so and use message counts. API credits that come with a plan are API dollars: add them to the API bill, not to the plan. Per-dollar rates (Wh per list-price dollar, central and 90% range): agent use, mostly cached, Anthropic 25 (8–80), OpenAI 40 (13–128), others 38 (12–120); chat use, mostly output, Anthropic 50 (18–140), OpenAI 80 (29–224), others 75 (27–210). Report the central estimate and the 90% range at the central multiplier, then one line with the range at the plan's lowest and highest multipliers. If you also have token counts, the token-based figure is the better one; give the plan-based figure as a cross-check.
 - **Chat app with message counts only**: 0.33 Wh per typical chat message (OpenAI's reported median, July 2026) and 2.9 Wh per average message (the mean, 2.4–3.5, which includes long and reasoning turns). Give both.
 - Evidence for these rates: https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/
 
@@ -95,7 +97,16 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
 | One slice of toast | 20 | Toaster: about 1,000 W (National Energy Action leaflet gives 800–1,500 W, https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf); two slices in about 2.5 minutes (the time is an assumption). |
 | **Stream and scones**: one minute of streaming video | 1.3 | 77 Wh per hour of Netflix in 2019, counting the viewing device, network and data centre (IEA, https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines). |
 
-Ladder for context (Wh): LED bulb for an hour 10 · microwave for a minute 17 (1,000 W) · slice of toast 20 · mug of tea 25 · hour of streaming 77 · full litre in the kettle 106 · electric shower for a minute 150 (9 kW; the NEA leaflet gives 7,000–10,500 W).
+Larger units, for totals of 1 kWh or more (show them as well as mugs, so the two scales connect):
+
+| Unit | Wh | What it counts |
+|---|---:|---|
+| One washing-machine load at 40 °C | 1,000 | A 9 kg washer uses 0.62 kWh for a 4 kg mixed load and 1.35 kWh for a full cotton load at 40 °C (Bosch consumption values, EN 60456, https://media3.bosch-home.com/Documents/9001553321_B.pdf). |
+| One hour of a 2 kW electric heater | 2,000 | Electric fire 2,000–3,000 W (NEA leaflet above). |
+| One mile in an electric car | 313 | 3.19 miles per kWh, the average of the electric cars Which? tested (https://www.which.co.uk/reviews/new-and-used-cars/article/electric-car-charging-guide/how-much-does-it-cost-to-charge-an-electric-car). |
+| One full charge of an electric car | 70,000 | Average battery of battery-electric cars sold in the EU in 2025, close to 70 kWh (IEA Global EV Outlook 2026, https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries). Charging losses not included. |
+
+Ladder for context, below 1 kWh (Wh): LED bulb for an hour 10 · microwave for a minute 17 (1,000 W) · slice of toast 20 · mug of tea 25 · hour of streaming 77 · full litre in the kettle 106 · electric shower for a minute 150 (9 kW; the NEA leaflet gives 7,000–10,500 W).
 
 The AI figures count the data centre only; the household units count the appliance only. Streaming is the one unit with a data-centre share in it. Say this once in the report.
 
@@ -103,7 +114,7 @@ The AI figures count the data centre only; the household units count the applian
 
 Give these numbers, each with its range where it has one:
 
-Give every energy figure (total, per day, per hour, per call, each breakdown) in Wh or kWh and also in mugs of tea and minutes (or hours) of streaming.
+Give every energy figure (total, per day, per hour, per call, each breakdown) in Wh or kWh and also in mugs of tea and minutes (or hours) of streaming. For figures of 1 kWh or more, add washing-machine loads, heater hours, electric-car miles and full charges of an electric car.
 
 1. Total electricity for the period, in kWh, and in mugs of tea and minutes (or hours) of streaming.
 2. Per day, per agent hour and per call.
@@ -122,7 +133,7 @@ Write a single self-contained HTML file in the person's current folder, named `a
   1. **One big number**: the total in mugs of tea ("≈ 480 mugs of tea"), with kWh, hours of streaming and the period underneath. For a plan-based estimate, show the sum that turned the plan into API dollars under it.
   2. **A range bar**: a horizontal bar from the low to the high estimate on a log scale, with the central estimate marked and the three numbers labelled.
   3. **A stacked bar by token type**: one bar of kWh split into cache read, cache write, uncached input and output, each labelled with its share.
-  4. **The everyday ladder**: the total set against the units in Step 5 (mugs of tea, minutes of streaming, slices of toast, microwave and shower minutes), as a short list of rows with a number each.
+  4. **The everyday ladder**: the total set against the units in Step 5, as a short list of rows with a number each. Below 1 kWh: mugs of tea, minutes of streaming, slices of toast, microwave and shower minutes. From 1 kWh: mugs of tea, hours of streaming, washing-machine loads, heater hours, electric-car miles and full charges.
   5. **Tables**: by model and by token type, numbers right-aligned.
   6. **How this was calculated**: one paragraph naming the period, the logs read, the price date, the rates and the 5-minute active-time rule, with a link to this method.
 - Colours: blues, teals, amber and greys. No purple, no pink. Readable in light and dark mode (`prefers-color-scheme`). Text at least 16 px; works on a phone.
