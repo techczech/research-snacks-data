@@ -1,0 +1,6 @@
+label,currency,price_per_kwh,usd_per_unit,source
+UK household price cap 1 Oct to 31 Dec 2026,GBP,0.2632,,Ofgem energy price cap unit rates (Direct Debit average)
+UK household price cap 1 Jan to 31 Mar 2027,GBP,0.3269,,Ofgem energy price cap unit rates (Direct Debit average)
+US industrial average July 2026,USD,0.0977,1,US EIA Electric Power Monthly Table 5.3
+Power purchase agreement: LevelTen P25 solar North America Q3 2026,USD,0.06423,1,LevelTen Energy PPA Price Index Q3 2026
+Power purchase agreement: Microsoft and Constellation (Crane) analyst estimate,USD,0.115,1,Jefferies estimate reported by Reuters (upper end of 110 to 115 dollars per MWh)

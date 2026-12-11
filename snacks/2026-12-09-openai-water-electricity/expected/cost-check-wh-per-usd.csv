@@ -1,0 +1,4 @@
+scenario,gross_margin_median,wh_per_usd_median,wh_per_usd_p05,wh_per_usd_p95,electricity_pct_of_revenue_at_us_industrial
+Gross margin 50% (Dominik's back-of-envelope),0.5,128,48,327,1.25
+Gross margin 70% (OpenAI compute margin as reported),0.7,77,28,202,0.75
+Gross margin 85.5% (Anthropic's filed figure),0.855,37,13,99,0.36

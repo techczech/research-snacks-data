@@ -344,4 +344,56 @@ write_spec("7-session-methods", {
                  "color": {"field": "method", "type": "nominal", "legend": None,
                            "scale": {"domain": [m for m, _, _ in meth], "range": [c for _, _, c in meth]}},
                  "tooltip": [{"field": "method"}, {"field": "wh", "title": "Wh"}]}})
+# ---------- 8. A cross-check from the cost side (written by cost_check.py) ----------
+cad = {r["quantity"]: r for r in rd("council-adopted.csv")}
+cs = rd("cost-check-wh-per-usd.csv")
+env = rd("cost-check-envelope.csv")
+SHORT = {"0.5": "Cost side, 50% margin", "0.7": "Cost side, 70% margin (OpenAI, reported)", "0.855": "Cost side, 85.5% margin (Anthropic, filed)"}
+rows8 = [{"estimate": "Council, all providers", "kind": "Council (10 Dec)", "median": cad["wh_per_api_usd_blended"]["adopted_central"],
+          "p05": cad["wh_per_api_usd_blended"]["adopted_p05"], "p95": cad["wh_per_api_usd_blended"]["adopted_p95"]},
+         {"estimate": "Council, Anthropic", "kind": "Council (10 Dec)", "median": cad["wh_per_usd_anthropic"]["adopted_central"],
+          "p05": cad["wh_per_usd_anthropic"]["adopted_p05"], "p95": cad["wh_per_usd_anthropic"]["adopted_p95"]}]
+for r in reversed(cs):
+    rows8.append({"estimate": SHORT[r["gross_margin_median"]], "kind": "Cost side (11 Dec)", "median": r["wh_per_usd_median"],
+                  "p05": r["wh_per_usd_p05"], "p95": r["wh_per_usd_p95"]})
+rows8.append({"estimate": "Back-of-envelope, 50% margin", "kind": "Back-of-envelope", "median": "",
+              "p05": min(e["wh_per_usd"] for e in env), "p95": max(e["wh_per_usd"] for e in env)})
+write_csv("8-cost-check", ["estimate", "kind", "median", "p05", "p95"], rows8)
+KC = {"Council (10 Dec)": DARK, "Cost side (11 Dec)": BLUE, "Back-of-envelope": AMBER}
+SRC_8 = ("Sources: NVIDIA DGX specifications; Google, Meta and Microsoft PUE; Silicon Data GPU rental index and cloud price lists;\n"
+         "Anthropic prospectus; OpenAI compute margin as reported by The Information. Model: research-snacks-data.")
+fig = plt.figure(figsize=(11.5, 6.6))
+frame(fig, "A cross-check from the cost side",
+      "Wh of electricity per dollar of API revenue, median and 90% interval, log scale. The cost side works up from\n"
+      "GPU-hours, server power and gross margin; the margin carries most of the difference.", SRC_8)
+ax = fig.add_axes([0.36, 0.13, 0.59, 0.6]); style(ax)
+for y, r in enumerate(rows8):
+    c = KC[r["kind"]]
+    ax.plot([F(r["p05"]), F(r["p95"])], [y, y], color=c, lw=5, alpha=0.45, solid_capstyle="round")
+    if r["median"] != "":
+        ax.plot(F(r["median"]), y, "o", color=c, ms=9)
+        ax.text(F(r["median"]), y - 0.3, f"{F(r['median']):.0f}", ha="center", fontsize=11, fontweight="bold", color=c)
+    else:
+        ax.text(F(r["p95"]) * 1.12, y, f"{F(r['p05']):.0f}–{F(r['p95']):.0f}", va="center", fontsize=11, fontweight="bold", color=c)
+ax.set_yticks(range(len(rows8))); ax.set_yticklabels([r["estimate"] for r in rows8], fontsize=11.5)
+ax.invert_yaxis(); ax.set_xscale("log"); ax.set_xlim(8, 800)
+ax.set_xticks([10, 30, 100, 300]); ax.set_xticklabels(["10", "30", "100", "300"])
+ax.set_xlabel("Wh per dollar of API revenue")
+save(fig, "8-cost-check")
+write_spec("8-cost-check", {
+    "title": {"text": "A cross-check from the cost side",
+              "subtitle": "Wh of electricity per dollar of API revenue, median and 90% interval (log scale)."},
+    "height": 260,
+    "encoding": {"y": {"field": "estimate", "type": "nominal", "sort": [r["estimate"] for r in rows8], "title": None},
+                 "color": {"field": "kind", "type": "nominal", "scale": {"domain": list(KC), "range": list(KC.values())}}},
+    "layer": [
+        {"mark": {"type": "rule", "strokeWidth": 5, "opacity": 0.45},
+         "encoding": {"x": {"field": "p05", "type": "quantitative", "scale": {"type": "log", "domain": [8, 800]}, "title": "Wh per dollar of API revenue"},
+                      "x2": {"field": "p95"},
+                      "tooltip": [{"field": "estimate"}, {"field": "median"}, {"field": "p05"}, {"field": "p95"}]}},
+        {"mark": {"type": "point", "filled": True, "size": 100},
+         "transform": [{"filter": "isValid(datum.median) && datum.median !== ''"}],
+         "encoding": {"x": {"field": "median", "type": "quantitative"},
+                      "tooltip": [{"field": "estimate"}, {"field": "median"}, {"field": "p05"}, {"field": "p95"}]}},
+    ]})
 print("charts written to", OUT)

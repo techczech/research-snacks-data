@@ -97,3 +97,20 @@ An independent reviewer (Codex, GPT-6.2 Sol) found seven blockers and seventeen 
 | Charts dropped | The reference-query chart (1,000 input + 500 output tokens) of the first estimate | Dropped after the council: an agent call and a measured query compare better |
 
 **Did any choice that reached the page follow the results?** Yes, by design: the council's figures were set after seeing all four estimates, and the page says so. The token-type rates and the session calculation follow the council's figures without further choices. The reference-query chart was dropped after the council's figures were known.
+
+## 11 December, afternoon: a cross-check from the cost side (`code/cost_check.py`)
+
+Requested by Dominik at 15:50 with his own back-of-envelope (about 10 kW per 8-GPU node, about $1 an hour of electricity against $16 to $25 an hour of rental, 50% margin, so more than 200 Wh per dollar). Built without the council's figures or the priors in `data/priors.csv`; the inputs come from `data/cost-sources.csv`, gathered 15:52 to 15:57 UK time by two sourcing subagents.
+
+| Work | What it returned | Decision and timing |
+|---|---|---|
+| Model form: Wh per revenue dollar = rated kW per GPU × average draw share × PUE × (1 − gross margin) / cost per GPU-hour | Electricity price cancels out; it only sets electricity's share of the bill | Chosen before any numbers were run |
+| Input ranges (`data/cost-inputs.csv`), first set | Cost per GPU-hour 4 (2 to 8) dollars | Set after the sources were read, before the first run |
+| First run | 129 / 77 / 37 Wh per dollar at 50% / 70% / 85.5% margin | Seen |
+| Cost per GPU-hour high end widened from 8 to 10 dollars | 128 (48–327) / 77 (28–202) / 37 (13–99) | Changed after the first run, on reading the on-demand prices (CoreWeave B200 14.38, GB200 13.77 per GPU-hour) that the first range left out; medians unchanged, intervals wider |
+| Average draw share 0.6 (0.4 to 0.85) | One of the two largest drivers (54 to 114 at the 70% margin) | Judgement step: no published average for inference; set before the first run |
+| Margin as three scenarios, not one distribution | 50% (Dominik's figure), 70% (OpenAI compute margin as reported), 85.5% (Anthropic's filed nine-month figure) | Chosen before running, so the reader can see that the margin carries the answer |
+| Dominik's envelope recomputed (`expected/cost-check-envelope.csv`) | 200 to 312 Wh per dollar; electricity 3.9% to 6.1% of rent | Kept as stated; the difference comes from full rated draw, $2 to $3 per GPU-hour and the 50% margin |
+| Cost lines for 85.5 kWh (`expected/cost-check-week-cost.csv`) | £22.50 at 26.32p; £27.95 at 32.69p; $8.35 at 9.77 cents; $5.49 to $9.83 at PPA prices | Rates chosen before computing; the Amazon–Talen deal has no published price per MWh and is not used |
+
+**Did any choice that reached the page follow the results?** One: the high end of the cost per GPU-hour was widened after the first run. It changed the intervals, not the medians, and the page gives the final range.

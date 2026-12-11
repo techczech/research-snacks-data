@@ -15,7 +15,7 @@ uv sync --locked
 uv run check.py 2026-12-09-openai-water-electricity
 ```
 
-The check reruns `code/model.py` (Python standard library only, seed 20261210, 400,000 draws, about 25 seconds) and compares its eleven tables with `expected/`. `code/charts.py` draws the six graphics and needs `matplotlib` (`uv run --with matplotlib python -I code/charts.py ENTRY_DIR`).
+The check reruns `code/model.py` (Python standard library only, seed 20261210, 400,000 draws, about 25 seconds) and compares its fifteen tables with `expected/`; four of them (`expected/cost-check-*.csv`) come from `code/cost_check.py`, the cross-check from the cost side added on 11 December 2026 (seed 20261211, 200,000 draws; inputs `data/cost-inputs.csv`, rates `data/cost-rates.csv`, sources with quotes `data/cost-sources.csv`). `code/charts.py` draws the seven graphics and needs `matplotlib` (`uv run --with matplotlib python -I code/charts.py ENTRY_DIR`).
 
 | Output | Numbers on the page |
 |---|---|
