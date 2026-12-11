@@ -1,6 +1,6 @@
 # How much electricity did my AI use? A method for your agent
 
-Method version 0.1 (draft), 10 December 2026. From Research Snacks: https://researchsnacks.semanticmachines.fyi/ai-electricity/
+Method version 1.0, 11 December 2026. From Research Snacks: https://researchsnacks.semanticmachines.fyi/ai-electricity/
 
 You are an AI agent (Claude Code, Codex, Gemini CLI, Cursor or a chat assistant). The person who gave you this file wants an estimate of the electricity their own AI use took in the data centre, from their own usage records. Follow the steps below. Work on this computer only.
 
@@ -8,7 +8,7 @@ You are an AI agent (Claude Code, Codex, Gemini CLI, Cursor or a chat assistant)
 
 1. **Nothing leaves this computer.** Do not upload logs, paste them into a web tool or send them to any service. Do not run web searches with the person's numbers.
 2. **Read usage counts only.** From each record take only the model name, the timestamp, the session it belongs to and the token counts. Never read, quote, summarise or store the text of prompts, replies, files or tool output. If you must open a log file to find the field names, look at the field names and numbers only.
-3. **Ask before you start**, in one message: which period (default: the last 7 days), which tools they use, and whether they pay by API bill or by subscription. Then work without further questions unless something blocks you.
+3. **Ask before you start**, in one message: which period (default: the last 7 days), which tools they use, and whether they pay by API bill or by subscription (if a subscription: which plan, and roughly how much of its usage limit they use; default 80%). Then work without further questions unless something blocks you.
 4. **Say what you could not count.** If a tool keeps no usage records, or a period is missing, say so in the report rather than guessing.
 
 ## Step 1. Find the usage records
@@ -19,10 +19,10 @@ Use whichever of these exist. Check the field names in one record before you par
 |---|---|---|
 | Claude Code | `~/.claude/projects/**/*.jsonl` (also any `~/.claude*/projects/` folders for other accounts; subagent logs sit in `subagents/` folders and count too) | lines with `"type": "assistant"`: `message.model`, `timestamp`, `message.usage.input_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens` (split into `cache_creation.ephemeral_5m_input_tokens` and `ephemeral_1h_input_tokens` where present), `output_tokens`. One response can span several lines: count each `message.id` once. Skip model `<synthetic>`. |
 | Codex CLI | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` | `event_msg` records of type `token_count`: `info.last_token_usage` per call (`input_tokens`, `cached_input_tokens`, `cache_write_input_tokens`, `output_tokens`, `reasoning_output_tokens`). In OpenAI's convention cached tokens are part of `input_tokens` and reasoning tokens part of `output_tokens`: subtract to get uncached input, and do not add reasoning twice. Check against `total_tokens`. Model from the session's `turn_context`. |
-| Gemini CLI | `~/.gemini/tmp/<project-hash>/chats/*.json` | per-message `tokens` (input, output, cached, thoughts). If absent, ask the person to run `/stats` at the end of sessions and paste the totals. Count thoughts as output. |
+| Gemini CLI (untested) | `~/.gemini/tmp/<project-hash>/chats/session-*.jsonl` (older versions: `.json`; subagent sessions in a subfolder named after the parent session) | per-message `tokens`: `input`, `output`, `cached`, `thoughts`, `tool`, `total` (from the Gemini CLI source, `chatRecordingTypes.ts`). `input` includes `cached` (Gemini API convention): uncached input = `input` − `cached`. Count `thoughts` as output; count `tool` as uncached input. Check against `total`. Model from the message's `model` field. We have not run this on real Gemini CLI logs. Gemini CLI was replaced by Antigravity CLI in June 2026; for Antigravity, look for its own session logs and check the field names in one record first. If no counts exist, ask the person to run `/stats` at the end of sessions and paste the totals. |
 | Cursor, Windsurf and other editors | the usage page of the account dashboard, exported as CSV | tokens by model and type, if given; otherwise dollars by model. |
 | API console (Anthropic, OpenAI, Google) | the usage export of the console (CSV) | tokens by model and type: uncached input, cache write, cache read, output. |
-| Chat app on a subscription (ChatGPT, Claude, Gemini apps) | usually no token counts | the number of messages the person sent in the period; ask them to estimate if no export shows it. |
+| Chat app on a subscription (ChatGPT, Claude, Gemini apps) | usually no token counts | the number of messages the person sent in the period; ask them to estimate if no export shows it. Also use the plan (Step 4, subscriptions). |
 
 ## Step 2. Count calls and active time
 
@@ -56,7 +56,7 @@ Cache prices, as multiples of the input price:
 - **OpenAI and Google**: use the cached-input price on the provider's pricing page. If you cannot find it, use 0.1× and say so. Cache writes not billed separately count as uncached input.
 - Reasoning ("thinking") tokens are billed as output.
 
-A subscription does not change the electricity. Price the tokens at list prices anyway: the dollars are a measuring stick for the work done, not what the person paid.
+A subscription does not change the electricity. When you have token counts, price them at list prices anyway: the dollars are a measuring stick for the work done, not what the person paid.
 
 ## Step 4. Convert dollars to electricity
 
@@ -72,6 +72,18 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
 
 - **Central estimate**: sum dollars × central rate over all token types and models.
 - **Range**: sum dollars × low rate, and dollars × high rate. Do not narrow the range by combining types; the errors share one cause and move together.
+- **Subscription without token counts**: turn the plan into API dollars, then use the per-dollar rate for the kind of use. API dollars = plan price × multiplier × share of the usage limit used (default 80%; ask). Show the sum, for example "$200 × 20 × 0.8 = $3,200 of API use". Multipliers are published estimates of how much API use each plan gives at full use, checked 11 December 2026 (sources: https://researchsnacks.semanticmachines.fyi/ai-electricity/#plans):
+
+  | Plan | Price a month | Multiplier | Range |
+  |---|---:|---:|---:|
+  | Claude Pro | $20 | 20× | 10–45× |
+  | Claude Max | $100 | 20× | 10–45× |
+  | Claude Ultra (was Max 20x) | $200 | 20× | 10–45× |
+  | ChatGPT Plus | $20 | 13× | 11–15× |
+  | ChatGPT Pro | $100 | 8× | 7–15× |
+  | ChatGPT Pro | $200 | 24× | 22–29× |
+
+  No published estimate was found for Google's plans: say so and use message counts. API credits that come with a plan are API dollars: add them to the API bill, not to the plan. Per-dollar rates (Wh per list-price dollar, central and 90% range): agent use, mostly cached, Anthropic 28 (9–90), OpenAI 45 (14–144), others 42 (13–135); chat use, mostly output, Anthropic 50 (18–140), OpenAI 80 (29–224), others 75 (27–210). Report the central estimate and the 90% range at the central multiplier, then one line with the range at the plan's lowest and highest multipliers. If you also have token counts, the token-based figure is the better one; give the plan-based figure as a cross-check.
 - **Chat app with message counts only**: 0.33 Wh per typical chat message (OpenAI's reported median, July 2026) and 2.9 Wh per average message (the mean, 2.4–3.5, which includes long and reasoning turns). Give both.
 - Evidence for these rates: https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/
 
@@ -79,16 +91,19 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
 
 | Unit | Wh | What it counts |
 |---|---:|---|
-| **Tea and toast**: one mug of tea, or one slice of toast | 25 | Kettle: 0.106 kWh to boil a litre at 85% kettle efficiency, a mug is 250 ml (UK Tea & Infusions Association, https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet). Toaster: 800–1,500 W (National Energy Action leaflet, https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf); 1,000 W for 3 minutes toasts two slices (time is an assumption). Electricity at the appliance only. |
+| **Tea and toast**: one mug of tea | 25 | Kettle: 0.106 kWh to boil a litre at 85% kettle efficiency, a mug is 250 ml (UK Tea & Infusions Association, https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet). Electricity at the appliance only. |
+| One slice of toast | 20 | Toaster: about 1,000 W (National Energy Action leaflet gives 800–1,500 W, https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf); two slices in about 2.5 minutes (the time is an assumption). |
 | **Stream and scones**: one minute of streaming video | 1.3 | 77 Wh per hour of Netflix in 2019, counting the viewing device, network and data centre (IEA, https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines). |
 
-Ladder for context (Wh): LED bulb for an hour 10 · microwave for a minute 17 (1,000 W) · mug of tea or slice of toast 25 · hour of streaming 77 · full litre in the kettle 106 · electric shower for a minute 150 (9 kW; the NEA leaflet gives 7,000–10,500 W).
+Ladder for context (Wh): LED bulb for an hour 10 · microwave for a minute 17 (1,000 W) · slice of toast 20 · mug of tea 25 · hour of streaming 77 · full litre in the kettle 106 · electric shower for a minute 150 (9 kW; the NEA leaflet gives 7,000–10,500 W).
 
 The AI figures count the data centre only; the household units count the appliance only. Streaming is the one unit with a data-centre share in it. Say this once in the report.
 
 ## Step 6. Report
 
 Give these numbers, each with its range where it has one:
+
+Give every energy figure (total, per day, per hour, per call, each breakdown) in Wh or kWh and also in mugs of tea and minutes (or hours) of streaming.
 
 1. Total electricity for the period, in kWh, and in mugs of tea and minutes (or hours) of streaming.
 2. Per day, per agent hour and per call.
@@ -104,10 +119,10 @@ Write a single self-contained HTML file in the person's current folder, named `a
 
 - Works offline: no external scripts, fonts or images; inline CSS and SVG only.
 - Contents, top to bottom:
-  1. **One big number**: the total in mugs of tea ("≈ 480 mugs of tea"), with kWh and the period underneath.
+  1. **One big number**: the total in mugs of tea ("≈ 480 mugs of tea"), with kWh, hours of streaming and the period underneath. For a plan-based estimate, show the sum that turned the plan into API dollars under it.
   2. **A range bar**: a horizontal bar from the low to the high estimate on a log scale, with the central estimate marked and the three numbers labelled.
   3. **A stacked bar by token type**: one bar of kWh split into cache read, cache write, uncached input and output, each labelled with its share.
-  4. **The everyday ladder**: the total set against the units in Step 5 (mugs, slices of toast, minutes of streaming, shower minutes), as a short list of rows with a number each.
+  4. **The everyday ladder**: the total set against the units in Step 5 (mugs of tea, minutes of streaming, slices of toast, microwave and shower minutes), as a short list of rows with a number each.
   5. **Tables**: by model and by token type, numbers right-aligned.
   6. **How this was calculated**: one paragraph naming the period, the logs read, the price date, the rates and the 5-minute active-time rule, with a link to this method.
 - Colours: blues, teals, amber and greys. No purple, no pink. Readable in light and dark mode (`prefers-color-scheme`). Text at least 16 px; works on a phone.
