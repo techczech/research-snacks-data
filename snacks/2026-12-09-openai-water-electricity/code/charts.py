@@ -98,34 +98,48 @@ a_c, a_lo, a_hi = adp("opus_agent_call_wh")
 q_c = F(ad["chatgpt_codex_mean_query_wh"]["adopted_central"])
 SRC_C = ("Sources: four independent estimates and a council of three models, 10 Dec 2026; OpenAI, Inference Water and "
          "Energy Use (9 Dec 2026); API list prices. Data: research-snacks-data.")
+ev = {r["item"]: r for r in rd("everyday-equivalents.csv")}
+
+
+def everyday(item):
+    """Mugs of tea and streaming time for one row of expected/everyday-equivalents.csv."""
+    r = ev[item]
+    mugs, mins = F(r["mugs_of_tea"]), F(r["minutes_of_streaming"])
+    m = f"{mugs:g} mugs of tea" if mugs >= 1 else f"1/{round(1 / mugs)} of a mug of tea"
+    s = f"{round(mins / 60):g} hours of streaming" if mins >= 120 else f"{round(mins):g} minutes of streaming"
+    return f"≈ {m} ≈ {s}"
+
+
 tiles = [
-    ("Any model, per dollar", f"{d_c:g} Wh", BLUE,
-     "of electricity per US dollar of API spend", f"90% interval {d_lo:g} to {d_hi:g} Wh"),
-    ("Claude Opus 5.5", f"{o_c:g} kWh", ORANGE,
-     "per million output tokens, output price only", f"90% interval {o_lo:g} to {o_hi:g} kWh"),
-    ("One Opus 5.5 agent call", f"{a_c:g} Wh", DARK,
-     f"OpenAI's mean ChatGPT query: {q_c:g} Wh", f"90% interval {a_lo:g} to {a_hi:g} Wh"),
+    ("Any model, per dollar", f"{d_c:g} Wh", BLUE, "of electricity per US dollar of API spend",
+     everyday("wh_per_api_usd_adopted"), f"90% interval {d_lo:g} to {d_hi:g} Wh"),
+    ("Claude Opus 5.5", f"{o_c:g} kWh", ORANGE, "per million output tokens, output price only",
+     everyday("opus_per_m_output_tokens_adopted"), f"90% interval {o_lo:g} to {o_hi:g} kWh"),
+    ("One Opus 5.5 agent call", f"{a_c:g} Wh", DARK, "per call from a coding agent",
+     everyday("opus_agent_call_adopted"), f"90% interval {a_lo:g} to {a_hi:g} Wh. OpenAI's mean ChatGPT query: {q_c:g} Wh"),
 ]
-write_csv("1-headline", ["label", "big", "line", "detail"],
-          [{"label": a, "big": b, "line": d, "detail": e} for a, b, _, d, e in tiles])
-fig = plt.figure(figsize=(12, 6.0))
+write_csv("1-headline", ["label", "big", "line", "everyday", "detail"],
+          [{"label": a, "big": b, "line": d, "everyday": e, "detail": f} for a, b, _, d, e, f in tiles])
+fig = plt.figure(figsize=(12, 6.4))
 fig.patch.set_facecolor(SURF)
-fig.text(0.05, 0.93, "How much electricity does an AI model use? Estimated from its price", fontsize=22, fontweight="bold", va="top")
-fig.text(0.05, 0.865, "Figures agreed by a council of three models after four independent estimates,\nchecked against OpenAI's measured electricity for ChatGPT and Codex in July 2026", fontsize=13, color=INK2, va="top", linespacing=1.4)
-for i, (label, big, colour, line, detail) in enumerate(tiles):
-    ax = fig.add_axes([0.05 + i * 0.31, 0.2, 0.29, 0.5]); ax.axis("off")
+fig.text(0.05, 0.94, "How much electricity does an AI model use? Estimated from its price", fontsize=22, fontweight="bold", va="top")
+fig.text(0.05, 0.875, "Figures agreed by a council of three models after four independent estimates,\nchecked against OpenAI's measured electricity for ChatGPT and Codex in July 2026", fontsize=13, color=INK2, va="top", linespacing=1.4)
+for i, (label, big, colour, line, every, detail) in enumerate(tiles):
+    ax = fig.add_axes([0.05 + i * 0.31, 0.12, 0.29, 0.62]); ax.axis("off")
     ax.add_patch(FancyBboxPatch((0, 0), 1, 1, boxstyle="round,pad=0,rounding_size=0.04", fc=CARD, ec="none", transform=ax.transAxes))
-    ax.text(0.07, 0.86, label, fontsize=13, color=INK2, va="center", transform=ax.transAxes)
-    ax.text(0.07, 0.62, big, fontsize=36, fontweight="bold", color=colour, va="center", transform=ax.transAxes)
-    ax.text(0.07, 0.36, line, fontsize=12, color=INK, va="center", transform=ax.transAxes, wrap=True)
-    ax.text(0.07, 0.17, detail, fontsize=11.5, color=INK2, va="center", transform=ax.transAxes)
+    ax.text(0.07, 0.9, label, fontsize=13, color=INK2, va="center", transform=ax.transAxes)
+    ax.text(0.07, 0.72, big, fontsize=36, fontweight="bold", color=colour, va="center", transform=ax.transAxes)
+    ax.text(0.07, 0.53, line, fontsize=12, color=INK, va="center", transform=ax.transAxes)
+    ax.text(0.07, 0.36, every.replace(" ≈ ", "\n≈ ").lstrip("\n"), fontsize=12.5, fontweight="bold", color=INK, va="center", transform=ax.transAxes, linespacing=1.35)
+    ax.text(0.07, 0.12, detail.replace(". ", ".\n"), fontsize=11, color=INK2, va="center", transform=ax.transAxes, linespacing=1.35)
 fig.text(0.05, 0.03, SRC_C, fontsize=9, color=INK2)
 save(fig, "1-headline")
 (OUT / "1-headline.html").write_text(
     '<p class="ig-kicker">How much electricity does an AI model use? Estimated from its price'
     "<span>Figures agreed by a council of three models after four independent estimates, "
     "checked against OpenAI's measured electricity for ChatGPT and Codex in July 2026</span></p>\n<div class=\"ig-cols\">\n"
-    + "".join(f'<div class="{c}"><b>{b}</b>{l}. {d}.</div>\n' for (a, b, _, l, d), c in zip(tiles, ("new", "shrank", "lost")))
+    + "".join(f'<div class="{c}"><b>{b}</b>{l}. <strong>{e}.</strong> {d}.</div>\n'
+              for (a, b, _, l, e, d), c in zip(tiles, ("new", "shrank", "lost")))
     + "</div>\n<p class=\"ig-src\">" + SRC_C + "</p>\n")
 
 # ---------- 2. Prior and posterior for energy per dollar ----------

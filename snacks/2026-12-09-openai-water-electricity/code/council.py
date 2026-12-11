@@ -39,6 +39,11 @@ def adopted():
     return (["quantity", "adopted_central", "adopted_p05", "adopted_p95", "astra_round2", "fable_round2", "carbon_round2"], rows)
 
 
+def rd_adopted():
+    h, rows = adopted()
+    return [dict(zip(h, r)) for r in rows]
+
+
 def movement():
     """Round 1 and round 2 for each member, with the adopted figure, for the quantities all three gave in both rounds."""
     pos = positions()
@@ -90,13 +95,16 @@ def session():
 
 def everyday():
     units = {r["unit"]: float(r["wh"]) for r in rd(DATA / "everyday-units.csv")}
-    mug, tv = units["mug_of_tea"], units["minute_of_streaming_video"]
-    items = [("chatgpt_codex_query_mean", 2.9), ("chatgpt_codex_query_median", 0.33),
-             ("opus_agent_call_adopted", 2.5), ("session_93_calls_adopted", 400.0)]
+    mug, tv = units["mug_of_tea"], units["minute_of_streaming_video"]  # slice_of_toast is context only
+    ad = {r["quantity"]: float(r["adopted_central"]) for r in rd_adopted()}
+    items = [("wh_per_api_usd_adopted", ad["wh_per_api_usd_blended"]),
+             ("opus_per_m_output_tokens_adopted", ad["opus_kwh_per_m_out_output_only"] * 1000),
+             ("chatgpt_codex_query_mean", 2.9), ("chatgpt_codex_query_median", 0.33),
+             ("opus_agent_call_adopted", ad["opus_agent_call_wh"]), ("session_93_calls_adopted", 400.0)]
     rows = []
     for name, wh in items:
-        rows.append([name, sig(wh), sig(wh / mug, 2), sig(mug / wh, 2), sig(wh / tv, 2)])
-    return (["item", "wh", "mugs_of_tea", "items_per_mug", "minutes_of_streaming"], rows)
+        rows.append([name, sig(wh), sig(wh / mug, 2), sig(mug / wh, 2), sig(wh / tv, 2), sig(wh / tv / 60, 2)])
+    return (["item", "wh", "mugs_of_tea", "items_per_mug", "minutes_of_streaming", "hours_of_streaming"], rows)
 
 
 def tables():
