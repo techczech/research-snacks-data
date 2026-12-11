@@ -52,3 +52,7 @@ Both pages were opened on 10 December 2026 and the figures found in their text.
 | Centre for Sustainable Energy, What uses watt? (2019 leaflet, hosted by National Energy Action), https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf | Toaster 800-1500 W | Quoted figure only; linked. Checked 11 Dec 2026 |
 
 A toast figure proposed in the council (25 Wh a slice, attributed to MacKay, *Sustainable Energy — Without the Hot Air*, ch. 7 p. 50) was not on that page (it gives only a 1 kW toaster power), so it is not used. The page instead gives a slice of toast as context only, about 20 Wh: 1,000 W for an assumed 2.5 minutes for two slices, using the leaflet's toaster power.
+
+## Cost check sources (11 December 2026)
+
+`data/cost-sources.csv` holds short quotations and single figures from published pages (NVIDIA DGX user guides, POLCA on arXiv, Google, Meta and Microsoft sustainability reports, cloud price lists, the Silicon Data index page, Anthropic's prospectus, Fortune's report of The Information, Ofgem, LevelTen, LBNL, US EIA and press reports of power deals), with links. No source file is republished; quoting figures with attribution is the same practice as the rest of this package. Rows marked `verified_on_page` false were seen only in search results and are not used in the model.
