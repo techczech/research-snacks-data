@@ -1,0 +1,12 @@
+source,plan,kind,api_usd_per_month,multiple_of_price
+ml0x-max20x,Claude Max 20x ($200; now Ultra),measurement,26187,130.9
+metechtech-pro,Claude Pro ($20),author estimate,400,20.0
+metechtech-max5x,Claude Max ($100),author estimate,1250,12.5
+huryn-max20x,Claude Max 20x ($200; now Ultra),measurement (second-hand),1588,7.9
+wokey-plus,ChatGPT Plus ($20),measurement,230,11.5
+finops-plus,ChatGPT Plus ($20),measurement,290,14.5
+finops-pro100,ChatGPT Pro ($100),measurement (second-hand),758,7.6
+copes-pro100,ChatGPT Pro ($100),measurement,756,7.6
+finops-pro200-projection,ChatGPT Pro ($200),projection,5807,29.0
+wokey-pro200,ChatGPT Pro ($200),measurement,4745,23.7
+ml0x-max20x-adjusted,Claude Ultra ($200),"measurement, adjusted",8729,43.6

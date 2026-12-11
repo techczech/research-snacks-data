@@ -1,0 +1,7 @@
+plan,provider,price_usd_month,multiplier,low,high,sources,basis
+Claude Pro,anthropic,20,20,10,45,anthropic-max;anthropic-ultra;ml0x-max20x;metechtech-pro;metechtech-max5x,"Anthropic gives Max 5x and Ultra 10x Pro's usage for 5x and 10x the price, so one multiplier serves all three Claude plans. Low: MeTechTech's Max estimate (12.5x, rounded down to 10x). High: ml0x's measured month (131x) scaled to Ultra's 10x Pro and without the 50% boost (44x). Central: 20x, near the geometric middle of the range. Judgement."
+Claude Max,anthropic,100,20,10,45,same as Claude Pro,same as Claude Pro
+Claude Ultra (was Max 20x),anthropic,200,20,10,45,same as Claude Pro,same as Claude Pro
+ChatGPT Plus,openai,20,13,11,15,wokey-plus;finops-plus,"Two measurements: $53 a week (36 accounts, Nov-Dec 2026) and $67 (27 windows since Aug 2026), as months of 52/12 weeks. Central near the middle."
+ChatGPT Pro ($100),openai,100,8,7,15,finops-pro100;copes-pro100,"Two single-user measurements near 7.6x; high end from FinOps' projection of 5x Plus ($335 a week), which it did not measure."
+ChatGPT Pro ($200),openai,200,24,22,29,wokey-pro200;finops-pro200-projection,"Central from Wokey's 14 accounts ($1,095 a week); low from its middle half; high from FinOps' projection of 20x Plus."

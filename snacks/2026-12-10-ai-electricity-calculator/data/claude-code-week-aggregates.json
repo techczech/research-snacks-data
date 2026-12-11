@@ -1,0 +1,115 @@
+{
+  "period_end_utc": "2026-12-10T22:50+00:00",
+  "period_days": 7,
+  "gap_minutes": 5,
+  "session_files": 789,
+  "sessions_with_calls": 746,
+  "calls_priced": 31945,
+  "calls_unpriced": 0,
+  "agent_active_hours": 136.07,
+  "wall_active_hours": 67.63,
+  "calls_per_agent_hour": 234.8,
+  "calls_per_wall_hour": 472.3,
+  "tokens": {
+    "input": 520015,
+    "cache_read": 5201184671,
+    "cache_write": 135015657,
+    "output": 26518273
+  },
+  "list_price_usd": {
+    "input": 2.06,
+    "cache_read": 1960.06,
+    "cache_write": 956.92,
+    "output": 473.03
+  },
+  "list_price_usd_total": 3392.08,
+  "kwh": {
+    "central": 85.52,
+    "low": 27.37,
+    "high": 259.87
+  },
+  "kwh_by_token_type": {
+    "output": 26.017,
+    "input": 0.078,
+    "cache_write": 20.224,
+    "cache_read": 39.201
+  },
+  "wh_per_call": 2.68,
+  "wh_per_agent_hour": 629.0,
+  "wh_per_wall_hour": 1264.0,
+  "wh_per_day": 12217.0,
+  "mugs_of_tea": 3421,
+  "tv_hours": 1096.4,
+  "gap_sensitivity": [
+    {
+      "gap_minutes": 2,
+      "agent_hours": 93.37,
+      "wall_hours": 54.44
+    },
+    {
+      "gap_minutes": 5,
+      "agent_hours": 136.07,
+      "wall_hours": 67.63
+    },
+    {
+      "gap_minutes": 10,
+      "agent_hours": 192.9,
+      "wall_hours": 77.58
+    },
+    {
+      "gap_minutes": 15,
+      "agent_hours": 236.83,
+      "wall_hours": 86.57
+    }
+  ],
+  "by_model": {
+    "claude-opus-5-5": {
+      "calls": 25559,
+      "input": 506955,
+      "cache_read": 4238473074,
+      "cache_write": 97266303,
+      "output": 18758226,
+      "cache_write_5m": 4512412,
+      "cache_write_1h": 92753891,
+      "usd": 2837.17,
+      "wh": 70667.83034701967,
+      "kwh": 70.668
+    },
+    "claude-sonnet-5-5": {
+      "calls": 5392,
+      "input": 11052,
+      "cache_read": 817508555,
+      "cache_write": 28641537,
+      "output": 6472953,
+      "cache_write_5m": 6611387,
+      "cache_write_1h": 22030150,
+      "usd": 332.9,
+      "wh": 9193.925124499627,
+      "kwh": 9.194
+    },
+    "claude-fable-5-2": {
+      "calls": 646,
+      "input": 1312,
+      "cache_read": 126223187,
+      "cache_write": 5446331,
+      "output": 822701,
+      "cache_write_5m": 0,
+      "cache_write_1h": 5446331,
+      "usd": 221.04,
+      "wh": 5627.201270000001,
+      "kwh": 5.627
+    },
+    "claude-haiku-5-5": {
+      "calls": 348,
+      "input": 696,
+      "cache_read": 18979855,
+      "cache_write": 3661486,
+      "output": 464393,
+      "cache_write_5m": 2576632,
+      "cache_write_1h": 1084854,
+      "usd": 0.96,
+      "wh": 31.67305304999998,
+      "kwh": 0.032
+    }
+  }
+}
