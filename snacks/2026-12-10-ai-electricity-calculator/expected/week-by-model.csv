@@ -1,0 +1,5 @@
+model,calls,list_price_usd,kwh
+Claude Opus 5.5,25559,2837.17,79.85
+Claude Sonnet 5.5,5392,332.90,10.28
+Claude Fable 5.2,646,221.04,6.71
+Claude Haiku 5.5,348,0.96,0.03

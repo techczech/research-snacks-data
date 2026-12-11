@@ -1,0 +1,7 @@
+plan,price_usd_month,multiplier,utilisation_pct,api_usd_equivalent,kwh_month,kwh_low,kwh_high,kwh_at_plan_low,kwh_at_plan_high,mugs_of_tea,streaming_hours
+Claude Pro,20,20,80,320,9.0,2.9,28.8,4.5,20.2,358,115
+Claude Max,100,20,80,1600,44.8,14.4,144.0,22.4,100.8,1792,574
+Claude Ultra (was Max 20x),200,20,80,3200,89.6,28.8,288.0,44.8,201.6,3584,1149
+ChatGPT Plus,20,13,80,208,9.4,2.9,30.0,7.9,10.8,374,120
+ChatGPT Pro ($100),100,8,80,640,28.8,9.0,92.2,25.2,54.0,1152,369
+ChatGPT Pro ($200),200,24,80,3840,172.8,53.8,553.0,158.4,208.8,6912,2215

@@ -1,0 +1,5 @@
+token_type,tokens_millions,list_price_usd,kwh,kwh_low,kwh_high,share_of_kwh_pct
+Cache read,5201.2,1960.06,39.2,11.8,127.4,40.5
+Cache write,135.0,956.92,31.6,9.6,95.7,32.6
+Output,26.5,473.03,26.0,9.5,71.0,26.9
+Uncached input,0.5,2.06,0.1,0.0,0.2,0.1

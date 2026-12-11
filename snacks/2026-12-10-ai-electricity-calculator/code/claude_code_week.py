@@ -4,7 +4,9 @@ Reads only the `usage` counts, model names and timestamps from Claude Code
 session logs (~/.claude*/projects/**/*.jsonl). Never reads, prints or stores
 message content. Nothing leaves the machine. Prints aggregate numbers only.
 
-  python3 -I claude_code_week.py [--days 7] [--gap 5] [--json OUT]
+  python3 -I claude_code_week.py [--days 7] [--end 2026-12-10T22:50:00Z] [--gap 5] [--json OUT]
+
+The JSON output (aggregates only) is the input of reproduce.py.
 
 Method: METHOD-PROMPT.md in this package (the same steps an agent follows).
 """
@@ -41,9 +43,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=float, default=7)
     ap.add_argument("--gap", type=float, default=5, help="minutes; a longer pause ends an active stretch")
+    ap.add_argument("--end", help="ISO time the period ends (default: now)")
     ap.add_argument("--json")
     a = ap.parse_args()
-    now = time.time()
+    now = datetime.fromisoformat(a.end.replace("Z", "+00:00")).timestamp() if a.end else time.time()
     since = now - a.days * 86400
     gap = a.gap * 60
 
@@ -80,7 +83,7 @@ def main():
                         ts = datetime.fromisoformat(d["timestamp"].replace("Z", "+00:00")).timestamp()
                     except (KeyError, ValueError):
                         continue
-                    if ts < since:
+                    if ts < since or ts >= now:
                         continue
                     u = m["usage"]
                     cc = u.get("cache_creation") or {}
@@ -120,8 +123,10 @@ def main():
         usd = {"input": inp * pin / 1e6, "cache_read": cr * pin * CACHE_READ / 1e6,
                "cache_write": (w5 * WRITE_5M + w1 * WRITE_1H) * pin / 1e6, "output": out * pout / 1e6}
         r = models.setdefault(model, {"calls": 0, "input": 0, "cache_read": 0, "cache_write": 0, "output": 0,
-                                      "usd": 0.0, "wh": 0.0})
+                                      "cache_write_5m": 0, "cache_write_1h": 0, "usd": 0.0, "wh": 0.0})
         r["calls"] += 1
+        r["cache_write_5m"] += w5
+        r["cache_write_1h"] += w1
         for k, n in (("input", inp), ("cache_read", cr), ("cache_write", w5 + w1), ("output", out)):
             r[k] += n
             tokens[k] += n
@@ -133,10 +138,20 @@ def main():
             r["wh"] += v * WH_PER_DOLLAR[k][0]
 
     wh = [sum(tot[k][i] for k in tot) for i in range(3)]
+    sensitivity = []
+    for g in (2, 5, 10, 15):
+        gs = g * 60
+        def act(ts_list):
+            ts_list = sorted(ts_list)
+            return sum(b - a for a, b in zip(ts_list, ts_list[1:]) if b - a <= gs)
+        ah = sum(act(v) for v in by_session.values()) / 3600
+        wl = act([c[0] for c in calls]) / 3600
+        sensitivity.append({"gap_minutes": g, "agent_hours": round(ah, 2), "wall_hours": round(wl, 2)})
     n = sum(r["calls"] for r in models.values())
     agent_h, wall_h = agent_seconds / 3600, wall_seconds / 3600
     days = a.days
     out = {
+        "period_end_utc": datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="minutes"),
         "period_days": days, "gap_minutes": a.gap, "session_files": files, "sessions_with_calls": len(by_session),
         "calls_priced": n, "calls_unpriced": unpriced,
         "agent_active_hours": round(agent_h, 2), "wall_active_hours": round(wall_h, 2),
@@ -151,6 +166,7 @@ def main():
         "wh_per_wall_hour": round(wh[0] / wall_h, 0) if wall_h else None,
         "wh_per_day": round(wh[0] / days, 0),
         "mugs_of_tea": round(wh[0] / MUG_WH), "tv_hours": round(wh[0] / TV_MIN_WH / 60, 1),
+        "gap_sensitivity": sensitivity,
         "by_model": {m: {**r, "usd": round(r["usd"], 2), "kwh": round(r["wh"] / 1000, 3)}
                      for m, r in sorted(models.items(), key=lambda x: -x[1]["wh"])},
     }
