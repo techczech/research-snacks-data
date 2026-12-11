@@ -16,12 +16,12 @@ wh_per_agent_hour_low,201
 wh_per_agent_hour_high,1910
 kwh_per_day,12.2
 wh_per_list_price_usd,25.2
-mugs_of_tea,3421
+mugs_of_tea,3289
 slices_of_toast,4276
 streaming_hours,1096
 washes_at_40c,85.5
 heater_hours_2kw,42.8
 ev_miles,273
 ev_full_charges,1.22
-mugs_per_agent_hour,25.1
+mugs_per_agent_hour,24.2
 streaming_minutes_per_call,2.1

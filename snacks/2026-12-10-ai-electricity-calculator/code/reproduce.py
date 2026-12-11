@@ -21,7 +21,7 @@ RATES = {
     "anthropic": {"output": (55, 20, 150), "input": (38, 12, 110), "cache_write": (33, 10, 100), "cache_read": (20, 6, 65), "agent_usd": (25, 8, 80)},
     "openai": {"output": (88, 32, 240), "input": (61, 19, 176), "cache_write": (53, 16, 160), "cache_read": (32, 10, 104), "agent_usd": (40, 13, 128)},
 }
-MUG_WH, TOAST_WH, STREAM_WH_PER_MIN = 25, 20, 1.3
+MUG_WH, TOAST_WH, STREAM_WH_PER_MIN = 26, 20, 1.3
 # Large units (data/everyday-units.csv): 40°C wash, 2 kW heater hour, Which? EV mile, IEA EU average EV battery.
 WASH_WH, HEATER_WH, EV_MILE_WH, EV_CHARGE_WH = 1000, 2000, 1000 / 3.19, 70000
 UTILISATION = 0.8

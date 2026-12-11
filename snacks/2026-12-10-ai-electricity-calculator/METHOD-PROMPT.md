@@ -93,7 +93,7 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
 
 | Unit | Wh | What it counts |
 |---|---:|---|
-| **Tea and toast**: one mug of tea | 25 | Kettle: 0.106 kWh to boil a litre at 85% kettle efficiency, a mug is 250 ml (UK Tea & Infusions Association, https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet). Electricity at the appliance only. |
+| **Tea and toast**: one mug of tea | 26 | Kettle: 0.106 kWh to boil a litre at 85% kettle efficiency, a mug is 250 ml, 0.026 kWh a mug (UK Tea & Infusions Association, https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet). Electricity at the appliance only. |
 | One slice of toast | 20 | Toaster: about 1,000 W (National Energy Action leaflet gives 800–1,500 W, https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf); two slices in about 2.5 minutes (the time is an assumption). |
 | **Stream and scones**: one minute of streaming video | 1.3 | 77 Wh per hour of Netflix in 2019, counting the viewing device, network and data centre (IEA, https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines). |
 
@@ -106,7 +106,7 @@ Larger units, for totals of 1 kWh or more (show them as well as mugs, so the two
 | One mile in an electric car | 313 | 3.19 miles per kWh, the average of the electric cars Which? tested (https://www.which.co.uk/reviews/new-and-used-cars/article/electric-car-charging-guide/how-much-does-it-cost-to-charge-an-electric-car). |
 | One full charge of an electric car | 70,000 | Average battery of battery-electric cars sold in the EU in 2025, close to 70 kWh (IEA Global EV Outlook 2026, https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries). Charging losses not included. |
 
-Ladder for context, below 1 kWh (Wh): LED bulb for an hour 10 · microwave for a minute 17 (1,000 W) · slice of toast 20 · mug of tea 25 · hour of streaming 77 · full litre in the kettle 106 · electric shower for a minute 150 (9 kW; the NEA leaflet gives 7,000–10,500 W).
+Ladder for context, below 1 kWh (Wh): LED bulb for an hour 10 · microwave for a minute 17 (1,000 W) · slice of toast 20 · mug of tea 26 · hour of streaming 77 · full litre in the kettle 106 · electric shower for a minute 150 (9 kW; the NEA leaflet gives 7,000–10,500 W).
 
 The AI figures count the data centre only; the household units count the appliance only. Streaming is the one unit with a data-centre share in it. Say this once in the report.
 
@@ -122,7 +122,7 @@ Give every energy figure (total, per day, per hour, per call, each breakdown) in
 4. Breakdown by token type (tokens, list-price dollars, kWh) and by model (calls, dollars, kWh).
 5. What was not counted and why.
 
-Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 12 kWh in the data centre (4 to 36 kWh), about 480 mugs of tea or 150 hours of streaming. Most of it came from re-reading cached context."
+Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 12 kWh in the data centre (4 to 36 kWh), about 460 mugs of tea or 150 hours of streaming. Most of it came from re-reading cached context."
 
 ## Step 7. Make a one-page report
 
@@ -130,7 +130,7 @@ Write a single self-contained HTML file in the person's current folder, named `a
 
 - Works offline: no external scripts, fonts or images; inline CSS and SVG only.
 - Contents, top to bottom:
-  1. **One big number**: the total in mugs of tea ("≈ 480 mugs of tea"), with kWh, hours of streaming and the period underneath. For a plan-based estimate, show the sum that turned the plan into API dollars under it.
+  1. **One big number**: the total in mugs of tea ("≈ 460 mugs of tea"), with kWh, hours of streaming and the period underneath. For a plan-based estimate, show the sum that turned the plan into API dollars under it.
   2. **A range bar**: a horizontal bar from the low to the high estimate on a log scale, with the central estimate marked and the three numbers labelled.
   3. **A stacked bar by token type**: one bar of kWh split into cache read, cache write, uncached input and output, each labelled with its share.
   4. **The everyday ladder**: the total set against the units in Step 5, as a short list of rows with a number each. Below 1 kWh: mugs of tea, minutes of streaming, slices of toast, microwave and shower minutes. From 1 kWh: mugs of tea, hours of streaming, washing-machine loads, heater hours, electric-car miles and full charges.
