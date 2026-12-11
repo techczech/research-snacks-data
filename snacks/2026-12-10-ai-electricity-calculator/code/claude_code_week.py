@@ -29,7 +29,7 @@ WH_PER_DOLLAR = {
     "output": (55, 20, 150), "input": (38, 12, 110),
     "cache_write": (33, 10, 100), "cache_read": (20, 6, 65),  # cache_read includes long-context attention
 }
-MUG_WH, TV_MIN_WH = 25, 1.3
+MUG_WH, TV_MIN_WH = 26, 1.3
 
 
 def price_for(model):

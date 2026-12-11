@@ -15,7 +15,7 @@ rows = list(csv.DictReader(open(HERE / "expected/week-by-token-type.csv")))
 precise = json.loads((HERE / "data/claude-code-week-aggregates.json").read_text())["kwh_by_token_type"]
 KEY = {"Cache read": "cache_read", "Cache write": "cache_write", "Output": "output", "Uncached input": "input"}
 data = [{"token_type": r["token_type"], "kwh": float(r["kwh"]), "kwh_low": float(r["kwh_low"]), "kwh_high": float(r["kwh_high"]),
-         "mugs_of_tea": round(precise[KEY[r["token_type"]]] * 1000 / 25), "share_pct": float(r["share_of_kwh_pct"])} for r in rows]
+         "mugs_of_tea": round(precise[KEY[r["token_type"]]] * 1000 / 26), "share_pct": float(r["share_of_kwh_pct"])} for r in rows]
 with open(OUT / f"{NAME}.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(data[0]), lineterminator="\n"); w.writeheader(); w.writerows(data)
 order = [d["token_type"] for d in data]
