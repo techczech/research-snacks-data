@@ -1,0 +1,14 @@
+provider,model,input_usd_per_million,output_usd_per_million,checked,source
+Anthropic,Claude Fable 5.2,8,40,2026-12-10,https://platform.claude.com/docs/en/about-claude/pricing
+Anthropic,Claude Opus 5.5,4,20,2026-12-10,https://platform.claude.com/docs/en/about-claude/pricing
+Anthropic,Claude Sonnet 5.5,2,10,2026-12-10,https://platform.claude.com/docs/en/about-claude/pricing
+Anthropic,Claude Haiku 5.5,0.10,0.50,2026-12-10,https://platform.claude.com/docs/en/about-claude/pricing
+Google,Gemini 4 Carbon,4,20,2026-12-10,https://ai.google.dev/gemini-api/docs/pricing
+Google,Gemini 4 Neon,3,15,2026-12-10,https://ai.google.dev/gemini-api/docs/pricing
+Google,Gemini 4 Hydrogen,1.50,7.50,2026-12-10,https://ai.google.dev/gemini-api/docs/pricing
+Google,Gemini 3.8 Flash,0.75,3.75,2026-12-10,https://ai.google.dev/gemini-api/docs/pricing
+OpenAI,GPT-6.2 Astra,8,40,2026-12-10,https://platform.openai.com/docs/pricing
+OpenAI,GPT-6.2 Sol,2,10,2026-12-10,https://platform.openai.com/docs/pricing
+OpenAI,GPT-6.1 Terra,1,5,2026-12-10,https://platform.openai.com/docs/pricing
+OpenAI,GPT-6 Luna,0.10,0.50,2026-12-10,https://platform.openai.com/docs/pricing
+OpenAI,GPT-5.6 Sol (July 2026),5,30,2026-12-10,https://platform.openai.com/docs/pricing

@@ -1,0 +1,5 @@
+token_type,tokens,usd_per_million,basis
+cached_read,20738171,0.40,"usage.json main thread (claude-opus-5-5, 93 calls); cache read 0.1 x $4 input price"
+cache_write_5min,298041,5.00,"usage.json main thread; 5-minute cache write 1.25 x $4 input price"
+uncached_input,188,4.00,usage.json main thread; Anthropic list price
+output,92102,20.00,usage.json main thread (reasoning counted inside output); Anthropic list price

@@ -1,0 +1,4 @@
+location,usd_per_kwh,series,source
+Tennessee September,0.0681,US EIA Electric Power Monthly Table 5.6.A industrial sector September 2026,https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_06_a
+US July,0.0977,US EIA Electric Power Monthly Table 5.3 industrial sector July 2026,https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_03
+California September,0.2417,US EIA Electric Power Monthly Table 5.6.A industrial sector September 2026,https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_06_a

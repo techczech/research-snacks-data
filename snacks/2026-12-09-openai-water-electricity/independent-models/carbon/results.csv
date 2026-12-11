@@ -1,0 +1,35 @@
+category,metric,model,unit,input_price_per_m,output_price_per_m,prior_p05,prior_p50,prior_p95,posterior_p05,posterior_p50,posterior_p95
+wh_per_dollar,Wh per dollar of API spend (blended fleet average),All models,Wh/$,,,61.83,114.91,211.05,56.57,88.14,136.80
+wh_per_dollar_token_type,Wh per output dollar (short context),All models (1:5 pricing),Wh/$,,,72.57,139.37,265.03,65.72,107.04,173.74
+wh_per_dollar_token_type,Wh per uncached input dollar,All models (1:5 pricing),Wh/$,,,40.02,83.81,171.76,35.16,64.41,115.08
+wh_per_dollar_token_type,Wh per 5m cache-write dollar,All models (1.25x input),Wh/$,,,34.65,72.74,149.25,30.52,55.89,99.92
+wh_per_dollar_token_type,Wh per cached-read dollar (direct KV reload only),All models (0.1x input),Wh/$,,,8.38,20.93,51.43,7.20,16.10,35.56
+wh_per_dollar_token_type,Wh per cached-read dollar (incl. session decode KV streaming),Claude Opus 5.5 session mix,Wh/$,0.40,20.00,21.34,47.76,105.59,18.59,36.57,72.30
+kwh_per_million_output_tokens,kWh per million output tokens,Claude Fable 5.2,kWh/1M_output_tokens,8.00,40.00,2.7783,5.6769,11.5076,2.4726,4.3615,7.6678
+kwh_per_million_output_tokens,kWh per million output tokens,GPT-6.2 Astra,kWh/1M_output_tokens,8.00,40.00,2.7783,5.6769,11.5076,2.4726,4.3615,7.6678
+kwh_per_million_output_tokens,kWh per million output tokens,GPT-5.6 Sol (July 2026),kWh/1M_output_tokens,5.00,30.00,1.9622,4.0093,8.1273,1.7463,3.0803,5.4154
+kwh_per_million_output_tokens,kWh per million output tokens,Gemini 4 Carbon,kWh/1M_output_tokens,4.00,20.00,1.3891,2.8385,5.7538,1.2363,2.1807,3.8339
+kwh_per_million_output_tokens,kWh per million output tokens,Claude Opus 5.5,kWh/1M_output_tokens,4.00,20.00,1.3891,2.8385,5.7538,1.2363,2.1807,3.8339
+kwh_per_million_output_tokens,kWh per million output tokens,Gemini 4 Neon,kWh/1M_output_tokens,3.00,15.00,1.0419,2.1288,4.3154,0.9272,1.6355,2.8754
+kwh_per_million_output_tokens,kWh per million output tokens,GPT-6.2 Sol,kWh/1M_output_tokens,2.00,10.00,0.6946,1.4192,2.8769,0.6182,1.0904,1.9169
+kwh_per_million_output_tokens,kWh per million output tokens,Claude Sonnet 5.5,kWh/1M_output_tokens,2.00,10.00,0.6946,1.4192,2.8769,0.6182,1.0904,1.9169
+kwh_per_million_output_tokens,kWh per million output tokens,Gemini 4 Hydrogen,kWh/1M_output_tokens,1.50,7.50,0.5209,1.0644,2.1577,0.4636,0.8178,1.4377
+kwh_per_million_output_tokens,kWh per million output tokens,GPT-6.1 Terra,kWh/1M_output_tokens,1.00,5.00,0.3473,0.7096,1.4385,0.3091,0.5452,0.9585
+kwh_per_million_output_tokens,kWh per million output tokens,Gemini 3.8 Flash,kWh/1M_output_tokens,0.75,3.75,0.2605,0.5322,1.0788,0.2318,0.4089,0.7189
+kwh_per_million_output_tokens,kWh per million output tokens,GPT-6 Luna,kWh/1M_output_tokens,0.10,0.50,0.0347,0.0710,0.1438,0.0309,0.0545,0.0958
+kwh_per_million_output_tokens,kWh per million output tokens,Claude Haiku 5.5,kWh/1M_output_tokens,0.10,0.50,0.0347,0.0710,0.1438,0.0309,0.0545,0.0958
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Claude Fable 5.2,Wh,8.00,40.00,1.7316,3.5090,7.0600,1.5400,2.6943,4.6940
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,GPT-6.2 Astra,Wh,8.00,40.00,1.7316,3.5090,7.0600,1.5400,2.6943,4.6940
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,GPT-5.6 Sol (July 2026),Wh,5.00,30.00,1.2230,2.4782,4.9862,1.0876,1.9028,3.3151
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Gemini 4 Carbon,Wh,4.00,20.00,0.8658,1.7545,3.5300,0.7700,1.3471,2.3470
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Claude Opus 5.5,Wh,4.00,20.00,0.8658,1.7545,3.5300,0.7700,1.3471,2.3470
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Gemini 4 Neon,Wh,3.00,15.00,0.6494,1.3159,2.6475,0.5775,1.0104,1.7602
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,GPT-6.2 Sol,Wh,2.00,10.00,0.4329,0.8772,1.7650,0.3850,0.6736,1.1735
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Claude Sonnet 5.5,Wh,2.00,10.00,0.4329,0.8772,1.7650,0.3850,0.6736,1.1735
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Gemini 4 Hydrogen,Wh,1.50,7.50,0.3247,0.6579,1.3238,0.2888,0.5052,0.8801
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,GPT-6.1 Terra,Wh,1.00,5.00,0.2165,0.4386,0.8825,0.1925,0.3368,0.5867
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Gemini 3.8 Flash,Wh,0.75,3.75,0.1623,0.3290,0.6619,0.1444,0.2526,0.4401
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,GPT-6 Luna,Wh,0.10,0.50,0.0216,0.0439,0.0883,0.0193,0.0337,0.0587
+query_1000in_500out_wh,Wh for query of 1000 uncached input + 500 output tokens,Claude Haiku 5.5,Wh,0.10,0.50,0.0216,0.0439,0.0883,0.0193,0.0337,0.0587
+agent_session_wh,Wh for Opus 5.5 agent session (single Wh/$ applied to $11.62 bill),Claude Opus 5.5,Wh,4.00,20.00,671.6,1335.6,2632.7,602.4,1023.3,1737.2
+agent_session_wh,Wh for Opus 5.5 agent session (token-type physical model),Claude Opus 5.5,Wh,4.00,20.00,372.7,773.7,1605.7,329.2,593.3,1079.4

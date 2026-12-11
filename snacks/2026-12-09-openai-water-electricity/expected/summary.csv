@@ -1,0 +1,12 @@
+name,value
+draws,400000
+seed,20261210
+effective_sample_size,53578
+between_model_log_sd,0.399
+old_opus_kwh_per_m_out,4.21
+old_opus_percentile_in_prior,79.4
+old_opus_percentile_in_posterior,87.7
+energy_per_usd_interval_narrowing,1.53
+opus_interval_narrowing,1.35
+capacity_bound_kwh_per_usd,0.832
+chatgpt_codex_kwh_per_usd_posterior_p95_over_bound,0.407

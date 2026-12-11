@@ -1,0 +1,14 @@
+kind,item,tokens,usd,share_of_bill_pct,wh_per_usd_relative_to_output,wh
+token,cached_read,20738171,8.295,71.3,0.15,74.7
+token,cache_write_5min,298041,1.49,12.8,0.55,49.2
+token,uncached_input,188,0.000752,0.00647,0.6,0.0271
+token,output,92102,1.842,15.8,1,111
+token,cached_read_attention_to_long_context,,,,,221
+total,bill_usd,,11.63,100,,
+method,by_token_type_wh,,,,,455
+method,flat_first_estimate_99_5_wh_per_usd,,,,,1157
+method,flat_anthropic_45_wh_per_usd,,,,,523
+method,flat_output_rate_every_dollar_wh,,,,,698
+method,output_price_only_wh,,,,,111
+ratio,flat_first_estimate_over_by_token_type,,,,,2.5
+ratio,wh_per_output_usd_opus,,,,,60

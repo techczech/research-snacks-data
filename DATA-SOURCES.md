@@ -59,3 +59,7 @@ Provider pages read 5 December 2026. Only aggregate statistics and tidy extracts
 | Wikidata | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) | ISO 639-3, ISO 639-1 and Wikimedia code map. | The SPARQL endpoint. |
 | English Wikipedia, List of Wikipedias and List of languages by total number of speakers | [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License) | Article counts per edition; Ethnologue 2026 totals as tabulated there (38 languages). The table cites Ethnologue; no Ethnologue file was accessed. | Ethnologue itself (subscription) for any language beyond the table. |
 | FineWeb-2 language distribution | [Dataset card: ODC-By](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2); [distribution file](https://github.com/huggingface/fineweb-2/blob/main/fineweb2-language-distribution.csv) | Word and document counts per language-script subset (filtered training split), Bible and Wikipedia ratios. No text. | The dataset, if text is needed. |
+
+## OpenAI's electricity figures against a price-based estimate (9 December 2026)
+
+The [snack-specific source register](snacks/2026-12-09-openai-water-electricity/DATA-SOURCES.md) records each source's position. OpenAI's technical paper and post, the GPT-5.6 pages, NVIDIA's and Lenovo's documents and Anthropic's prospectus are linked with SHA-256 hashes and are not republished; only attributed figures are transcribed. EIA tables are US federal statistics (public domain). No private records are included.

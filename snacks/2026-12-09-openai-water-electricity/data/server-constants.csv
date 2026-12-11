@@ -1,0 +1,10 @@
+name,value,unit,source_or_reason
+dgx_b200_max_ac_input_kw,14.3,kW,NVIDIA DGX B200 user guide power specifications (maximum AC input)
+busy_fraction_of_max,0.80,fraction,Assumption (busy IT power as a share of the maximum)
+idle_fraction_of_max,0.25,fraction,Assumption (idle IT power as a share of the maximum)
+assumed_output_tokens_per_query,500,tokens,Assumption carried from the 2 December note
+assumed_input_tokens_per_query,500,tokens,Assumption for the illustrative API bill
+maintenance_usd_per_node_hour,7.54,USD,Lenovo Press LP2368 on-premises worked example
+colocation_usd_per_node_hour,2.08,USD,Lenovo Press LP2368 on-premises worked example
+hours_per_year,8760,hours,Calendar
+coding_task_cost_usd,12.61,USD,Artificial Analysis Coding Agent Index list-price cost of one Claude Opus 5.5 task (2 December note)

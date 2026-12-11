@@ -1,0 +1,7 @@
+item,wh,mugs_of_tea,items_per_mug,minutes_of_streaming,hours_of_streaming
+wh_per_api_usd_adopted,65,2.5,0.4,51,0.85
+opus_per_m_output_tokens_adopted,1200,46,0.022,938,16
+chatgpt_codex_query_mean,2.9,0.11,9,2.3,0.038
+chatgpt_codex_query_median,0.33,0.013,79,0.26,0.0043
+opus_agent_call_adopted,2.5,0.096,10,2,0.033
+session_93_calls_adopted,400,15,0.065,312,5.2

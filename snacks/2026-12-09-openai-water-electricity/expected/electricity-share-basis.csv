@@ -1,0 +1,4 @@
+case,usd_per_kwh,electricity_usd_per_hour,hardware_usd_per_hour,colocation_maintenance_usd_per_hour,electricity_pct_of_cost,kwh_per_usd_of_cost
+Lower,0.0681,0.769,9.13,9.62,3.94,0.578
+Reference,0.0977,1.02,13.6,9.62,4.21,0.431
+Higher,0.242,2.11,20.9,9.62,6.46,0.267
