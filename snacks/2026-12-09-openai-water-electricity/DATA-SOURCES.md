@@ -47,11 +47,11 @@ Both pages were opened on 10 December 2026 and the figures found in their text.
 
 | Source | What is used | Redistribution decision |
 |---|---|---|
-| UK Tea and Infusions Association, Join the Smart Boil campaign (23 Oct 2021), https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet | "0.106 kWh energy required to heat one litre of water in a kettle (with 85% efficiency)"; "One mug of tea is 250ml"; "0.026 kWh in electricity" per mug | Quoted figures only; linked |
+| UK Tea and Infusions Association, Join the Smart Boil campaign (23 Oct 2021), https://www.tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet | "0.106 kWh energy required to heat one litre of water in a kettle (with 85% efficiency)"; "One mug of tea is 250ml"; "0.026 kWh in electricity" per mug | Quoted figures only; linked |
 | IEA, The carbon footprint of streaming video: fact-checking the headlines (2020, updated), https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines | "typically consumed around 0.077 kWh of electricity per hour" (2019); devices 72%, transmission 23%, data centres 5% | Quoted figures only; linked |
-| Centre for Sustainable Energy, What uses watt? (2019 leaflet, hosted by National Energy Action), https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf | Toaster 800-1500 W | Quoted figure only; linked. Checked 11 Dec 2026 |
+| Eco Cost Savings, Toaster wattage, https://ecocostsavings.com/toaster-wattage/ | "0.05 kWh of electricity was consumed overall to toast 2 slices of bread at the medium setting" | Quoted figure only; linked. Checked 14 Dec 2026 (replaces the Centre for Sustainable Energy leaflet used until then) |
 
-A toast figure proposed in the council (25 Wh a slice, attributed to MacKay, *Sustainable Energy — Without the Hot Air*, ch. 7 p. 50) was not on that page (it gives only a 1 kW toaster power), so it is not used. The page instead gives a slice of toast as context only, about 20 Wh: 1,000 W for an assumed 2.5 minutes for two slices, using the leaflet's toaster power.
+A toast figure proposed in the council (25 Wh a slice, attributed to MacKay, *Sustainable Energy — Without the Hot Air*, ch. 7 p. 50) was not on that page (it gives only a 1 kW toaster power), so it is not used. The page instead gives a slice of toast as context only. Until 14 December 2026 it was about 20 Wh (1,000 W for an assumed 2.5 minutes for two slices); since then it is 25 Wh, from an energy-monitor test (0.05 kWh for two slices), the value the AI electricity calculator uses. A mug of tea is 26.5 Wh (0.106 × 0.25) since the same date, also the calculator's value.
 
 ## Cost check sources (11 December 2026)
 

@@ -1,6 +1,6 @@
 # How much electricity did my AI use? A method for your agent
 
-Method version 1.0, 11 December 2026. From Research Snacks: https://researchsnacks.semanticmachines.fyi/ai-electricity/
+Method version 1.1, 14 December 2026. From the AI electricity calculator, a Research Snacks tool: https://energycalculator.semanticmachines.fyi/
 
 You are an AI agent (Claude Code, Codex, Gemini CLI, Cursor or a chat assistant). The person who gave you this file wants an estimate of the electricity their own AI use took in the data centre, from their own usage records. Follow the steps below. Work on this computer only.
 
@@ -74,7 +74,7 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
 - **Cache writes count at the 5-minute price for electricity.** Where a 1-hour cache write was billed at 2× input, use 1.25× input for the electricity: the premium pays for keeping the cache longer, not for more computing. Keep the 2× price in the dollar figure.
 - **Central estimate**: sum dollars × central rate over all token types and models.
 - **Range**: sum dollars × low rate, and dollars × high rate. Do not narrow the range by combining types; the errors share one cause and move together.
-- **Subscription without token counts**: turn the plan into API dollars, then use the per-dollar rate for the kind of use. API dollars = plan price × multiplier × share of the usage limit used (default 80%; ask). Show the sum, for example "$200 × 20 × 0.8 = $3,200 of API use". Multipliers are published estimates of how much API use each plan gives at full use, checked 11 December 2026 (sources: https://researchsnacks.semanticmachines.fyi/ai-electricity/#plans):
+- **Subscription without token counts**: turn the plan into API dollars, then use the per-dollar rate for the kind of use. API dollars = plan price × multiplier × share of the usage limit used (default 80%; ask). Show the sum, for example "$200 × 20 × 0.8 = $3,200 of API use". Multipliers are published estimates of how much API use each plan gives at full use, checked 11 December 2026 (sources: https://energycalculator.semanticmachines.fyi/#plans):
 
   | Plan | Price a month | Multiplier | Range |
   |---|---:|---:|---:|
@@ -86,43 +86,48 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
   | ChatGPT Pro | $200 | 24× | 22–29× |
 
   No published estimate was found for Google's plans: say so and use message counts. API credits that come with a plan are API dollars: add them to the API bill, not to the plan. Per-dollar rates (Wh per list-price dollar, central and 90% range): agent use, mostly cached, Anthropic 25 (8–80), OpenAI 40 (13–128), others 38 (12–120); chat use, mostly output, Anthropic 50 (18–140), OpenAI 80 (29–224), others 75 (27–210). Report the central estimate and the 90% range at the central multiplier, then one line with the range at the plan's lowest and highest multipliers. If you also have token counts, the token-based figure is the better one; give the plan-based figure as a cross-check.
-- **Chat app with message counts only**: 0.33 Wh per typical chat message (OpenAI's reported median, July 2026) and 2.9 Wh per average message (the mean, 2.4–3.5, which includes long and reasoning turns). Give both.
+- **Chat app with message counts only**: price each exchange as tokens for the model the person uses: about 300 input and 400 output tokens for a new question, about 3,500 input and 400 output in a long conversation where the history is re-read. Then use the token rates above, uncached input and output. Example, Claude Opus 5.5, a new question: 300 × $4/M × 38 + 400 × $20/M × 55 ≈ 0.49 Wh. Give OpenAI's reported figures as a reference point: 0.33 Wh for a typical ChatGPT message (median, July 2026) and 2.9 Wh on average (2.4–3.5, including long and reasoning turns).
 - Evidence for these rates: https://researchsnacks.semanticmachines.fyi/2026-12-09-openai-water-electricity/
 
 ## Step 5. Put it in everyday units
 
-| Unit | Wh | What it counts |
+Lead with charging an electric car, then the other comparisons in this order (biggest first). Use plain names only. Large comparisons (marked †) only for totals of 1 kWh or more.
+
+| Comparison | Electricity | Source |
 |---|---:|---|
-| **Tea and toast**: one mug of tea | 26 | Kettle: 0.106 kWh to boil a litre at 85% kettle efficiency, a mug is 250 ml, 0.026 kWh a mug (UK Tea & Infusions Association, https://tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet). Electricity at the appliance only. |
-| One slice of toast | 20 | Toaster: about 1,000 W (National Energy Action leaflet gives 800–1,500 W, https://www.nea.org.uk/wp-content/uploads/2021/07/advice_leaflet_what_uses_watt.pdf); two slices in about 2.5 minutes (the time is an assumption). |
-| **Stream and scones**: one minute of streaming video | 1.3 | 77 Wh per hour of Netflix in 2019, counting the viewing device, network and data centre (IEA, https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines). |
+| Full charge of an electric car † | 70 kWh | Average battery of battery-electric cars in the EU in 2025, close to 70 kWh (IEA Global EV Outlook 2026, https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries). For totals under 7 kWh, give miles instead, and under half a mile, metres. |
+| Week of commuting by electric car † | 16.9 kWh | Car drivers in England: 631 commuting miles on 60 trips a person in 2024, 10.5 miles a trip (DfT NTS0409, https://assets.publishing.service.gov.uk/media/6a9ecd5ff36e1f225ecb7e8d/nts0409.ods). Assumes 5 one-way trips a week: say so. |
+| Hour of a 2 kW heater at full power † | 2 kWh | "Most electric heaters run at a maximum output of 2kW" (Which?, https://www.which.co.uk/news/article/cheap-electric-heaters-apTMt6P91fwW). |
+| Hour of an electric oven † | 1.0 kWh | Built-in oven 1.084 kWh for 68 minutes, preheating included (Which?, https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5). |
+| Washing-machine load at 40 °C | 0.8 kWh | Between an EU average part load (0.57 kWh plus 12%, eceee, https://proceedings.eceee.org/docs/2015/7-187-15_Josephy.pdf) and a full 9 kg cotton load (1.35 kWh, Bosch, https://media3.bosch-home.com/Documents/9001553321_B.pdf). |
+| Mile in an electric car | 0.32 kWh | 3.1 miles per kWh from the wall: 303 Wh a mile at the battery (EV Database, https://ev-database.org/uk/cheatsheet/energy-consumption-electric-car) plus about 7% charging loss (ADAC, https://presse.adac.de/meldungen/adac-ev/technik/strom-der-verpufft.html). |
+| 20-minute air-fryer session | 0.3 kWh | Chips: 23 minutes, 0.287 kWh, preheating included (Which?, oven link above). |
+| Hour of a room projector | 0.30 kWh | Laser projector, 260 W in normal mode (Epson EB-L210W specifications). |
+| Hour of a large meeting-room display | 0.18 kWh | 75-inch display 145 W, 86-inch 250 W (Sharp NEC E758 and E868 data sheets). |
+| Minute of an electric shower | 158 Wh | A 9.5 kW shower; Triton sells 7.5 to 10.5 kW models (https://www.tritonshowers.co.uk/showers-taps/electric-showers?p=2). |
+| Mug of tea | 26.5 Wh | "0.106 kWh energy required to heat one litre of water in a kettle"; "One mug of tea is 250ml" (UK Tea & Infusions Association, https://www.tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet). |
+| Slice of toast | 25 Wh | 0.05 kWh to toast 2 slices at the medium setting, measured with an energy monitor (https://ecocostsavings.com/toaster-wattage/). |
+| Minute of a microwave | 20 Wh | An 800 W microwave draws 1.21 kW from the socket (Sharp R-247 manual). |
+| Minute of streaming video | 1.28 Wh | 0.077 kWh an hour in 2019, counting the screen, the network and the data centre (IEA, https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines). |
 
-Larger units, for totals of 1 kWh or more (show them as well as mugs, so the two scales connect):
+Write amounts under one unit as a fraction ("0.4 of a mug of tea", "1/27 of a mug of tea"); leave out a comparison when it would be under 1/100 of the unit or under a second.
 
-| Unit | Wh | What it counts |
-|---|---:|---|
-| One washing-machine load at 40 °C | 1,000 | A 9 kg washer uses 0.62 kWh for a 4 kg mixed load and 1.35 kWh for a full cotton load at 40 °C (Bosch consumption values, EN 60456, https://media3.bosch-home.com/Documents/9001553321_B.pdf). |
-| One hour of a 2 kW electric heater | 2,000 | Electric fire 2,000–3,000 W (NEA leaflet above). |
-| One mile in an electric car | 313 | 3.19 miles per kWh, the average of the electric cars Which? tested (https://www.which.co.uk/reviews/new-and-used-cars/article/electric-car-charging-guide/how-much-does-it-cost-to-charge-an-electric-car). |
-| One full charge of an electric car | 70,000 | Average battery of battery-electric cars sold in the EU in 2025, close to 70 kWh (IEA Global EV Outlook 2026, https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries). Charging losses not included. |
-
-Ladder for context, below 1 kWh (Wh): LED bulb for an hour 10 · microwave for a minute 17 (1,000 W) · slice of toast 20 · mug of tea 26 · hour of streaming 77 · full litre in the kettle 106 · electric shower for a minute 150 (9 kW; the NEA leaflet gives 7,000–10,500 W).
-
-The AI figures count the data centre only; the household units count the appliance only. Streaming is the one unit with a data-centre share in it. Say this once in the report.
+The AI figures count the data centre only; the household comparisons count the appliance only. Streaming is the one comparison with a data-centre share in it. Say this once in the report.
 
 ## Step 6. Report
 
 Give these numbers, each with its range where it has one:
 
-Give every energy figure (total, per day, per hour, per call, each breakdown) in Wh or kWh and also in mugs of tea and minutes (or hours) of streaming. For figures of 1 kWh or more, add washing-machine loads, heater hours, electric-car miles and full charges of an electric car.
+Give every energy figure (total, per day, per hour, per call, each breakdown) in Wh or kWh and also in mugs of tea and minutes (or hours) of streaming.
 
-1. Total electricity for the period, in kWh, and in mugs of tea and minutes (or hours) of streaming.
+1. Total electricity for the period, in kWh, led by the electric-car comparison, then every comparison from Step 5 that applies.
 2. Per day, per agent hour and per call.
 3. Calls per agent hour and per wall-clock hour; agent hours and wall-clock hours.
 4. Breakdown by token type (tokens, list-price dollars, kWh) and by model (calls, dollars, kWh).
-5. What was not counted and why.
+5. What the electricity would cost: at the UK household price cap (26.32p per kWh to 31 December 2026, 32.69p from 1 January to 31 March 2027; Ofgem, Direct Debit average) and at the US industrial average (9.77 cents per kWh, July 2026; US EIA Electric Power Monthly Table 5.3). One line: "At home this would cost £X; a data centre paying the US industrial average pays $Y."
+6. What was not counted and why.
 
-Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 12 kWh in the data centre (4 to 36 kWh), about 460 mugs of tea or 150 hours of streaming. Most of it came from re-reading cached context."
+Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 12 kWh in the data centre (4 to 36 kWh): about a sixth of a full charge of an electric car, 450 mugs of tea or 156 hours of streaming. At home that electricity would cost £3.16 at the UK price cap; a data centre paying the US industrial average pays $1.17. Most of it came from re-reading cached context."
 
 ## Step 7. Make a one-page report
 
@@ -130,14 +135,24 @@ Write a single self-contained HTML file in the person's current folder, named `a
 
 - Works offline: no external scripts, fonts or images; inline CSS and SVG only.
 - Contents, top to bottom:
-  1. **One big number**: the total in mugs of tea ("≈ 460 mugs of tea"), with kWh, hours of streaming and the period underneath. For a plan-based estimate, show the sum that turned the plan into API dollars under it.
+  1. **One big number**: the electric-car comparison ("≈ 1.2 full charges of an electric car"), with kWh, mugs of tea, streaming time and the period underneath, then the cost line from Step 6 (£ at the UK price cap, $ at the US industrial average). For a plan-based estimate, show the sum that turned the plan into API dollars under it.
   2. **A range bar**: a horizontal bar from the low to the high estimate on a log scale, with the central estimate marked and the three numbers labelled.
   3. **A stacked bar by token type**: one bar of kWh split into cache read, cache write, uncached input and output, each labelled with its share.
-  4. **The everyday ladder**: the total set against the units in Step 5, as a short list of rows with a number each. Below 1 kWh: mugs of tea, minutes of streaming, slices of toast, microwave and shower minutes. From 1 kWh: mugs of tea, hours of streaming, washing-machine loads, heater hours, electric-car miles and full charges.
-  5. **Tables**: by model and by token type, numbers right-aligned.
-  6. **How this was calculated**: one paragraph naming the period, the logs read, the price date, the rates and the 5-minute active-time rule, with a link to this method.
+  4. **Picture rows**: the total set against the comparisons in Step 5, in that order, one row each: a row of up to ten small inline-SVG icons (one icon stands for 1, 10, 100… of the unit; print "one icon = N" on the row; a part-filled icon for the remainder), with the number and the comparison under it.
+  5. **The share picture** from Step 8, linked and shown.
+  6. **Tables**: by model and by token type, numbers right-aligned.
+  7. **How this was calculated**: one paragraph naming the period, the logs read, the price date, the rates and the 5-minute active-time rule, with a link to this method.
 - Colours: blues, teals, amber and greys. No purple, no pink. Readable in light and dark mode (`prefers-color-scheme`). Text at least 16 px; works on a phone.
 - No prompt, file or conversation text anywhere in the page.
+
+## Step 8. Make a picture to share
+
+Save a 1200 × 630 picture next to the report, named `ai-electricity-YYYY-MM-DD.png` (and the `.svg` it was made from):
+
+1. Fetch the template once: https://energycalculator.semanticmachines.fyi/share-card-template.svg (no data is sent; it is a fixed file). If you cannot fetch it, draw the same layout yourself: a left panel with the electric-car comparison large, the kWh, what was counted and the period; a right panel headed "That is also" with three rows; the calculator's address at the bottom right.
+2. Replace the text of the elements with these ids, and nothing else: `lead1`–`lead3` (the electric-car comparison, about 15 characters a line, unused lines empty), `energy` ("86 kWh in the data centre"), `who1`–`who2` (what was counted and the period, about 32 characters a line), `note` ("Central estimate (27 to 260 kWh)"), `row1n`/`row1t` (mugs of tea), `row2n`/`row2t` (streaming time), `row3n`/`row3t` (hours of a 2 kW heater at full power for totals of 1 kWh or more; otherwise change the text to slices of toast). Escape `&`, `<` and `>`.
+3. Convert the SVG to PNG with whatever this computer has: `rsvg-convert -w 1200 -h 630`, `qlmanage -t -s 1200 -o .` (macOS), ImageMagick `magick`, Inkscape, or a headless browser screenshot. Check the PNG is 1200 × 630 and not blank. If nothing can convert it, keep the SVG and say so.
+4. No name, prompt or file text on the picture: only the numbers, the model and the period.
 
 ## Limits
 

@@ -21,9 +21,10 @@ RATES = {
     "anthropic": {"output": (55, 20, 150), "input": (38, 12, 110), "cache_write": (33, 10, 100), "cache_read": (20, 6, 65), "agent_usd": (25, 8, 80)},
     "openai": {"output": (88, 32, 240), "input": (61, 19, 176), "cache_write": (53, 16, 160), "cache_read": (32, 10, 104), "agent_usd": (40, 13, 128)},
 }
-MUG_WH, TOAST_WH, STREAM_WH_PER_MIN = 26, 20, 1.3
-# Large units (data/everyday-units.csv): 40°C wash, 2 kW heater hour, Which? EV mile, IEA EU average EV battery.
-WASH_WH, HEATER_WH, EV_MILE_WH, EV_CHARGE_WH = 1000, 2000, 1000 / 3.19, 70000
+# Everyday units: data/everyday-units.csv, the same values as the calculator's src/lib/aie/data.ts (site repo).
+UNIT = {u["key"]: float(u["wh"]) for u in csv.DictReader(open(HERE / "data/everyday-units.csv"))}
+MUG_WH, TOAST_WH, STREAM_WH_PER_MIN = UNIT["mug"], UNIT["toast"], UNIT["stream"]
+WASH_WH, HEATER_WH, EV_MILE_WH, EV_CHARGE_WH, COMMUTE_WH = UNIT["wash"], UNIT["heater"], UNIT["evMile"], UNIT["evCharge"], UNIT["commute"]
 UTILISATION = 0.8
 WEEKS_PER_MONTH = 52 / 12
 TYPES = ["cache_read", "cache_write", "output", "input"]
@@ -85,6 +86,7 @@ summary = [
     ("streaming_hours", round(wh[0] / STREAM_WH_PER_MIN / 60)),
     ("washes_at_40c", r(wh[0] / WASH_WH, 1)), ("heater_hours_2kw", r(wh[0] / HEATER_WH, 1)),
     ("ev_miles", round(wh[0] / EV_MILE_WH)), ("ev_full_charges", r(wh[0] / EV_CHARGE_WH, 2)),
+    ("commute_weeks", r(wh[0] / COMMUTE_WH, 1)),
     ("mugs_per_agent_hour", r(wh[0] / ah / MUG_WH, 1)), ("streaming_minutes_per_call", r(wh[0] / calls / STREAM_WH_PER_MIN, 1)),
 ]
 write("week-summary.csv", ["measure", "value"], summary)
