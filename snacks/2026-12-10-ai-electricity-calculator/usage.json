@@ -1,10 +1,10 @@
 {
-  "selection": "Instances found from the three T3 threads that built and released this snack (the method, log test and mock-up on 10 December; the full build on 11 December; the embed view and release on 11 December, counted up to the build that went live), with their subagents added by the script; the coordinating session is not counted because it ran several projects at once and its calls cannot be split by task.",
+  "selection": "Instances found from the three T3 threads that built and released this snack (the method, log test and mock-up on 10 December; the full build on 11 December; the embed view and release on 11 December, counted up to the build that went live; the redesign and move to its own address on 14 December, counted up to the preview checks), with their subagents added by the script; the coordinating session is not counted because it ran several projects at once and its calls cannot be split by task.",
   "since": null,
   "until": null,
   "rows": [
     {
-      "agent": "AI electricity calculator \u25b8 Build: agent-first method and mock-up",
+      "agent": "AI electricity calculator ▸ Build: agent-first method and mock-up",
       "harness": "Claude Code",
       "model": "claude-opus-5-5",
       "instance_id": "fbc782f9-c154-4890-b221-fa2cffaba6e6",
@@ -36,7 +36,7 @@
       "not_recorded": []
     },
     {
-      "agent": "AI electricity calculator \u25b8 Build: subscriptions, units, full build",
+      "agent": "AI electricity calculator ▸ Build: subscriptions, units, full build",
       "harness": "Claude Code",
       "model": "claude-opus-5-5",
       "instance_id": "ebe681ab-ab65-4b76-9175-6915e52bbaff",
@@ -180,7 +180,7 @@
       "not_recorded": []
     },
     {
-      "agent": "AI electricity calculator \u25b8 Build: embed and go-live",
+      "agent": "AI electricity calculator ▸ Build: embed and go-live",
       "harness": "Claude Code",
       "model": "claude-opus-5-5",
       "instance_id": "ece826d5-19b1-4a2a-bba8-533544a636c9",
@@ -194,6 +194,38 @@
       "output": 26361,
       "total": 8424662,
       "not_recorded": []
+    },
+    {
+      "agent": "AI electricity calculator ▸ Build: redesign and own address",
+      "harness": "Claude Code",
+      "model": "claude-opus-5-5",
+      "instance_id": "aee55c11-994b-4f78-8b32-5f1f4e0d691c",
+      "start": "2026-12-14T11:42:29.536Z",
+      "end": "2026-12-14T12:28:02.733Z",
+      "calls": 133,
+      "input_uncached": 274,
+      "cached_read": 28419470,
+      "cache_write": 436524,
+      "reasoning": 24918,
+      "output": 132591,
+      "total": 28988859,
+      "not_recorded": []
+    },
+    {
+      "agent": "Cold read three pages",
+      "harness": "Claude Code",
+      "model": "claude-haiku-5-5",
+      "instance_id": "ae9cd7f828aa0f27a",
+      "start": "2026-12-14T12:20:57.299Z",
+      "end": "2026-12-14T12:23:49.482Z",
+      "calls": 2,
+      "input_uncached": 4,
+      "cached_read": 5966,
+      "cache_write": 64348,
+      "reasoning": 41830,
+      "output": 45244,
+      "total": 115562,
+      "not_recorded": []
     }
   ],
   "subtotals": [
@@ -201,38 +233,38 @@
       "agent": "Subtotal claude-opus-5-5",
       "harness": "",
       "model": "claude-opus-5-5",
-      "calls": 237,
-      "input_uncached": 488,
-      "cached_read": 45224242,
-      "cache_write": 639340,
-      "reasoning": 47075,
-      "output": 210732,
-      "total": 46074802
+      "calls": 370,
+      "input_uncached": 762,
+      "cached_read": 73643712,
+      "cache_write": 1075864,
+      "reasoning": 71993,
+      "output": 343323,
+      "total": 75063661
     },
     {
       "agent": "Subtotal claude-haiku-5-5",
       "harness": "",
       "model": "claude-haiku-5-5",
-      "calls": 24,
-      "input_uncached": 48,
-      "cached_read": 353751,
-      "cache_write": 458261,
-      "reasoning": 32182,
-      "output": 54058,
-      "total": 866118
+      "calls": 26,
+      "input_uncached": 52,
+      "cached_read": 359717,
+      "cache_write": 522609,
+      "reasoning": 74012,
+      "output": 99302,
+      "total": 981680
     }
   ],
   "total": {
     "agent": "Total",
     "harness": "",
     "model": "",
-    "calls": 261,
-    "input_uncached": 536,
-    "cached_read": 45577993,
-    "cache_write": 1097601,
-    "reasoning": 79257,
-    "output": 264790,
-    "total": 46940920
+    "calls": 396,
+    "input_uncached": 814,
+    "cached_read": 74003429,
+    "cache_write": 1598473,
+    "reasoning": 146005,
+    "output": 442625,
+    "total": 76045341
   },
   "notes": [
     "Input (uncached) excludes cached reads and cache writes. Total = input (uncached) + cached read + cache write + output. Reasoning is part of Output and is not added again. Totals add recorded values only."

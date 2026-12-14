@@ -91,19 +91,19 @@ Multiply the dollars of each token type by the rate for its provider. The rates 
 
 ## Step 5. Put it in everyday units
 
-Lead with charging an electric car, then the other comparisons in this order (biggest first). Use plain names only. Large comparisons (marked †) only for totals of 1 kWh or more.
+Lead with the electric car (full charges from 7 kWh, a tenth of a charge, up; miles below that), then the other comparisons in this order (biggest first). Use plain names only. Large comparisons (marked †) only for totals of 1 kWh or more.
 
 | Comparison | Electricity | Source |
 |---|---:|---|
 | Full charge of an electric car † | 70 kWh | Average battery of battery-electric cars in the EU in 2025, close to 70 kWh (IEA Global EV Outlook 2026, https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries). For totals under 7 kWh, give miles instead, and under half a mile, metres. |
-| Week of commuting by electric car † | 16.9 kWh | Car drivers in England: 631 commuting miles on 60 trips a person in 2024, 10.5 miles a trip (DfT NTS0409, https://assets.publishing.service.gov.uk/media/6a9ecd5ff36e1f225ecb7e8d/nts0409.ods). Assumes 5 one-way trips a week: say so. |
+| Week of commuting by electric car † | 16.9 kWh | Car drivers in England: 631 commuting miles on 60 trips a person a year in 2024, averaged over everyone, 10.5 miles a trip (DfT NTS0409, https://assets.publishing.service.gov.uk/media/6a9ecd5ff36e1f225ecb7e8d/nts0409.ods). Assumes 5 one-way trips a week: say so. |
 | Hour of a 2 kW heater at full power † | 2 kWh | "Most electric heaters run at a maximum output of 2kW" (Which?, https://www.which.co.uk/news/article/cheap-electric-heaters-apTMt6P91fwW). |
 | Hour of an electric oven † | 1.0 kWh | Built-in oven 1.084 kWh for 68 minutes, preheating included (Which?, https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5). |
 | Washing-machine load at 40 °C | 0.8 kWh | Between an EU average part load (0.57 kWh plus 12%, eceee, https://proceedings.eceee.org/docs/2015/7-187-15_Josephy.pdf) and a full 9 kg cotton load (1.35 kWh, Bosch, https://media3.bosch-home.com/Documents/9001553321_B.pdf). |
 | Mile in an electric car | 0.32 kWh | 3.1 miles per kWh from the wall: 303 Wh a mile at the battery (EV Database, https://ev-database.org/uk/cheatsheet/energy-consumption-electric-car) plus about 7% charging loss (ADAC, https://presse.adac.de/meldungen/adac-ev/technik/strom-der-verpufft.html). |
-| 20-minute air-fryer session | 0.3 kWh | Chips: 23 minutes, 0.287 kWh, preheating included (Which?, oven link above). |
+| Air-fryer session | 0.3 kWh | Chips: 23 minutes, 0.287 kWh, preheating included (Which?, oven link above). |
 | Hour of a room projector | 0.30 kWh | Laser projector, 260 W in normal mode (Epson EB-L210W specifications). |
-| Hour of a large meeting-room display | 0.18 kWh | 75-inch display 145 W, 86-inch 250 W (Sharp NEC E758 and E868 data sheets). |
+| Hour of a large meeting-room display | 0.18 kWh | 75-inch display 145 W, 86-inch 250 W (Sharp NEC E758 and E868 data sheets); 0.18 lies between, nearer the more common 75-inch size. |
 | Minute of an electric shower | 158 Wh | A 9.5 kW shower; Triton sells 7.5 to 10.5 kW models (https://www.tritonshowers.co.uk/showers-taps/electric-showers?p=2). |
 | Mug of tea | 26.5 Wh | "0.106 kWh energy required to heat one litre of water in a kettle"; "One mug of tea is 250ml" (UK Tea & Infusions Association, https://www.tea.co.uk/news/article/join-the-smart-boil-campaign-and-help-save-the-planet). |
 | Slice of toast | 25 Wh | 0.05 kWh to toast 2 slices at the medium setting, measured with an energy monitor (https://ecocostsavings.com/toaster-wattage/). |
@@ -127,7 +127,7 @@ Give every energy figure (total, per day, per hour, per call, each breakdown) in
 5. What the electricity would cost: at the UK household price cap (26.32p per kWh to 31 December 2026, 32.69p from 1 January to 31 March 2027; Ofgem, Direct Debit average) and at the US industrial average (9.77 cents per kWh, July 2026; US EIA Electric Power Monthly Table 5.3). One line: "At home this would cost £X; a data centre paying the US industrial average pays $Y."
 6. What was not counted and why.
 
-Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 12 kWh in the data centre (4 to 36 kWh): about a sixth of a full charge of an electric car, 450 mugs of tea or 156 hours of streaming. At home that electricity would cost £3.16 at the UK price cap; a data centre paying the US industrial average pays $1.17. Most of it came from re-reading cached context."
+Then write one plain paragraph, for example: "In the last 7 days your Claude Code agents made 4,200 calls over 18 agent hours. At list prices that work would cost $420; it took about 10.5 kWh in the data centre (3.4 to 34 kWh): 0.15 of a full charge of an electric car (about 33 miles), 396 mugs of tea or 137 hours of streaming. At home that electricity would cost £2.76 at the UK price cap; a data centre paying the US industrial average pays $1.03. Most of it came from re-reading cached context."
 
 ## Step 7. Make a one-page report
 
